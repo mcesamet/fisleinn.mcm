@@ -882,7 +882,7 @@ it("failed with saved sharing: Off persists the disarm, then On stays blocked un
   await waitFor(() => expect(toggle).toHaveAttribute("aria-checked", "false"));
   // Consent is cleared; the unconfirmed runtime is never presented as stopped.
   expect(
-    screen.getByText(/Shutdown could not be confirmed\. Restart Buzz/),
+    screen.getByText(/Shutdown could not be confirmed\. Restart fisleinn\.mcm/),
   ).toBeInTheDocument();
   expect(toggle).toHaveAttribute("aria-disabled", "true");
   fireEvent.click(toggle);
@@ -988,7 +988,7 @@ it("unsafe failed runtime with no lease: Off disarms consent without selection o
     expectedViewer: "viewer",
   });
   expect(
-    screen.getByText(/Shutdown could not be confirmed\. Restart Buzz/),
+    screen.getByText(/Shutdown could not be confirmed\. Restart fisleinn\.mcm/),
   ).toBeInTheDocument();
   expect(toggle).toHaveAttribute("aria-disabled", "true");
 });

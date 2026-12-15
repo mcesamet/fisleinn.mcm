@@ -816,7 +816,7 @@ it("edits and trims the profile description with a visible limit", async () => {
   const description = screen.getByLabelText("Profile description (optional)");
   expect(screen.getByText("0 of 500 characters")).toBeVisible();
   await user.type(description, "  Building with fisleinn.mcm  ");
-  expect(screen.getByText("22 of 500 characters")).toBeVisible();
+  expect(screen.getByText("30 of 500 characters")).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Save" }));
 
   expect(service.saveProfile).toHaveBeenCalledWith({

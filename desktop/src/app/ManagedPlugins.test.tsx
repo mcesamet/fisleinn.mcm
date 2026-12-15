@@ -1063,7 +1063,7 @@ it("explains a failed first fetch, retries on request, then shows the recovered 
     screen.getByRole("heading", { name: "Recommended plugins unavailable" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("status")).toHaveTextContent(
-    "Buzz couldn’t load the recommended plugin list from https://plugins.example/p.json. HTTP 503 Service Unavailable",
+    "fisleinn.mcm couldn’t load the recommended plugin list from https://plugins.example/p.json. HTTP 503 Service Unavailable",
   );
   expect(manager.refreshManaged).not.toHaveBeenCalled();
 

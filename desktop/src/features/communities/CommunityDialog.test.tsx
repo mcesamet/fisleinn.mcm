@@ -1158,7 +1158,7 @@ it("tells the person to try again after an issuer refusal, not to restart", asyn
       "fisleinn.mcm couldn’t confirm your organization sign-in for this community. Try again. If it keeps happening, contact your administrator.",
     ),
   ).toBeVisible();
-  expect(screen.queryByText(/Restart Buzz/)).toBeNull();
+  expect(screen.queryByText(/Restart fisleinn\.mcm/)).toBeNull();
 });
 
 it("offers federated sign-in when joining refuses for it, then lets Continue run the current step", async () => {

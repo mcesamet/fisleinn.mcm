@@ -259,7 +259,7 @@ it("warns before the save limit and saves again after an oversized draft is shor
   fireEvent.click(header.getByRole("button", { name: "Save paused" }));
   expect(
     screen.getByRole("dialog", { name: "Autosave paused" }),
-  ).toHaveTextContent(/reload or quit Buzz/);
+  ).toHaveTextContent(/reload or quit fisleinn\.mcm/);
   expect(screen.queryByRole("meter")).toBeNull();
   expect(editor).toHaveValue(overLimit);
   await advance(1500);
