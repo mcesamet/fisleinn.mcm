@@ -208,7 +208,7 @@ it("saves only from a private chat with just the owner, and only messages the ow
     );
   await expect(save({ note: "Later", due_at: 99 })).rejects.toThrow(/future/);
   await expect(save({ note: "x", label: "urgent" })).rejects.toThrow(/label/);
-  await expect(save({ note: "  " })).rejects.toThrow(/note or a Buzz message/);
+  await expect(save({ note: "  " })).rejects.toThrow(/note or a fisleinn\.mcm message/);
   expect(list.snapshot().reminders).toEqual([]);
 });
 

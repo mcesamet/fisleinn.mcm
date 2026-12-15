@@ -82,7 +82,7 @@ pub(crate) fn install<R: Runtime>(app: &AppHandle<R>) {
     match token {
         // The monitor lives for the whole app.
         Some(token) => std::mem::forget(token),
-        None => eprintln!("Could not install Buzz mouse back/forward navigation"),
+        None => eprintln!("Could not install fisleinn.mcm mouse back/forward navigation"),
     }
 }
 

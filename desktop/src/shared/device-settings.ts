@@ -104,7 +104,7 @@ export function createDeviceSettings<const K extends string>(
     const entry = typeof key === "string" ? byKey.get(key) : undefined;
     if (!entry)
       throw new Error(
-        `No Buzz setting ${JSON.stringify(key)}. Settings: ${[...byKey.keys()].join(", ")}.`,
+        `No fisleinn.mcm setting ${JSON.stringify(key)}. Settings: ${[...byKey.keys()].join(", ")}.`,
       );
     return entry;
   };
@@ -151,7 +151,7 @@ export function createDeviceSettings<const K extends string>(
           }, not ${JSON.stringify(value)}.`,
         );
       if (definition.live?.() === false)
-        throw new Error("Buzz is closing; the setting was not changed.");
+        throw new Error("fisleinn.mcm is closing; the setting was not changed.");
       definition.write(value as SettingValue);
       const after = state(entry);
       if (after.value !== value)

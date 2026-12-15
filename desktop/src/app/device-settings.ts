@@ -78,7 +78,7 @@ export function provideDeviceSettings(
       const owner = this.ctx.pluginOwner;
       if (!isIssuedOwner(owner) || owner?.deviceSettingWrites !== true)
         throw new Error(
-          "Declare host.deviceSettingWrites in the plugin manifest to change Buzz settings",
+          "Declare host.deviceSettingWrites in the plugin manifest to change fisleinn.mcm settings",
         );
       return settings.set(key, value);
     }

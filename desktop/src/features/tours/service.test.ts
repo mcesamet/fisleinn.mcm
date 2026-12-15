@@ -91,7 +91,7 @@ it("gives someone new the welcome tour and never this build's news", async () =>
   expect(later.current()).toBeUndefined();
 });
 
-it("gives someone who used Buzz before what's new, and no welcome", () => {
+it("gives someone who used fisleinn.mcm before what's new, and no welcome", () => {
   const { tours } = launch(seenFor().seen);
   tours.request(welcome.key);
   tours.request(sidebar.key);
@@ -142,7 +142,7 @@ it("keeps the day's turn across a restart, and lets it go the next day", async (
   expect(again.current()).toBe(sidebar.key);
 });
 
-it("puts Buzz's own tours before other plugins' tours", async () => {
+it("puts fisleinn.mcm's own tours before other plugins' tours", async () => {
   const { bundledOwner } = await import("../../plugins/provenance");
   const root = new Context();
   roots.push(root);

@@ -135,7 +135,7 @@ export function WorkflowWebhookAddress({
       ) : (
         <>
           <p className="text-body-sm text-subtle">
-            Senders include the X-Webhook-Secret header. Buzz shows the secret
+            Senders include the X-Webhook-Secret header. fisleinn.mcm shows the secret
             only once, when it’s issued, and can’t show it again.
           </p>
           <p className="text-body-sm text-subtle">

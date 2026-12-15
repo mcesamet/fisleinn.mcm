@@ -360,7 +360,7 @@ export function createUrlUpdateBatchRequests(
                     ? {
                         row,
                         status: "not-updated",
-                        reason: "The Buzz review was closed.",
+                        reason: "The fisleinn.mcm review was closed.",
                       }
                     : await applyRow(
                         plugins,

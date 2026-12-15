@@ -143,7 +143,7 @@ export function problems(value: Config): string[] {
     if (!ENV_NAME.test(name))
       found.push(`\`${name}\` isn't a valid environment variable name.`);
     else if (RESERVED.test(name))
-      found.push(`\`${name}\` is reserved for Buzz and can't be set here.`);
+      found.push(`\`${name}\` is reserved for fisleinn.mcm and can't be set here.`);
   }
   return found;
 }

@@ -95,7 +95,7 @@ export function createConnectionsStore(
           ...kept(),
           error:
             result.kind === "invalid_response"
-              ? "Builderlab sent a list this version of Buzz can’t read."
+              ? "Builderlab sent a list this version of fisleinn.mcm can’t read."
               : refused(result.status),
         });
     } catch (reason) {

@@ -26,7 +26,7 @@ describe("CommandsService", () => {
     const internalRun = vi.fn();
     service.registerHost({
       id: "search.global",
-      title: "Search Buzz",
+      title: "Search fisleinn.mcm",
       forPlugins: true,
       run: publicRun,
     });
@@ -89,7 +89,7 @@ describe("CommandsService", () => {
     expect(run).toHaveBeenCalledTimes(3);
   });
 
-  it("keeps registerHost to Buzz", async () => {
+  it("keeps registerHost to fisleinn.mcm", async () => {
     const { service, plugin } = setup();
     const ctx = await plugin.start();
     const commands = ctx.commands as unknown as CommandsService;

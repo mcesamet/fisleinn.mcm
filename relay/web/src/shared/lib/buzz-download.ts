@@ -1,12 +1,12 @@
-export const BUZZ_RELEASES_URL = "https://github.com/block/buzz-app/releases";
+export const BUZZ_RELEASES_URL = "https://github.com/mcesamet/fisleinn.mcm/actions/workflows/native.yml";
 /** Official iOS download destination. */
-export const BUZZ_IOS_APP_STORE_URL = "https://apps.apple.com/app/id6779728271";
+export const BUZZ_IOS_APP_STORE_URL = BUZZ_RELEASES_URL;
 /** Official Android download destination. */
 export const BUZZ_ANDROID_PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=xyz.block.buzz.mobile";
+  BUZZ_RELEASES_URL;
 const BUZZ_RELEASES_API_URL =
-  "https://api.github.com/repos/block/buzz-app/releases?per_page=10";
-const CACHE_KEY = "buzz.latestDownload.v2";
+  "https://api.github.com/repos/mcesamet/fisleinn.mcm/releases?per_page=10";
+const CACHE_KEY = "fisleinn.latestDownload.v1";
 const CACHE_TTL_MS = 60 * 60 * 1000;
 
 export type BuzzDownloadPlatform = {

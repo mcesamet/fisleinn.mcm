@@ -30,7 +30,7 @@ export const NOT_KEPT =
 export const NOT_STOPPED =
   "goose didn't stop after the turn; this conversation waits until it has.";
 export const NOT_CLOSED =
-  "Buzz couldn't confirm the agent gateway closed this turn's forwarding.";
+  "fisleinn.mcm couldn't confirm the agent gateway closed this turn's forwarding.";
 
 export type GatewayProvider = "databricks" | "databricks_v2";
 

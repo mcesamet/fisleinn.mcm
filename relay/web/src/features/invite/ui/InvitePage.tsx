@@ -119,7 +119,7 @@ export function InvitePage({ code }: { code: string }) {
       const receipt = await acceptPolicy();
       const query = new URLSearchParams({ relay, code });
       if (receipt) query.set("policy_receipt", receipt);
-      window.location.href = `buzz://join?${query.toString()}`;
+      window.location.href = `fisleinn://join?${query.toString()}`;
     } finally {
       setOpening(false);
     }
@@ -196,11 +196,11 @@ export function InvitePage({ code }: { code: string }) {
   return (
     <div className="invite-page">
       <BeeField count={24} sizeScale={0.75} zIndex={-1} />
-      <img className="invite-mark" src={buzzMark} alt="Buzz" />
+      <img className="invite-mark" src={buzzMark} alt="fisleinn.mcm" />
       <div className="invite-stack">
         <div className="invite-card">
           <h1>You're invited</h1>
-          <p className="invite-intro">Join your community on Buzz.</p>
+          <p className="invite-intro">Join your community on fisleinn.mcm.</p>
           <InviteCommunity relay={relay} host={host} />
 
           <div
@@ -244,9 +244,9 @@ export function InvitePage({ code }: { code: string }) {
                 }`}
               >
                 <a
-                  href={`buzz://join?relay=${encodeURIComponent(relay)}&code=${encodeURIComponent(code)}`}
+                  href={`fisleinn://join?relay=${encodeURIComponent(relay)}&code=${encodeURIComponent(code)}`}
                 >
-                  Accept invite in Buzz
+                  Accept invite in fisleinn.mcm
                 </a>
               </Button>
             ) : (
@@ -259,7 +259,7 @@ export function InvitePage({ code }: { code: string }) {
                 disabled={disabled}
                 onClick={openInvite}
               >
-                Accept invite in Buzz
+                Accept invite in fisleinn.mcm
               </Button>
             )}
             {browserJoinError ? (
@@ -285,7 +285,7 @@ export function InvitePage({ code }: { code: string }) {
               setShowMacChoice(true);
             }}
           >
-            Download Buzz
+            Download fisleinn.mcm
           </a>
         </p>
       </div>
@@ -307,7 +307,7 @@ export function InvitePage({ code }: { code: string }) {
                   Which Mac do you have?
                 </h2>
                 <p className="mt-2 text-sm text-black/60">
-                  Buzz for Mac requires Apple Silicon. Intel Macs are not
+                  fisleinn.mcm for Mac requires Apple Silicon. Intel Macs are not
                   supported.
                 </p>
               </div>

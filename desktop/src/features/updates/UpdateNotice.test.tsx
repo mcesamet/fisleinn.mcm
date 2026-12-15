@@ -30,7 +30,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-const READY = "Update to 1.2.3. Buzz will restart.";
+const READY = "Update to 1.2.3. fisleinn.mcm will restart.";
 
 function UpdateSurfaces({ updates }: { updates: Updates }) {
   return (
@@ -74,7 +74,7 @@ it("offers restart from the top bar without a toast once the download is ready",
 
   fireEvent.click(screen.getByRole("button", { name: READY }));
   expect(
-    await screen.findByRole("button", { name: "Updating Buzz" }),
+    await screen.findByRole("button", { name: "Updating fisleinn.mcm" }),
   ).toHaveAttribute("aria-disabled", "true");
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(update.install).toHaveBeenCalledOnce();

@@ -118,7 +118,7 @@ describe("check", () => {
       capabilities: { mcpCapabilities: { http: false } },
     });
     expect(await check(fake.spawn, await confirmed())).toBe(
-      "This Cursor cannot reach Buzz tools (no HTTP MCP support)",
+      "This Cursor cannot reach fisleinn.mcm tools (no HTTP MCP support)",
     );
     expect(fake.harnesses[0]?.killed).toBe(true);
   });

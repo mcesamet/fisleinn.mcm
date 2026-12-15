@@ -71,7 +71,7 @@ it("does not treat the retired buzz://open locator as a Buzz link, however well-
     expect(buzzLinkTarget(href, scope)).toBeNull();
   }
 });
-it("ignores query parameters outside the Buzz link grammar, as the original desktop client does", () => {
+it("ignores query parameters outside the fisleinn.mcm link grammar, as the original desktop client does", () => {
   const thread = "b".repeat(64);
   const parsed = {
     format: "legacy",

@@ -154,7 +154,7 @@ it("changes nothing after the appearance it was made with is disposed", () => {
   const settings = deviceSettings(appearance);
   appearance.dispose();
   expect(() => set(settings, "appearance.mode", "dark")).toThrow(
-    "Buzz is closing",
+    "fisleinn.mcm is closing",
   );
   expect(localStorage.length).toBe(0);
 });

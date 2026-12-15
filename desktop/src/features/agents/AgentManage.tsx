@@ -199,7 +199,7 @@ export function AgentDelete({
             {agent.strandedError && (
               <>
                 <p className="m-0 text-body-sm text-secondary">
-                  Remove from Buzz anyway removes it from this community and
+                  Remove from fisleinn.mcm anyway removes it from this community and
                   this app without deleting it remotely.
                 </p>
                 <div>
@@ -210,7 +210,7 @@ export function AgentDelete({
                     disabled={removing}
                     onClick={() => void removeFromBuzz()}
                   >
-                    Remove from Buzz anyway
+                    Remove from fisleinn.mcm anyway
                   </Button>
                 </div>
               </>

@@ -203,7 +203,7 @@ function press(
   return event;
 }
 
-it("routes Reload Buzz only to the visible eligible surface, preserves drafts, and falls back elsewhere", async () => {
+it("routes Reload fisleinn.mcm only to the visible eligible surface, preserves drafts, and falls back elsewhere", async () => {
   const current = start({ pluginId: "test.surface-a", pageId: "first" });
   expect(
     await screen.findByRole("heading", { name: "First surface" }),
@@ -524,7 +524,7 @@ it("falls back to ordinary Reload behind Settings, modals, shadow modals, and er
   }
 });
 
-it("honors Reload Buzz remaps, plugin disable, and leaves Restart untouched", async () => {
+it("honors Reload fisleinn.mcm remaps, plugin disable, and leaves Restart untouched", async () => {
   const current = start({ pluginId: "test.surface-a", pageId: "first" });
   expect(
     await screen.findByRole("heading", { name: "First surface" }),

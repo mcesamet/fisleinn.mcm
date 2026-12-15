@@ -207,7 +207,7 @@ const signIn = async (launcher: CodexLauncher) => {
 };
 
 describe("on macOS and Linux", () => {
-  it("links the shared files and starts Codex in Buzz's home", async () => {
+  it("links the shared files and starts Codex in fisleinn.mcm's home", async () => {
     const fake = fakeHost();
     const launcher = new CodexLauncher(fake.host);
     await launcher.spawn("app-server", { args: ["--listen"] });
@@ -299,7 +299,7 @@ describe("on macOS and Linux", () => {
     ]);
   });
 
-  it("sets up Buzz's home once when runs start at once", async () => {
+  it("sets up fisleinn.mcm's home once when runs start at once", async () => {
     const fake = fakeHost();
     fake.put(`${SHARED}/auth.json`, "old", 10);
     fake.put(`${HOME}/auth.json`, "new", 20);
@@ -380,7 +380,7 @@ describe("on macOS and Linux", () => {
     },
   );
 
-  it("finds the shared home again when Buzz inherited its own", async () => {
+  it("finds the shared home again when fisleinn.mcm inherited its own", async () => {
     const fake = fakeHost({ codexHome: HOME });
     fake.links.set(`${HOME}/config.toml`, "/elsewhere/config.toml");
     expect(await new CodexLauncher(fake.host).home()).toBe(HOME);
@@ -390,7 +390,7 @@ describe("on macOS and Linux", () => {
     expect(error).toContain("must differ from the shared one");
   });
 
-  it("finds the shared home again through a link above Buzz's data folder", async () => {
+  it("finds the shared home again through a link above fisleinn.mcm's data folder", async () => {
     const fake = fakeHost({ codexHome: `/real${HOME}` });
     fake.links.set(DATA, `/real${DATA}`);
     fake.links.set(`/real${HOME}/config.toml`, "/elsewhere/config.toml");
@@ -562,7 +562,7 @@ describe("on macOS and Linux", () => {
     expect(fake.locks.at(-1)).toBe("unlock codex-home.lock");
   });
 
-  it("signs in under Buzz's home with the keyring", async () => {
+  it("signs in under fisleinn.mcm's home with the keyring", async () => {
     const homes: string[] = [];
     const fake = fakeHost({
       login: (home, _files, held) => {

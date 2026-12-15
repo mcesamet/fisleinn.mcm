@@ -118,10 +118,10 @@ describe("deleting a protection plugin", () => {
       member("a".repeat(63) + "2", "Scout", "example"),
     ]);
     setProtection.mockRejectedValueOnce(
-      new Error("Quit the other copy of Buzz before changing protection"),
+      new Error("Quit the other copy of fisleinn.mcm before changing protection"),
     );
     await expect(service.releaseProtection("example")).rejects.toThrow(
-      "Quit the other copy of Buzz",
+      "Quit the other copy of fisleinn.mcm",
     );
     expect(setProtection).toHaveBeenCalledTimes(1);
     expect(setProtectionDefaults).not.toHaveBeenCalled();

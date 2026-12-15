@@ -371,7 +371,7 @@ export function IdentitySettings({
               name={
                 profile && !profile.nameIsFallback
                   ? profile.name
-                  : "Your Buzz ID"
+                  : "Your fisleinn.mcm ID"
               }
               picture={picture}
               photoContext={community ? communityName(community) : undefined}
@@ -458,7 +458,7 @@ export function IdentitySettings({
                         <p className="text-label-sm">On this device</p>
                         <p className="text-body-sm text-secondary">
                           Your private key is kept in this device’s secure
-                          storage. It proves this Buzz ID is yours.
+                          storage. It proves this fisleinn.mcm ID is yours.
                         </p>
                       </div>
                       <div>
@@ -539,7 +539,7 @@ export function IdentitySettings({
           )}
           {copyFailed && (
             <p className="text-body-sm">
-              Full Buzz ID:{" "}
+              Full fisleinn.mcm ID:{" "}
               <code className={`text-mono ${styles.identityValue}`}>
                 {npub}
               </code>
@@ -780,10 +780,10 @@ const ENDING_REASONS: Record<SignInEnding["reason"], string> = {
  * mod.rs). Settings words its codes rather than showing them. */
 const UNCONFIRMED_DETAILS: Readonly<Record<string, string>> = {
   "network-unavailable":
-    "Buzz couldn’t complete the check with the sign-in server.",
+    "fisleinn.mcm couldn’t complete the check with the sign-in server.",
   "network-timeout": "The sign-in check took too long.",
-  "clock-unavailable": "Buzz couldn’t read this device’s clock.",
-  "storage-unavailable": "Buzz couldn’t access secure storage.",
+  "clock-unavailable": "fisleinn.mcm couldn’t read this device’s clock.",
+  "storage-unavailable": "fisleinn.mcm couldn’t access secure storage.",
   "storage-busy": "Secure storage was busy.",
 };
 
@@ -813,7 +813,7 @@ const UNCONFIRMED_ADVICE: Readonly<Record<string, string>> = {
     "Check your device’s date and time settings, then choose Check again.",
   "storage-unavailable":
     "Check your system’s credential permissions, then choose Check again.",
-  "storage-busy": "Close another Buzz instance, then choose Check again.",
+  "storage-busy": "Close another fisleinn.mcm instance, then choose Check again.",
 };
 
 /** Network and clock checks run only once a saved sign-in was read. A
@@ -830,7 +830,7 @@ function uncheckedSignIn(failure: string) {
   const detail = UNCONFIRMED_DETAILS[failure];
   const saved = READ_SAVED_SIGN_IN.has(failure)
     ? "Your sign-in is still saved on this device."
-    : "Buzz couldn’t check for a saved sign-in on this device.";
+    : "fisleinn.mcm couldn’t check for a saved sign-in on this device.";
   return detail && `${saved} ${detail} ${UNCONFIRMED_ADVICE[failure]}`;
 }
 
@@ -1320,7 +1320,7 @@ function OrganizationSignIn({
       {signedIn && confirmRevision === state.revision && (
         <AlertDialog
           title={`Sign out of ${organization}?`}
-          description={`Your Buzz identity stays on this device. You and your agents can’t reconnect to communities that require your ${organization} login until you sign back in.`}
+          description={`Your fisleinn.mcm identity stays on this device. You and your agents can’t reconnect to communities that require your ${organization} login until you sign back in.`}
           finalFocus={trigger}
           onClose={() => setConfirmRevision(null)}
           actions={

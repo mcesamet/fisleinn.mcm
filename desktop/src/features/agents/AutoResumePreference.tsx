@@ -33,7 +33,7 @@ export function AutoResumePreference({
     <>
       <SwitchPreferenceRow
         label="Resume interrupted agents automatically"
-        description="Agents carry on with requests they were working on when Buzz closed or reloaded, without asking. Some still ask first, such as old requests."
+        description="Agents carry on with requests they were working on when fisleinn.mcm closed or reloaded, without asking. Some still ask first, such as old requests."
         checked={checked}
         onCheckedChange={change}
       />

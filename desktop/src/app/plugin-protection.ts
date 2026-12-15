@@ -30,7 +30,7 @@ export function useProtectionNotice(
       (reason) => {
         if (current)
           setNotice(
-            ` Buzz couldn’t check which agents it protects: ${reason instanceof Error ? reason.message : String(reason)}`,
+            ` fisleinn.mcm couldn’t check which agents it protects: ${reason instanceof Error ? reason.message : String(reason)}`,
           );
       },
     );

@@ -558,7 +558,7 @@ it.each([
     expect(within(aside).getByText(webhookUrl)).toBeVisible();
     expect(within(aside).queryByText(beforeSaveHint)).toBeNull();
     const shownOnce = within(aside).queryByText(
-      /Buzz shows the secret only once, when it’s issued/,
+      /fisleinn\.mcm shows the secret only once, when it’s issued/,
     );
     const lostIt = within(aside).queryByText(/^Lost it\?/);
     if (readOnly) {

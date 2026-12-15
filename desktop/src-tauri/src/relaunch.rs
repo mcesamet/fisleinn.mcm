@@ -48,7 +48,7 @@ mod macos {
         }
         let env = app.env();
         let spawned = bundle()
-            .ok_or_else(|| "Buzz is not running from an app bundle".to_string())
+            .ok_or_else(|| "fisleinn.mcm is not running from an app bundle".to_string())
             .and_then(|bundle| {
                 relauncher(
                     Path::new("/usr/bin/open"),
@@ -60,7 +60,7 @@ mod macos {
                 .map_err(|error| error.to_string())
             });
         if let Err(error) = spawned {
-            eprintln!("Could not relaunch Buzz after it exits: {error}");
+            eprintln!("Could not relaunch fisleinn.mcm after it exits: {error}");
             tauri::process::restart(&env);
         }
     }

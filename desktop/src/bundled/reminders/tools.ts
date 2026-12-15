@@ -42,7 +42,7 @@ export function savedItemAddTool(
         note: { type: "string", maxLength: NOTE_LIMIT },
         message_url: {
           type: "string",
-          description: "A Buzz message link in this community.",
+          description: "A fisleinn.mcm message link in this community.",
         },
         due_at: {
           type: "integer",
@@ -89,9 +89,9 @@ export function savedItemAddTool(
       const message =
         link?.format === "legacy" && link.messageId ? link : undefined;
       if (messageUrl !== undefined && !message)
-        throw new Error("message_url must be a Buzz message link.");
+        throw new Error("message_url must be a fisleinn.mcm message link.");
       if (!message && !note?.trim())
-        throw new Error("Provide a note or a Buzz message link.");
+        throw new Error("Provide a note or a fisleinn.mcm message link.");
 
       const current = () => relayFor(client.key)?.snapshot();
       const connection = current();
@@ -104,7 +104,7 @@ export function savedItemAddTool(
         connection?.viewer !== owner ||
         session.relayAuthor !== relayAuthor
       )
-        throw new Error("Saved needs your owner's connected Buzz community.");
+        throw new Error("Saved needs your owner's connected fisleinn.mcm community.");
 
       // The owner's own view of the chat: private, and only them and this
       // agent on its relay-confirmed roster, so nobody else can ask for a save.
@@ -170,7 +170,7 @@ export function savedItemAddTool(
           latest.viewer !== owner
         )
           throw new Error(
-            "Your owner's Buzz community changed. Ask in the current chat and try again.",
+            "Your owner's fisleinn.mcm community changed. Ask in the current chat and try again.",
           );
         assertPrivateChat();
         if (linked && !ownerReads(channelOf(session, linked.channelId), owner))

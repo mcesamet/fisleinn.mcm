@@ -14,7 +14,7 @@ export const DOC_PAGE = 100;
 export const DOC_BODY_PAGE = 10;
 export const MAX_DOC_BYTES = ARTIFACT_RELAY_CONTENT_BYTES;
 export const DOC_SIZE_LIMIT_MESSAGE =
-  "Buzz saves up to 256 KiB per doc. Shorten this doc or split it into multiple docs.";
+  "fisleinn.mcm saves up to 256 KiB per doc. Shorten this doc or split it into multiple docs.";
 export const UUID =
   /^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 export const PUBKEY = /^[0-9a-f]{64}$/;

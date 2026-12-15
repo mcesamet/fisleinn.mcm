@@ -102,7 +102,7 @@ it("resumes a session on the system prompt it is launched with, not the one it s
   expect(args[args.indexOf("--system-prompt-snapshot") + 1]).toBe("off");
 });
 
-it("lets its Buzz credential act as its agent before it initializes", async () => {
+it("lets its fisleinn.mcm credential act as its agent before it initializes", async () => {
   const { spawn, processes } = fakeSpawn();
   const agent = { pubkey: "ab".repeat(32), relay: "wss://relay.example" };
   await ClaudeProcess.start(spawn, { ...launch, agent });
@@ -911,12 +911,12 @@ it("allows tool use and acknowledges hooks it is asked about", async () => {
     {
       subtype: "error",
       request_id: "r3",
-      error: "Buzz does not handle mcp_message",
+      error: "fisleinn.mcm does not handle mcp_message",
     },
   ]);
 });
 
-it("cancels a Buzz tool still running when its turn settles, failed or not, and serves the next turn's", async () => {
+it("cancels a fisleinn.mcm tool still running when its turn settles, failed or not, and serves the next turn's", async () => {
   const { spawn, processes } = fakeSpawn();
   const signals: AbortSignal[] = [];
   let called = () => {};
@@ -975,7 +975,7 @@ it("cancels a Buzz tool still running when its turn settles, failed or not, and 
   expect(signals[1]?.aborted).toBe(true);
 });
 
-it("gives each Buzz tool call its session's context size, from its last model call", async () => {
+it("gives each fisleinn.mcm tool call its session's context size, from its last model call", async () => {
   const { spawn, processes } = fakeSpawn();
   const sizes: unknown[] = [];
   const tools = vi.fn(
@@ -1049,7 +1049,7 @@ it.each([
       fake.emit({ type: "result", subtype: "success", is_error: false }),
   ],
 ])(
-  "cancels a Buzz tool called in a turn of its own when that turn ends, on a claude that %s",
+  "cancels a fisleinn.mcm tool called in a turn of its own when that turn ends, on a claude that %s",
   async (_, start, end) => {
     const { spawn, processes } = fakeSpawn();
     const signals: AbortSignal[] = [];
@@ -1096,7 +1096,7 @@ it.each([
   },
 );
 
-it("cancels a Buzz tool that is still running when its process stops", async () => {
+it("cancels a fisleinn.mcm tool that is still running when its process stops", async () => {
   const { spawn, processes } = fakeSpawn();
   const signals: AbortSignal[] = [];
   const tools = vi.fn(
@@ -1268,7 +1268,7 @@ it("starts none of Claude's own MCP servers but those the agent turned on, from 
   await vi.waitFor(() => expect(removed).toEqual(["/private/mcp.json"]));
 });
 
-it("serves the Buzz tools over the pipe and ends a turn on a final send or subthread reply", async () => {
+it("serves the fisleinn.mcm tools over the pipe and ends a turn on a final send or subthread reply", async () => {
   const { spawn, processes } = fakeSpawn();
   const tools = vi.fn(async (_conversation: unknown, message: unknown) => ({
     jsonrpc: "2.0",

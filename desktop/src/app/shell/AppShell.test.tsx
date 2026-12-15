@@ -561,7 +561,7 @@ it("lists global pages in the Messages sidebar and keeps the conversation mounte
   // Messages is the sidebar itself, so it has no row.
   expect(rows.map((row) => row.textContent)).toEqual(["Reminders", "Bestie"]);
   expect(screen.getByRole("main")).toContainElement(draft);
-  expect(screen.getByRole("button", { name: "Search Buzz" })).toHaveTextContent(
+  expect(screen.getByRole("button", { name: "Search fisleinn.mcm" })).toHaveTextContent(
     "Search",
   );
   expect(onSelect).not.toHaveBeenCalled();

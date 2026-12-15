@@ -43,9 +43,9 @@ export function UnreadIndicatorSettings({
                   default:
                     "Allow notifications and badges to show the unread dot.",
                   setup: "Set up Dock badges to show the unread dot.",
-                  enabled: "Buzz can show Dock badges.",
-                  disabled: "Dock badges for Buzz are off in System Settings.",
-                  denied: "Notifications for Buzz are off in System Settings.",
+                  enabled: "fisleinn.mcm can show Dock badges.",
+                  disabled: "Dock badges for fisleinn.mcm are off in System Settings.",
+                  denied: "Notifications for fisleinn.mcm are off in System Settings.",
                 }[state.permission]}
           </p>
         )}

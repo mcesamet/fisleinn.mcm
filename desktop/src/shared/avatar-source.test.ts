@@ -15,7 +15,7 @@ const svg = (text: string) =>
     text,
   );
 
-it("displays Buzz mobile's emoji avatar inline", () => {
+it("displays fisleinn.mcm mobile's emoji avatar inline", () => {
   expect(avatarSource(mobile)).toBe(mobile);
   expect(avatarMedia(mobile, () => "https://media.example/never")).toBe(mobile);
 });

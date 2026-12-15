@@ -188,7 +188,7 @@ export function HostedCommunities({
       setLoaded(false);
     }
     if (!current.error?.setup_needed)
-      check(current, "Could not load the connected Buzz identity.");
+      check(current, "Could not load the connected fisleinn.mcm identity.");
     if (!list.error?.setup_needed) check(list, "Could not load communities.");
     setIdentityLoadFailed(false);
     setRepairCapable(current.capabilities?.can_repair_identity === true);
@@ -375,12 +375,12 @@ export function HostedCommunities({
   const deleteOnWeb = `${api.origin()}/buzz`;
   const connected = Boolean(auth) && ready && !identityLoadFailed;
   const connectedMark = connected ? (
-    <Tooltip content="This Builderlab account is connected to this device’s Buzz identity.">
+    <Tooltip content="This Builderlab account is connected to this device’s fisleinn.mcm identity.">
       <span
         // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need the connection description too.
         tabIndex={0}
         role="img"
-        aria-label="Buzz identity connected"
+        aria-label="fisleinn.mcm identity connected"
         className="flex size-8 shrink-0 items-center justify-center rounded-full bg-affordance-success"
       >
         <CheckIcon size={16} aria-hidden="true" color="var(--icon-success)" />
@@ -411,7 +411,7 @@ export function HostedCommunities({
     try {
       reply = check(
         await api.call("bind"),
-        "Could not connect the Buzz identity.",
+        "Could not connect the fisleinn.mcm identity.",
       );
     } catch (reason) {
       if (at === generation.current && reason instanceof ApiFailure) {
@@ -542,7 +542,7 @@ export function HostedCommunities({
               <InlineHeader
                 icon={<WarningCircleIcon size={16} aria-hidden="true" />}
                 title="This identity is linked to a different email"
-                subtitle={`The Buzz identity on this device is already linked to another Builderlab account, so it can’t be linked to ${auth.email || "this one"}. To keep using it, sign in with the email you used before. Nothing on this device has changed.`}
+                subtitle={`The fisleinn.mcm identity on this device is already linked to another Builderlab account, so it can’t be linked to ${auth.email || "this one"}. To keep using it, sign in with the email you used before. Nothing on this device has changed.`}
               />
               {switchAccount && (
                 <Button
@@ -569,8 +569,8 @@ export function HostedCommunities({
           ) : (
             <div className="space-y-3">
               <InlineHeader
-                title="Link this account to your Buzz identity"
-                subtitle="This Builderlab account isn’t linked to a Buzz identity yet. Connect this device’s key to create and own communities under it — Buzz signs a one-time challenge locally. Connecting shares the signed proof and your public identity."
+                title="Link this account to your fisleinn.mcm identity"
+                subtitle="This Builderlab account isn’t linked to a fisleinn.mcm identity yet. Connect this device’s key to create and own communities under it — fisleinn.mcm signs a one-time challenge locally. Connecting shares the signed proof and your public identity."
               />
               <Button
                 variant="primary"
@@ -578,18 +578,18 @@ export function HostedCommunities({
                 disabled={busy}
                 onClick={() => void run("bind", bind)}
               >
-                Connect Buzz identity
+                Connect fisleinn.mcm identity
               </Button>
             </div>
           )
         ) : local === undefined && bound ? (
           <p role="status" className="space-y-3">
-            Checking this device’s Buzz identity…
+            Checking this device’s fisleinn.mcm identity…
           </p>
         ) : local === null && bound ? (
           <div className="space-y-3">
             <p role="alert" className="error m-0">
-              Could not read this device’s Buzz identity, so community actions
+              Could not read this device’s fisleinn.mcm identity, so community actions
               are paused.
             </p>
             <div className="mt-3">
@@ -600,13 +600,13 @@ export function HostedCommunities({
           <section className="space-y-3" aria-label="Identity mismatch">
             <InlineHeader
               icon={<WarningCircleIcon size={16} aria-hidden="true" />}
-              title="This account is connected to a different Buzz identity"
+              title="This account is connected to a different fisleinn.mcm identity"
             />
             <p className="text-body-sm text-muted">
-              Your Builderlab account is linked to another Buzz key. Creating
+              Your Builderlab account is linked to another fisleinn.mcm key. Creating
               communities and copying addresses are paused until the identities
               match. To keep this device’s identity, sign in with the email you
-              used it with. To keep the account’s key, sign in to Buzz on this
+              used it with. To keep the account’s key, sign in to fisleinn.mcm on this
               device with that key instead of switching.
             </p>
             <dl className="text-body-sm">
@@ -646,7 +646,7 @@ export function HostedCommunities({
                         await api.call(canUnpair ? "unbind" : "legacy-unbind", {
                           expected_pubkey_hex: bound,
                         }),
-                        "Could not release the previously connected Buzz identity.",
+                        "Could not release the previously connected fisleinn.mcm identity.",
                       );
                       // Unbound is a valid resting state; Connect recovers it.
                       setIdentity(null);
@@ -672,7 +672,7 @@ export function HostedCommunities({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="m-0 flex min-w-0 flex-wrap items-center gap-2 text-body-sm">
               <CheckCircleIcon size={16} aria-hidden="true" />
-              Buzz identity connected{" "}
+              fisleinn.mcm identity connected{" "}
               <span className="break-all font-mono text-muted">
                 {npub(bound)}
               </span>
@@ -725,7 +725,7 @@ export function HostedCommunities({
             ? []
             : [
                 {
-                  label: "Buzz identity",
+                  label: "fisleinn.mcm identity",
                   value:
                     auth === undefined || (auth && local === undefined)
                       ? "…"
@@ -788,7 +788,7 @@ export function HostedCommunities({
             <EmptyState
               icon={<GlobeIcon />}
               title="Sign in to manage hosted communities"
-              description="Sign in through your browser to manage Builderlab hosting. The rest of Buzz works without a Builderlab account."
+              description="Sign in through your browser to manage Builderlab hosting. The rest of fisleinn.mcm works without a Builderlab account."
               action={
                 <>
                   <Button
@@ -1356,7 +1356,7 @@ function TransferDialog({
       preventClose={busy}
       initialFocus={recipientInput}
       title="Transfer ownership"
-      description={`Transfer ${name} to another person. You become a regular member. The recipient needs a connected Buzz identity first, and this can’t be undone.`}
+      description={`Transfer ${name} to another person. You become a regular member. The recipient needs a connected fisleinn.mcm identity first, and this can’t be undone.`}
       actions={
         <>
           <Button disabled={busy} onClick={close}>

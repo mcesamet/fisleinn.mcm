@@ -143,7 +143,7 @@ export function NotificationSettings({
       ? "Waiting for system permission…"
       : permission === "denied"
         ? state.opensSettings
-          ? "Notifications for Buzz are off in System Settings."
+          ? "Notifications for fisleinn.mcm are off in System Settings."
           : "Notifications are off. Turn them on in your browser or system settings."
         : permission === "unsupported"
           ? "This build can’t show system notifications."
@@ -324,7 +324,7 @@ export function NotificationSettings({
         )}
         {active && state.error && (
           <ToastNotice
-            title="Buzz couldn’t send the notification"
+            title="fisleinn.mcm couldn’t send the notification"
             description={state.error}
           />
         )}

@@ -177,9 +177,9 @@ export const apply: PluginModule["apply"] = (ctx) => {
     ) => {
       const snapshot = agents.relay(agent)?.snapshot();
       if (snapshot?.status !== "ready")
-        throw new Error("Buzz is not connected to this community");
+        throw new Error("fisleinn.mcm is not connected to this community");
       const source = ownerReads(agents.relay(agent), pubkeyOf(agent));
-      if (!source) throw new Error("Buzz is not connected to this community");
+      if (!source) throw new Error("fisleinn.mcm is not connected to this community");
       const listing = await memoryReads.read(
         source,
         agent,
@@ -254,7 +254,7 @@ export const apply: PluginModule["apply"] = (ctx) => {
       id: "mesh",
       title: "Shared Compute",
       description:
-        "Runs on this community's shared compute: plain chat, or goose with shell, file and Buzz tools.",
+        "Runs on this community's shared compute: plain chat, or goose with shell, file and fisleinn.mcm tools.",
       defaults: () => ({ config: DEFAULT_MESH_AGENT_CONFIG }),
       summary: () => "Shared compute",
       Create: ({ disabled }) => (
@@ -578,7 +578,7 @@ export const apply: PluginModule["apply"] = (ctx) => {
           isTauri() && status && !otherCommunity ? (
             <span id={sharingDisclosure}>
               Members of {community?.name ?? "this community"} can run prompts
-              on this machine. Sharing resumes when Buzz reconnects after
+              on this machine. Sharing resumes when fisleinn.mcm reconnects after
               relaunch.
             </span>
           ) : undefined
@@ -609,7 +609,7 @@ export const apply: PluginModule["apply"] = (ctx) => {
         }
         status={
           !isTauri()
-            ? "Open Buzz desktop to use shared compute."
+            ? "Open fisleinn.mcm desktop to use shared compute."
             : !status
               ? "Checking shared compute…"
               : leaseReady
@@ -787,8 +787,8 @@ function shareStatus(
       ? ` ${status.lifecycle.reason}.`
       : "";
     return enabled
-      ? `Mesh needs recovery.${cause} Sharing is still enabled for next launch; turn it off to disable automatic sharing. Restart Buzz before starting Mesh again.`
-      : `Mesh needs recovery.${cause} Shutdown could not be confirmed. Restart Buzz before starting Mesh again.`;
+      ? `Mesh needs recovery.${cause} Sharing is still enabled for next launch; turn it off to disable automatic sharing. Restart fisleinn.mcm before starting Mesh again.`
+      : `Mesh needs recovery.${cause} Shutdown could not be confirmed. Restart fisleinn.mcm before starting Mesh again.`;
   }
   if (phase === "stopping")
     return status.finishingJoin

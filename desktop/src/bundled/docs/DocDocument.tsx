@@ -676,7 +676,7 @@ export function DocDocument({
     doc && !unavailable && !canEdit && !doc.deleted
       ? doc.editable
         ? "You have read-only access."
-        : "This doc format is read-only in this version of Buzz."
+        : "This doc format is read-only in this version of fisleinn.mcm."
       : undefined;
   const modeHint = !loading && !editing ? readOnlyMessage : undefined;
   const sizeSaveError = saveError === ARTIFACT_SAVE_LIMIT_ERROR;
@@ -831,7 +831,7 @@ export function DocDocument({
               {sizeSaveError
                 ? "Shorten this doc or split it into multiple docs, then choose Retry save."
                 : "Shorten this doc or split it into multiple docs to resume autosave."}{" "}
-              Unsaved edits will be lost if you reload or quit Buzz.
+              Unsaved edits will be lost if you reload or quit fisleinn.mcm.
             </>
           ) : atSizeLimit ? (
             "Autosave still works at 256 KiB. Consider splitting this into multiple docs before adding more."

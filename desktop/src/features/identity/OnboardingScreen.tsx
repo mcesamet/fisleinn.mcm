@@ -55,7 +55,7 @@ export function OnboardingScreen({
           <img
             className={styles.cornerMark}
             src="/welcome-bee.svg"
-            alt="Buzz"
+            alt="fisleinn.mcm"
             draggable={false}
           />
         )}

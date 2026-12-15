@@ -112,7 +112,7 @@ export function subscribeAccess(
 }
 
 export const SHARE_PROMPT =
-  "Share my Buzz plugin with this channel. Push the folder that holds its built manifest.json and plugin.js to this channel's git repository, creating the repository if there is none, then tell me its name.";
+  "Share my fisleinn.mcm plugin with this channel. Push the folder that holds its built manifest.json and plugin.js to this channel's git repository, creating the repository if there is none, then tell me its name.";
 
 const ANNOUNCEMENT = 30617;
 const MAX_REPOSITORIES = 40;
@@ -310,7 +310,7 @@ function hostOf(raw: unknown): Listing["host"] | null {
     ...(host.publicImages ? ["Load images from any public website"] : []),
     ...(host.publicPages ? ["Read link previews from any public website"] : []),
     ...(host.deviceSettingWrites
-      ? ["Change Buzz settings on this device"]
+      ? ["Change fisleinn.mcm settings on this device"]
       : []),
     ...(host.webhookGateway
       ? ["Create, list and delete your webhooks in a community"]

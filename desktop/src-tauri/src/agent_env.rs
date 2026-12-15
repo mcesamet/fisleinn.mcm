@@ -457,14 +457,14 @@ fn check(name: &str, windows: bool) -> Result<(), String> {
         return Err(format!("Write {name} as {}", crate::claude_key::ENV));
     }
     if upper.starts_with("BUZZ_") || upper.starts_with("NOSTR_") {
-        return Err(format!("{name} is reserved by Buzz"));
+        return Err(format!("{name} is reserved by fisleinn.mcm"));
     }
     if upper == "PATH" {
         return Err("Buzz sets PATH for agents itself".into());
     }
     if PATHS.contains(&upper.as_str()) {
         return Err(format!(
-            "{name} sets where a harness keeps its files, which Buzz relies on"
+            "{name} sets where a harness keeps its files, which fisleinn.mcm relies on"
         ));
     }
     if BLOCKED.contains(&upper.as_str()) {

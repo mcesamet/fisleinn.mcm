@@ -15,7 +15,7 @@ fn valid_name(name: &str) -> bool {
 fn refuse_links(base: &Path, path: &Path) -> Result<(), String> {
     let rest = path
         .strip_prefix(base)
-        .map_err(|_| "Private folder is outside Buzz's folder")?;
+        .map_err(|_| "Private folder is outside fisleinn.mcm's folder")?;
     let mut at = base.to_path_buf();
     for part in rest.components() {
         at.push(part);

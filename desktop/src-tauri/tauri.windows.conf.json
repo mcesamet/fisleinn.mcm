@@ -1,5 +1,5 @@
 {
-  "productName": "Buzz Foundation",
+  "productName": "fisleinn.mcm",
   "bundle": {
     "publisher": "local",
     "windows": { "nsis": { "installerHooks": "installer-hooks.nsh" } }
@@ -10,7 +10,7 @@
     },
     "windows": [
       {
-        "title": "Buzz",
+        "title": "fisleinn.mcm",
         "dragDropEnabled": false,
         "width": 1200,
         "height": 800,

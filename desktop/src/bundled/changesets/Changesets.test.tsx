@@ -264,7 +264,7 @@ it("does not offer to try again on a binary file or a snapshot git cleaned up", 
   expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
 });
 
-it("says so for a changeset another Buzz recorded", () => {
+it("says so for a changeset another fisleinn.mcm recorded", () => {
   render(
     <ChangesetPanel
       target={targetFor("t9", 0)}
@@ -272,7 +272,7 @@ it("says so for a changeset another Buzz recorded", () => {
     />,
   );
   expect(screen.getByRole("alert")).toHaveTextContent(
-    "recorded in another Buzz",
+    "recorded in another fisleinn.mcm",
   );
 });
 
@@ -293,13 +293,13 @@ it("loads the changeset once turns bind after the panel mounts", async () => {
         : undefined,
     summary: vi.fn(async () => {
       if (!bound)
-        throw new Unreadable("This changeset was recorded in another Buzz.");
+        throw new Unreadable("This changeset was recorded in another fisleinn.mcm.");
       return [file("a.txt")];
     }),
   });
   render(<ChangesetPanel target={targetFor("t1", 0, "a.txt")} turns={turns} />);
   expect(screen.getByRole("alert")).toHaveTextContent(
-    "recorded in another Buzz",
+    "recorded in another fisleinn.mcm",
   );
   expect(turns.summary).not.toHaveBeenCalled();
   act(() => {

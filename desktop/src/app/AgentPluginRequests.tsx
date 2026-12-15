@@ -255,7 +255,7 @@ function ChangeReview({
     return (
       <AlertDialog
         title={`Delete ${name}?`}
-        description={`Requested by ${request.requester.name}. Removes this plugin and its rollback history from Buzz. You can install it again later.${protection ?? ""}`}
+        description={`Requested by ${request.requester.name}. Removes this plugin and its rollback history from fisleinn.mcm. You can install it again later.${protection ?? ""}`}
         pending={working}
         initialFocus={cancel}
         finalFocus={returnFocus}

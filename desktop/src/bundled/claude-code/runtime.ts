@@ -507,7 +507,7 @@ export class ClaudeRuntime {
 
   private executionKey(agent: AgentKey, conversation: string) {
     const scope = this.reads(agent)?.scope;
-    if (!scope) throw new Error("Buzz is not connected");
+    if (!scope) throw new Error("fisleinn.mcm is not connected");
     return `buzz.claude-code.sessions.execution.v1:${JSON.stringify([scope, agent, conversation])}`;
   }
   /** The folder a plugin gave the conversation, if any. Only the local
@@ -515,7 +515,7 @@ export class ClaudeRuntime {
   private folder(agent: AgentKey, key: string | undefined) {
     if (!key || this.target) return undefined;
     const reads = this.reads(agent);
-    if (!reads) throw new Error("Buzz is not connected");
+    if (!reads) throw new Error("fisleinn.mcm is not connected");
     return reads.scope
       ? conversationFolder(this.storage, reads.scope, agent, key)
       : undefined;
@@ -525,7 +525,7 @@ export class ClaudeRuntime {
   private startFolder(agent: AgentKey, key: string | undefined) {
     if (!key || this.target) return undefined;
     const reads = this.reads(agent);
-    if (!reads) throw new Error("Buzz is not connected");
+    if (!reads) throw new Error("fisleinn.mcm is not connected");
     return reads.scope
       ? startingFolder(this.storage, reads.scope, agent, key)
       : undefined;
@@ -2699,7 +2699,7 @@ export class ClaudeRuntime {
     strong?: boolean,
   ) {
     const reads = this.reads(agent);
-    if (!reads) return Promise.reject(new Error("Buzz is not connected"));
+    if (!reads) return Promise.reject(new Error("fisleinn.mcm is not connected"));
     const limit = AbortSignal.timeout(READ_TIMEOUT_MS);
     return this.memoryReads.read(
       reads,

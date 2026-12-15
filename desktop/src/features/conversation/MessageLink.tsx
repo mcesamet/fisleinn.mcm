@@ -635,7 +635,7 @@ export function MessageLink({
         />
       )}
       {unavailable && (
-        <span role="status"> This Buzz link couldn’t be opened here.</span>
+        <span role="status"> This fisleinn.mcm link couldn’t be opened here.</span>
       )}
     </>
   );

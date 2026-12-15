@@ -135,7 +135,7 @@ export function ManagedPlugins({
           }
         />
         <p role="status" className="m-0 text-body-sm text-muted break-words">
-          Buzz couldn’t load the recommended plugin list from {managed.url}.{" "}
+          fisleinn.mcm couldn’t load the recommended plugin list from {managed.url}.{" "}
           {managed.reason}
         </p>
       </section>
@@ -149,7 +149,7 @@ export function ManagedPlugins({
           title="Recommended plugins unavailable"
         />
         <p role="status" className="m-0 text-body-sm text-muted break-words">
-          Buzz couldn’t use the managed plugin file {managed.path}.{" "}
+          fisleinn.mcm couldn’t use the managed plugin file {managed.path}.{" "}
           {managed.reason}
         </p>
       </section>
@@ -684,7 +684,7 @@ export function ManagedPluginReview({
           </p>
           {existing?.source === "bundled" ? (
             <p className="m-0">
-              This plugin is included with Buzz. Update Buzz to get its latest
+              This plugin is included with fisleinn.mcm. Update fisleinn.mcm to get its latest
               version.
             </p>
           ) : (

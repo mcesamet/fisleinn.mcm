@@ -307,7 +307,7 @@ export function IdentityLifecycle({
             </span>
           }
           subtitle={
-            signingIn ? "Buzz will check it before continuing." : undefined
+            signingIn ? "fisleinn.mcm will check it before continuing." : undefined
           }
           trailing={
             signingIn ? (

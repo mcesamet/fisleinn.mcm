@@ -1041,7 +1041,7 @@ function IntegrationDetail({
               Delete {integration.name}? Its URL will stop accepting deliveries.
               {session.archives?.writable &&
                 " Its source agent will be archived."}{" "}
-              Existing messages will stay in Buzz.
+              Existing messages will stay in fisleinn.mcm.
             </p>
           )}
           <div className={styles.buttons}>
@@ -1367,7 +1367,7 @@ function Webhooks({
         <header className={styles.paneHeader}>
           <h3 className={styles.paneTitle}>Create webhook</h3>
           <p className={styles.help}>
-            Post a provider's webhooks into Buzz as its own source agent.
+            Post a provider's webhooks into fisleinn.mcm as its own source agent.
           </p>
         </header>
         <Form

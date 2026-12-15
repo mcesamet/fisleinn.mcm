@@ -5,7 +5,7 @@ import type { BuilderlabSession } from "./session";
  * PUBKEY_ALREADY_BOUND message is also first-run setup's, where there is
  * nothing to sign out of. */
 export const LINK_REFUSAL_GUIDANCE =
-  "The Buzz identity on this device is already linked to a different Builderlab account, or was previously unlinked. Sign out, then sign in with the account you used when you set up this identity. If that doesn’t work, contact support.";
+  "The fisleinn.mcm identity on this device is already linked to a different Builderlab account, or was previously unlinked. Sign out, then sign in with the account you used when you set up this identity. If that doesn’t work, contact support.";
 
 const refused = (error: unknown): error is ApiFailure =>
   error instanceof ApiFailure && error.code === "pubkey_already_bound";

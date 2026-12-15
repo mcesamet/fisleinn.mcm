@@ -58,7 +58,7 @@ export function PrivateChat() {
         finally {if(active.current===epoch)setBusy(false)}
       }}>
         <header><strong>Private chat · Experimental</strong><button type="button" onClick={()=>modal.current?.close()}>Lock</button></header>
-        <p>One verified contact per vault. Ordinary Buzz messages stay separate. Locks when hidden or idle for two minutes.</p>
+        <p>One verified contact per vault. Ordinary fisleinn.mcm messages stay separate. Locks when hidden or idle for two minutes.</p>
         <fieldset disabled={busy}>
           <label>Vault name<input name="profile" defaultValue="personal" pattern="[a-z0-9\-]{1,40}" required /></label>
           <label>Vault passphrase<input type="password" name="password" minLength={16} required autoComplete="new-password" /></label>

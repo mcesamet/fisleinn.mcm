@@ -318,7 +318,7 @@ async function reported(
 }
 
 describe("AcpRuntime", () => {
-  it("runs an owner's mention in the confirmed harness, with Buzz tools over HTTP MCP", async () => {
+  it("runs an owner's mention in the confirmed harness, with fisleinn.mcm tools over HTTP MCP", async () => {
     const config = await confirmed();
     const { fake, deliver, sync } = setup();
     sync(config);
@@ -399,7 +399,7 @@ describe("AcpRuntime", () => {
     awayHarness?.turns[0]?.finish();
   });
 
-  it("refuses a Buzz tool call that arrives after its turn ended", async () => {
+  it("refuses a fisleinn.mcm tool call that arrives after its turn ended", async () => {
     const config = await confirmed();
     const { fake, runtime, deliver, sync, session, workingUntil } = setup();
     sync(config);
@@ -1201,7 +1201,7 @@ describe("AcpRuntime", () => {
       expect(failing.turns[0]?.text).not.toContain("t0ken");
     });
 
-    it("sends only the Buzz tools while the list is paused", async () => {
+    it("sends only the fisleinn.mcm tools while the list is paused", async () => {
       const config = await listed({ mcpPaused: "unsigned" });
       const harness = await twoRuns(config, config);
       expect(names(harness.sent("session/load")[0]?.params)).toEqual(["buzz"]);

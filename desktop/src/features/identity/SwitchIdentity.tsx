@@ -32,7 +32,7 @@ export function SwitchConsequences({
           : "."}
       </p>
       <p className="m-0">
-        Switching restarts Buzz with your account’s identity. Communities tied
+        Switching restarts fisleinn.mcm with your account’s identity. Communities tied
         to this computer’s identity stop showing.{" "}
         {backedUp
           ? "This computer’s identity is backed up, so you can bring it back later by signing in to the account it’s backed up to."
@@ -41,7 +41,7 @@ export function SwitchConsequences({
       {!backedUp && (
         <>
           <p className="m-0">
-            Buzz can’t confirm a backup of this computer’s identity. Copy its
+            fisleinn.mcm can’t confirm a backup of this computer’s identity. Copy its
             private key first and keep it somewhere safe.
           </p>
           {children}

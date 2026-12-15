@@ -163,7 +163,7 @@ function focusOnReturn(
 const RESTART_WAIT_MS = 30_000;
 /** The sign-in after Replace's restart reached an account other than the one it replaced the key for. */
 const WRONG_ACCOUNT =
-  "You signed in to a different Builderlab account than the one whose key Buzz restarted to restore. Use a different account to sign in to that one.";
+  "You signed in to a different Builderlab account than the one whose key fisleinn.mcm restarted to restore. Use a different account to sign in to that one.";
 
 /**
  * The signed-in account: the development seed when a dev server set one
@@ -279,7 +279,7 @@ export function Welcome({
         return connect
           ? connect(signal, { signup: create, forceLogin: switching.current })
           : Promise.reject(
-              new Error("This Buzz build has no Builderlab sign-in."),
+              new Error("This fisleinn.mcm build has no Builderlab sign-in."),
             );
       },
       federatedIdentity &&
@@ -911,7 +911,7 @@ export function Welcome({
         throw new Error(signOutFailure(reason));
       }
       await new Promise((settle) => setTimeout(settle, RESTART_WAIT_MS));
-      throw new Error("Buzz didn’t restart. Quit and reopen Buzz to finish.");
+      throw new Error("fisleinn.mcm didn’t restart. Quit and reopen fisleinn.mcm to finish.");
     },
   });
   if (inApp && viewer) {
@@ -1017,7 +1017,7 @@ export function Welcome({
             communities.snapshot().memberships.length > 0
               ? [
                   {
-                    label: "Opening Buzz…",
+                    label: "Opening fisleinn.mcm…",
                     run: async () => {
                       enterApp();
                       return { status: "idle" };
@@ -1709,7 +1709,7 @@ export function Welcome({
               <SetupProgress label="Signing in…" />
               <AlertDialog
                 title="This identity belongs to another account"
-                description="This computer’s Buzz identity is connected to a different Builderlab account. Sign in with that account to use it here. Your identity stays on this computer."
+                description="This computer’s fisleinn.mcm identity is connected to a different Builderlab account. Sign in with that account to use it here. Your identity stays on this computer."
                 onClose={switchAccount}
                 initialFocus={keepIdentity}
                 width="onboarding"
@@ -1730,7 +1730,7 @@ export function Welcome({
           <>
             <SetupProgress label="Signing in…" />
             <AlertDialog
-              title="This computer has a different Buzz identity"
+              title="This computer has a different fisleinn.mcm identity"
               description="The account you signed in to uses another identity. Choose which one to use here."
               onClose={switchAccount}
               initialFocus={keepIdentity}
@@ -1891,7 +1891,7 @@ export function Welcome({
               tabIndex={-1}
               className="text-heading text-standard"
             >
-              Your Buzz identity
+              Your fisleinn.mcm identity
             </h1>
             {state.status === "loading" ? (
               <p role="status">Opening your saved identity…</p>
@@ -1900,7 +1900,7 @@ export function Welcome({
               // restarts into first run's restore or import, gets past it.
               <>
                 <p role="alert">
-                  Buzz can’t read the key saved on this computer, so it can’t
+                  fisleinn.mcm can’t read the key saved on this computer, so it can’t
                   open with it or copy it. Trying again won’t change that.
                 </p>
                 <Button onClick={() => setRemovingKey({ pending: false })}>
@@ -1909,7 +1909,7 @@ export function Welcome({
                 {removingKey && (
                   <AlertDialog
                     title="Remove the unreadable key?"
-                    description="This deletes it from this computer’s secure storage, signs you out of your organizations and restarts Buzz. Then sign in to restore your account’s key from its backup, or enter your private key. Without a backup or a copy, that identity can’t be recovered."
+                    description="This deletes it from this computer’s secure storage, signs you out of your organizations and restarts fisleinn.mcm. Then sign in to restore your account’s key from its backup, or enter your private key. Without a backup or a copy, that identity can’t be recovered."
                     pending={removingKey.pending}
                     onClose={() => setRemovingKey(undefined)}
                     actions={
@@ -2179,7 +2179,7 @@ export function Welcome({
                   });
               }}
             >
-              I’m new to Buzz
+              I’m new to fisleinn.mcm
             </Button>
             <Button
               size="lg"
@@ -2188,7 +2188,7 @@ export function Welcome({
               data-return-focus="returning"
               onClick={findAccount}
             >
-              I’ve used Buzz before
+              I’ve used fisleinn.mcm before
             </Button>
           </>
         ) : (

@@ -153,7 +153,7 @@ it("shows progress, then applies a downloaded update", async () => {
   finishDownload();
   expect(
     await screen.findByText(
-      "Version 1.2.3 is ready to install. Buzz will restart.",
+      "Version 1.2.3 is ready to install. fisleinn.mcm will restart.",
     ),
   ).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "Update now" }));
@@ -197,7 +197,7 @@ it("uses the installed version as the card title without a separate description"
     expect(screen.queryByRole("heading", { name: "Update status" })).toBeNull();
     expect(
       screen.queryByText(
-        "Keep Buzz up to date with the latest features and fixes.",
+        "Keep fisleinn.mcm up to date with the latest features and fixes.",
       ),
     ).toBeNull();
     expect(native.getVersion).toHaveBeenCalledOnce();
@@ -408,7 +408,7 @@ it("keeps a manual check next to a waiting update", async () => {
   const install = await screen.findByRole("button", { name: "Update now" });
   await user.click(screen.getByRole("button", { name: "Check for updates" }));
   expect(await screen.findByRole("status")).toHaveTextContent(
-    "Version 1.2.4 is ready to install. Buzz will restart. It's the newest release.",
+    "Version 1.2.4 is ready to install. fisleinn.mcm will restart. It's the newest release.",
   );
   expect(screen.getByRole("button", { name: "Update now" })).toBe(install);
   expect(install).toBeEnabled();
@@ -465,7 +465,7 @@ it("installs daily at a chosen time and warns while interrupted agents would wai
   expect(screen.queryByLabelText("Install time")).toBeNull();
 });
 
-it("hides the install schedule where Buzz can't update itself", async () => {
+it("hides the install schedule where fisleinn.mcm can't update itself", async () => {
   native.isTauri.mockReturnValue(true);
   updates = createUpdates({
     desktop: false,

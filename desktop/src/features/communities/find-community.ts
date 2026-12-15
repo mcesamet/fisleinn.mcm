@@ -174,7 +174,7 @@ async function relayInfo(response: Response) {
   )
     throw new FindCommunityError(
       "not-buzz",
-      `${read} did not identify Buzz software`,
+      `${read} did not identify fisleinn.mcm software`,
     );
   return info;
 }

@@ -146,7 +146,7 @@ export function fakeHarness(
       mcp: async (sessionId, method, params = {}) => {
         const server = servers.find((s) => s.url === declared.get(sessionId));
         if (!server || server.closed)
-          throw new Error(`No Buzz MCP server for ${sessionId}`);
+          throw new Error(`No fisleinn.mcm MCP server for ${sessionId}`);
         const body = { jsonrpc: "2.0", id: ++mcpIds, method, params };
         return (await answerMcp(
           server.handler,

@@ -8,7 +8,7 @@ use buzz_agent_controller::{bounded, framed, signing_limit};
 use serde_json::json;
 use std::net::SocketAddr;
 
-const STARTING: &str = "Buzz is still starting; retry shortly";
+const STARTING: &str = "fisleinn.mcm is still starting; retry shortly";
 
 impl CredentialService {
     /// The human paired tools act as, once the key and NIP-FI are settled.

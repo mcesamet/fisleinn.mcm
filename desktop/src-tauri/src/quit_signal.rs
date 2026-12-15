@@ -24,7 +24,7 @@ pub(crate) fn install<R: Runtime>(app: &AppHandle<R>) {
             .map(|number| Ok((number, signal(SignalKind::from_raw(number))?)))
             .collect::<std::io::Result<Vec<_>>>()
         else {
-            eprintln!("Buzz cannot quit on a termination signal");
+            eprintln!("fisleinn.mcm cannot quit on a termination signal");
             return;
         };
         let number = next(&mut signals).await;

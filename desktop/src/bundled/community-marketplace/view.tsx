@@ -54,7 +54,7 @@ export const PAGE_ID = "marketplace";
 
 const REVALIDATE_MS = 30_000;
 
-export const VERIFIED_LABEL = "Verified plugin: Buzz reviewed this version";
+export const VERIFIED_LABEL = "Verified plugin: fisleinn.mcm reviewed this version";
 
 // Sits on the plugin's name, so the mark reads as the plugin's and not its author's.
 const Verified = () => (
@@ -105,7 +105,7 @@ const stated = (url: string | undefined) => {
 export const listingLink = (slug: string) =>
   `buzz://plugin?id=${PLUGIN_ID}&page=${PAGE_ID}&route.slug=${encodeURIComponent(slug)}`;
 const pageLink = `buzz://plugin?id=${PLUGIN_ID}&page=${PAGE_ID}`;
-export const DESKTOP_LABEL = "Open in the Buzz desktop app";
+export const DESKTOP_LABEL = "Open in the fisleinn.mcm desktop app";
 
 export const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", {
@@ -123,7 +123,7 @@ export const trustLabel = (listing: Listing) =>
     : listing.official
       ? "Official"
       : listing.verified
-        ? "Verified by Buzz"
+        ? "Verified by fisleinn.mcm"
         : "Community · not reviewed";
 // A verified card carries the mark on its name instead of a label beside its author.
 export const cardTrustLabel = (listing: Listing) =>
@@ -351,10 +351,10 @@ export function createViews(
         onClick={add}
       >
         {reviewing
-          ? "Reviewing in Buzz…"
+          ? "Reviewing in fisleinn.mcm…"
           : installed
             ? "Reinstall"
-            : "Add to Buzz"}
+            : "Add to fisleinn.mcm"}
       </button>
     );
   }
@@ -404,9 +404,9 @@ export function createViews(
     cancelled:
       "The review closed before anything was installed. Nothing changed.",
     unavailable:
-      "Buzz couldn't open its install review. Close any other plugin review in Settings, wait a moment, then try again.",
+      "fisleinn.mcm couldn't open its install review. Close any other plugin review in Settings, wait a moment, then try again.",
     failed:
-      "Buzz couldn't use this listing's source. Check its repository, or add it from Settings.",
+      "fisleinn.mcm couldn't use this listing's source. Check its repository, or add it from Settings.",
   };
 
   function Progress({ listing }: { listing: Listing }) {
@@ -418,7 +418,7 @@ export function createViews(
     const title = done
       ? phase === "updated"
         ? "Updated"
-        : "Added to Buzz"
+        : "Added to fisleinn.mcm"
       : failure
         ? "Not added"
         : `Adding ${listing.name}`;
@@ -433,10 +433,10 @@ export function createViews(
         <ol className="bm-steps">
           <Step
             state={phase === "review" ? "active" : failure ? "failed" : "done"}
-            title="Review in Buzz"
+            title="Review in fisleinn.mcm"
           >
             {phase === "review"
-              ? "Buzz opened its install review. Check the source, the commit and what it can access, then choose Install plugin."
+              ? "fisleinn.mcm opened its install review. Check the source, the commit and what it can access, then choose Install plugin."
               : failure}
           </Step>
           <Step
@@ -612,7 +612,7 @@ export function createViews(
             <Copy value={listing.source.ref} />
           </li>
           <li>
-            Before installing, check that Buzz shows the indexed commit:
+            Before installing, check that fisleinn.mcm shows the indexed commit:
             <Copy value={listing.source.commit} />
           </li>
           <li>
@@ -627,7 +627,7 @@ export function createViews(
           </li>
         </ol>
         <p className="bm-note">
-          This Buzz can't install plugins for you yet, so these are the manual
+          This fisleinn.mcm can't install plugins for you yet, so these are the manual
           steps.
         </p>
       </Dialog>
@@ -716,7 +716,7 @@ export function createViews(
         body: (
           <>
             <p className="bm-dialog-lede">
-              Push a plugin you run in Buzz to a git repository in one of this
+              Push a plugin you run in fisleinn.mcm to a git repository in one of this
               community's channels. It then shows under From this community, to
               the people in that channel.
             </p>
@@ -743,7 +743,7 @@ export function createViews(
         return {
           body: (
             <p className="bm-dialog-lede">
-              Checking a repository before it is listed needs the Buzz desktop
+              Checking a repository before it is listed needs the fisleinn.mcm desktop
               app, because this browser can't make the requests it takes.
             </p>
           ),
@@ -765,7 +765,7 @@ export function createViews(
         body: (
           <>
             <p className="bm-dialog-lede">
-              List a Buzz plugin whose source is in a public GitHub repository.
+              List a fisleinn.mcm plugin whose source is in a public GitHub repository.
               It needs:
             </p>
             <ul className="bm-requirements">
@@ -852,7 +852,7 @@ export function createViews(
                 ) : null}
               </div>
               <p className="bm-note">
-                Listings are unreviewed community content. Buzz still shows what
+                Listings are unreviewed community content. fisleinn.mcm still shows what
                 a plugin can access, and the exact commit, before anyone
                 installs it.
               </p>
@@ -1158,7 +1158,7 @@ export function createViews(
             : listing.official
               ? "Published by Block."
               : listing.verified
-                ? "A Buzz maintainer reviewed this exact version. A newer version is unreviewed until it is checked again."
+                ? "A fisleinn.mcm maintainer reviewed this exact version. A newer version is unreviewed until it is checked again."
                 : "Community plugins are indexed automatically from public repositories. Nobody has reviewed this one."}
         </span>
       </section>
@@ -1250,7 +1250,7 @@ export function createViews(
               </div>
               {capability && !desktop() ? (
                 <span className="bm-note">
-                  Adding a plugin needs the Buzz desktop app. You can keep
+                  Adding a plugin needs the fisleinn.mcm desktop app. You can keep
                   browsing here.
                 </span>
               ) : null}
@@ -1281,10 +1281,10 @@ export function createViews(
                   ))}
                 </ul>
               ) : (
-                <span className="bm-note">Nothing beyond Buzz itself.</span>
+                <span className="bm-note">Nothing beyond fisleinn.mcm itself.</span>
               )}
               <span className="bm-note">
-                Buzz shows the exact access for you to approve before it
+                fisleinn.mcm shows the exact access for you to approve before it
                 installs anything.
               </span>
             </div>

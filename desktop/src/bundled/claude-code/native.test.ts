@@ -64,7 +64,7 @@ it("starts the version in use, and reads it again once when another build pruned
   ]);
 });
 
-it("says Claude is not installed when Buzz has no copy, or the one named is gone", async () => {
+it("says Claude is not installed when fisleinn.mcm has no copy, or the one named is gone", async () => {
   const spawn = vi.fn(async () => {
     throw new Error("not-installed");
   });

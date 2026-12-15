@@ -31,14 +31,14 @@ const FAILURES: Record<FindFailure, { message: string; retry: boolean }> = {
     message: "Could not reach the relay. Check your connection and try again.",
     retry: true,
   },
-  "not-buzz": { message: "This address isn’t a Buzz community.", retry: false },
+  "not-buzz": { message: "This address isn’t a fisleinn.mcm community.", retry: false },
   "no-community": {
     message: "No community is set up at this address.",
     retry: false,
   },
   // A failure in Buzz itself: the connection may be fine.
   unexpected: {
-    message: "Something went wrong in Buzz while looking up this community.",
+    message: "Something went wrong in fisleinn.mcm while looking up this community.",
     retry: true,
   },
   blocked: {

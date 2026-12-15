@@ -145,8 +145,8 @@ export function UpdateSettings({
     ready:
       status.state === "ready"
         ? status.isOlder
-          ? `Version ${status.version} is older than your installed version. Buzz will restart.`
-          : `Version ${status.version} is ready to install. Buzz will restart.`
+          ? `Version ${status.version} is older than your installed version. fisleinn.mcm will restart.`
+          : `Version ${status.version} is ready to install. fisleinn.mcm will restart.`
         : "",
     error: "",
   };
@@ -198,7 +198,7 @@ export function UpdateSettings({
             <SettingsGroup>
               <SwitchPreferenceRow
                 label="Install updates automatically"
-                description="Every day at the time you choose, Buzz installs the latest update and restarts."
+                description="Every day at the time you choose, fisleinn.mcm installs the latest update and restarts."
                 checked={scheduled.time !== null}
                 onCheckedChange={(on) =>
                   schedule.setTime(on ? DEFAULT_INSTALL_TIME : null)
@@ -223,7 +223,7 @@ export function UpdateSettings({
               {scheduled.time !== null && (
                 <PreferenceRow
                   title="Install time"
-                  subtitle="If your computer is asleep then, Buzz installs when it wakes, up to 2 hours later."
+                  subtitle="If your computer is asleep then, fisleinn.mcm installs when it wakes, up to 2 hours later."
                   controlId="update-install-time"
                   feedback={
                     draftsListed ? undefined : (

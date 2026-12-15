@@ -577,7 +577,7 @@ it.each([true, false])(
         ).toBeEnabled(),
       );
       expect(
-        screen.getByRole("img", { name: "Buzz identity connected" }),
+        screen.getByRole("img", { name: "fisleinn.mcm identity connected" }),
       ).toBeVisible();
       expect(
         screen.getAllByRole("button", {
@@ -1945,7 +1945,7 @@ it("uses one development-server login for the Settings account, hosting and remo
     expect(await screen.findByText("0 of 1 communities used")).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(
-      screen.getByRole("img", { name: "Buzz identity connected" }),
+      screen.getByRole("img", { name: "fisleinn.mcm identity connected" }),
     ).toBeVisible();
     await userEvent.click(
       screen.getByRole("button", { name: "Back to Builderlab" }),
@@ -2096,7 +2096,7 @@ it("explains a refused sign-in link in Settings until a later link succeeds", as
     expect(identity.service.snapshot().status).toBe("signed-in");
 
     await userEvent.click(
-      await screen.findByRole("button", { name: "Connect Buzz identity" }),
+      await screen.findByRole("button", { name: "Connect fisleinn.mcm identity" }),
     );
     await waitFor(() =>
       expect(screen.queryByText(LINK_REFUSAL_GUIDANCE)).not.toBeInTheDocument(),

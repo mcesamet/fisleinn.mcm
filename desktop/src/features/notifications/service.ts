@@ -574,7 +574,7 @@ export class NotificationsService extends Service implements Notifications {
     valid: () => boolean,
     eligible: () => NotificationEligibility = () => true,
     text: () => NotificationText = () => ({
-      title: "Buzz",
+      title: "fisleinn.mcm",
       body: `New ${label.toLowerCase()}`,
     }),
   ) {

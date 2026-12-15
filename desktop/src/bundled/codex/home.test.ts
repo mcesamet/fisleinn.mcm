@@ -101,7 +101,7 @@ describe("adoptThread", () => {
     expect(fs.store.get(copy)?.mtimeMs).toBe(42);
   });
 
-  it("never replaces a copy Buzz already continued", async () => {
+  it("never replaces a copy fisleinn.mcm already continued", async () => {
     const fs = fakeFiles();
     fs.put(rollout, "new\n");
     const copy = `${HOME}/sessions/2026/11/30/rollout-1-abc.jsonl`;
@@ -156,7 +156,7 @@ describe("syncSignIn", () => {
     expect(fs.store.get(ours)).toBe(before);
   });
 
-  it("hands back a refresh Buzz's Codex wrote, whatever the clock says", async () => {
+  it("hands back a refresh fisleinn.mcm's Codex wrote, whatever the clock says", async () => {
     const fs = fakeFiles();
     fs.put(theirs, si("old"), 50);
     await syncSignIn(fs.files, HOME, SHARED);
@@ -248,7 +248,7 @@ describe("syncSignIn", () => {
     expect(fs.text(theirs)).toBe(si("mine"));
   });
 
-  it("follows a sign-out, unless Buzz's Codex refreshed meanwhile", async () => {
+  it("follows a sign-out, unless fisleinn.mcm's Codex refreshed meanwhile", async () => {
     const fs = fakeFiles();
     fs.put(theirs, si("shared"), 10);
     await syncSignIn(fs.files, HOME, SHARED);
@@ -312,7 +312,7 @@ describe("syncSignIn", () => {
 });
 
 describe("syncSettings", () => {
-  it("copies newer shared settings in and never hands Buzz's back", async () => {
+  it("copies newer shared settings in and never hands fisleinn.mcm's back", async () => {
     const fs = fakeFiles();
     fs.put(`${SHARED}/config.toml`, "a", 10);
     fs.put(`${HOME}/AGENTS.md`, "buzz", 50);
@@ -323,7 +323,7 @@ describe("syncSettings", () => {
     expect(fs.text(`${SHARED}/AGENTS.md`)).toBe("user");
   });
 
-  it("removes Buzz's copy of a setting the shared home no longer has", async () => {
+  it("removes fisleinn.mcm's copy of a setting the shared home no longer has", async () => {
     const fs = fakeFiles();
     fs.put(`${HOME}/config.toml`, "stale", 50);
     await syncSettings(fs.files, HOME, SHARED);
@@ -424,7 +424,7 @@ describe("signIn", () => {
     expect(fs.store.has(running)).toBe(true);
   });
 
-  it("signs in under Buzz's own home with the keyring", async () => {
+  it("signs in under fisleinn.mcm's own home with the keyring", async () => {
     const fs = fakeFiles();
     fs.put(`${SHARED}/config.toml`, 'cli_auth_credentials_store = "keyring"\n');
     const { host: h, calls } = host(fs, "");

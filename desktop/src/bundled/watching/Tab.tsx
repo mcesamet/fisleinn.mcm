@@ -351,8 +351,8 @@ function createAttentionComponents({
               title="Attention"
               subtitle={
                 readOnly
-                  ? `What ${agent.name} watches for and when it checks in. It runs on its host, even while Buzz is closed. Ask ${agent.name} to change it.`
-                  : `Let ${agent.name} watch for updates and check in on a schedule. Runs while Buzz is open on this device.`
+                  ? `What ${agent.name} watches for and when it checks in. It runs on its host, even while fisleinn.mcm is closed. Ask ${agent.name} to change it.`
+                  : `Let ${agent.name} watch for updates and check in on a schedule. Runs while fisleinn.mcm is open on this device.`
               }
             />
           </section>

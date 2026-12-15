@@ -136,7 +136,7 @@ it("titles a thread by its event's content when the turn has no Request line", (
   expect(rolloutUsage("t", file, [], sol)?.title).toBe("fix the <tests>");
 });
 
-it("keeps only threads Buzz started for this agent", () => {
+it("keeps only threads fisleinn.mcm started for this agent", () => {
   const work = record(1000, 1, 0, 1);
   // A teammate's thread names the agent only in its team section.
   expect(
@@ -201,26 +201,26 @@ it("finds the agent's threads by name, reads their rollouts, and later only thos
   const threads = [
     {
       id: "mine",
-      name: "Buzz #dev · Sol · buzz:1",
+      name: "fisleinn.mcm #dev · Sol · buzz:1",
       path: rollout("mine", agent),
       updatedAt,
     },
     // Another agent named Sol, in another build.
     {
       id: "theirs",
-      name: "Buzz #dev · Sol",
+      name: "fisleinn.mcm #dev · Sol",
       path: rollout("theirs", other),
       updatedAt,
     },
     {
       id: "gone",
-      name: "Buzz #dev · Sol",
+      name: "fisleinn.mcm #dev · Sol",
       path: join(home, "gone.jsonl"),
       updatedAt,
     },
     {
       id: "old",
-      name: "Buzz #old · Sol",
+      name: "fisleinn.mcm #old · Sol",
       path: rollout("old", agent),
       updatedAt: updatedAt - 86_400,
     },
@@ -344,7 +344,7 @@ it("remembers settled threads across restarts in the usage cache", async () => {
   );
   const thread = {
     id: "mine",
-    name: "Buzz #dev · Sol",
+    name: "fisleinn.mcm #dev · Sol",
     path,
     updatedAt: (hour + 1000) / 1000,
   };
@@ -404,7 +404,7 @@ it("reads at most four rollouts at once, across agents and their subagents", asy
     {
       id: name,
       parentThreadId: undefined as string | undefined,
-      name: `Buzz #dev · ${name}`,
+      name: `fisleinn.mcm #dev · ${name}`,
       who,
       updatedAt,
     },

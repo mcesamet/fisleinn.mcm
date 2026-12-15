@@ -22,7 +22,7 @@ describe("previewable", () => {
     ])
       expect(previewable(url), url).toBeNull();
   });
-  it("leaves links Buzz already labels inline without a card", () => {
+  it("leaves links fisleinn.mcm already labels inline without a card", () => {
     expect(wantsCard("https://example.com/a")).toBe(true);
     for (const url of [
       "https://github.com/block/buzz-app/pull/1",

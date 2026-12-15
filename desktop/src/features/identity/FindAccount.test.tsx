@@ -6,7 +6,7 @@ import { FindAccount } from "./FindAccount";
 afterEach(cleanup);
 const nothing = () => {};
 it.each([
-  [false, "Find my Buzz identity on this Mac"],
+  [false, "Find my fisleinn.mcm identity on this Mac"],
   [true, "Try again"],
 ])(
   "offers to check this Mac again only after that check failed (failed: %s)",

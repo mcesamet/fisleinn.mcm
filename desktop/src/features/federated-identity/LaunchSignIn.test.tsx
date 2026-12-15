@@ -247,7 +247,7 @@ it("blames the device key, not the connection, when it can't be used", async () 
   });
   expect(
     await screen.findByText(
-      "Buzz can’t use this computer’s secure key right now. Try again in a moment.",
+      "fisleinn.mcm can’t use this computer’s secure key right now. Try again in a moment.",
     ),
   ).toBeVisible();
   expect(screen.queryByText(/connection/i)).not.toBeInTheDocument();
@@ -338,11 +338,11 @@ it("returns focus to an app dialog portaled outside the app", async () => {
   render(
     <LaunchSignIn identity={h.service}>
       <Workspace />
-      {createPortal(<input aria-label="Search Buzz" />, document.body)}
+      {createPortal(<input aria-label="Search fisleinn.mcm" />, document.body)}
     </LaunchSignIn>,
   );
   h.set({ status: "signed-in" });
-  const search = screen.getByLabelText("Search Buzz");
+  const search = screen.getByLabelText("Search fisleinn.mcm");
   await user.type(search, "query");
 
   h.set({ status: "reauthentication-required" });
@@ -419,7 +419,7 @@ it("reports only its own renewal's failure", async () => {
   // A community refusing access isn't a failed sign-in.
   h.set({ failure: "authorization-denied" });
   expect(
-    await screen.findByText("Sign in again to keep Buzz open."),
+    await screen.findByText("Sign in again to keep fisleinn.mcm open."),
   ).toBeInTheDocument();
   vi.mocked(h.service.signIn).mockRejectedValueOnce(
     new Error("callback-refused"),
@@ -431,7 +431,7 @@ it("reports only its own renewal's failure", async () => {
   // A later session's warning doesn't carry the old attempt's failure.
   h.set({ revision: "next", failure: null });
   expect(
-    await screen.findByText("Sign in again to keep Buzz open."),
+    await screen.findByText("Sign in again to keep fisleinn.mcm open."),
   ).toBeInTheDocument();
 });
 

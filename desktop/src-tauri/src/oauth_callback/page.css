@@ -160,7 +160,7 @@ p {
 }
 
 /* Keep the federated card readable with enlarged text in a narrow window. */
-[data-provider="Buzz"] main {
+[data-provider="fisleinn.mcm"] main {
   padding: min(var(--space-panel-inset), 4vw);
 }
 

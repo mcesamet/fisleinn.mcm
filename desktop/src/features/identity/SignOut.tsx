@@ -96,7 +96,7 @@ export function SignOutDialog({
   return (
     <AlertDialog
       title="Remove your key from this device?"
-      description="Your private key is how you sign in to Buzz. This removes it from this device’s secure storage and signs you out of your organization, Builderlab and hosted communities. Account backups and copies saved elsewhere stay. Save a copy so you can sign back in."
+      description="Your private key is how you sign in to fisleinn.mcm. This removes it from this device’s secure storage and signs you out of your organization, Builderlab and hosted communities. Account backups and copies saved elsewhere stay. Save a copy so you can sign back in."
       onClose={onClose}
       pending={pending}
       actions={
@@ -116,7 +116,7 @@ export function SignOutDialog({
     >
       {backedUp === false && (
         <p className="mb-3 text-body text-standard">
-          Buzz can’t confirm a backup of this key from this computer. If you
+          fisleinn.mcm can’t confirm a backup of this key from this computer. If you
           haven’t saved it somewhere else, you’ll lose access to this identity
           and its communities for good. Copy your private key and keep it
           somewhere safe before you remove it.
@@ -131,7 +131,7 @@ export function SignOutDialog({
           onCheckedChange={setHaveKey}
         />
         <Checkbox
-          label="Also erase everything else Buzz stores on this device"
+          label="Also erase everything else fisleinn.mcm stores on this device"
           checked={wipe}
           disabled={pending || wipeRefusal !== null}
           onCheckedChange={(checked) => {
@@ -175,7 +175,7 @@ export function SignOutDialog({
         )}
         {!wipe && (
           <p className="text-body-sm text-muted">
-            Your settings, agents and other Buzz data stay on this device. Sign
+            Your settings, agents and other fisleinn.mcm data stay on this device. Sign
             back in with this key and they’ll be here. Agents start only for
             this key.
           </p>

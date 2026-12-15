@@ -572,7 +572,7 @@ it("keeps dispatching when a host id shadows an Object.prototype name or a resol
   expect(b.listeners.size).toBe(0);
 });
 
-it("keeps host shortcut methods to Buzz", async () => {
+it("keeps host shortcut methods to fisleinn.mcm", async () => {
   const b = browser(),
     root = new Context(),
     restart = vi.fn(),
@@ -789,7 +789,7 @@ it("keeps open modals, password fields and recovery chords from keymap scopes", 
   const service = new ShortcutsService(root, b.host);
   service.registerHost({
     id: "app-reload",
-    title: "Reload Buzz",
+    title: "Reload fisleinn.mcm",
     binding: { key: "r", mod: true },
     allowInEditable: true,
     allowInModal: true,

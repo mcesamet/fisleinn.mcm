@@ -126,7 +126,7 @@ describe("start failures", () => {
       {
         docs: `MCP client for \`docs\` failed to start: MCP startup failed: bad\ntoken s3cret ${"x".repeat(200)}`,
         github: "inherited",
-        buzz: "Buzz's own",
+        buzz: "fisleinn.mcm's own",
       },
       { [envName("00000000000000aa", "TOKEN")]: "s3cret" },
     );

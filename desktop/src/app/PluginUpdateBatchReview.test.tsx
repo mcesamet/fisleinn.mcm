@@ -95,7 +95,7 @@ function setup() {
       const installed = required(
         initial.find(({ manifest }) => manifest.id === review.id),
       );
-      if (installed === weather) throw new Error("Needs a newer Buzz");
+      if (installed === weather) throw new Error("Needs a newer fisleinn.mcm");
       pending = {
         token: `preview-${crypto.randomUUID()}`,
         source: url,
@@ -256,7 +256,7 @@ it("reviews one exact set, leaves new access unchecked with Select all, and cont
       "true",
     );
   }
-  expect(dialog.getByText("Needs a newer Buzz")).toBeVisible();
+  expect(dialog.getByText("Needs a newer fisleinn.mcm")).toBeVisible();
   expect(dialog.getByText(/can't request its own update/)).toBeVisible();
   expect(dialog.getByText(/package is already installed/)).toBeVisible();
   const previewed = f.url.mock.calls.map(([, , review]) => review.id);
@@ -272,7 +272,7 @@ it("reviews one exact set, leaves new access unchecked with Select all, and cont
     expect(dialog.getByText("bin/sample-tool")).toBeVisible();
     expect(
       dialog.getByText(
-        "Buzz resolves the program without an executable hash pin.",
+        "fisleinn.mcm resolves the program without an executable hash pin.",
       ),
     ).toBeVisible();
   });

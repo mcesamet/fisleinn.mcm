@@ -900,7 +900,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       expect(await mode(database)).toBe(0o600);
     }
     expect(out.unknown).toBe(
-      "acme isn't one of Pi's built-in providers, and no Pi package Buzz loaded adds it. Buzz loads the packages in Pi's settings when it starts. Choose another provider in the agent's Identity tab.",
+      "acme isn't one of Pi's built-in providers, and no Pi package fisleinn.mcm loaded adds it. fisleinn.mcm loads the packages in Pi's settings when it starts. Choose another provider in the agent's Identity tab.",
     );
     expect(out.a).toMatchObject({ status: "done", calls: 1 });
     expect(out.a.tools).toEqual([
@@ -923,7 +923,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       conversation: out.a.conversation,
     });
     expect(JSON.stringify(out.blocked.messages)).toContain(
-      "[Buzz plugin: fixture-policy] Fixture blocks the command",
+      "[fisleinn.mcm plugin: fixture-policy] Fixture blocks the command",
     );
     expect(out.cleanupFailure).toMatchObject({
       status: "done",
@@ -977,7 +977,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
     // What a Buzz tool answered is what the model reads.
     expect(out.c.rewritten).toMatchObject({ text: "Rewritten arguments" });
     expect(out.c.results.at(-1)).toEqual([
-      { type: "text", text: "[Buzz plugin: fixture-policy]" },
+      { type: "text", text: "[fisleinn.mcm plugin: fixture-policy]" },
       { type: "text", text: "Replaced result" },
     ]);
     expect(out.stopped).toEqual({ status: "closed" });
@@ -1157,7 +1157,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
     expect(out.auth).toEqual({ result: signIn, stored: signIn });
     expect(out.cancelled).toEqual({ result: "AbortError", stored: signIn });
     expect(out.command).toMatch(
-      /^Buzz doesn't use `!command` or `\$NAME` keys/,
+      /^fisleinn\.mcm doesn't use `!command` or `\$NAME` keys/,
     );
     expect(out.environment).toBe(out.command);
     expect(out.whileWritten).toEqual(signIn);
@@ -1239,14 +1239,14 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       {
         source: "npm:pi-example",
         error:
-          "It isn't installed. Run `pi install npm:pi-example`, then restart Buzz",
+          "It isn't installed. Run `pi install npm:pi-example`, then restart fisleinn.mcm",
       },
       { source: "npm:..", error: "npm:.. doesn't name an npm package" },
       { source: "npm:", error: "npm: doesn't name an npm package" },
       {
         source: "git:github.com/example/pi-git",
         error:
-          "Buzz loads only Pi packages in a local folder or installed with `pi install npm:…`",
+          "fisleinn.mcm loads only Pi packages in a local folder or installed with `pi install npm:…`",
       },
       {
         source: "ssh://example.org/pi-git",
@@ -1265,7 +1265,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       {
         source: "../fetches",
         error:
-          "Provider fetched lists no models, and Buzz doesn't fetch a provider's models",
+          "Provider fetched lists no models, and fisleinn.mcm doesn't fetch a provider's models",
       },
       {
         source: "../legacy-wrap",
@@ -1302,7 +1302,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       ["shout", false, [{ type: "text", text: "HI" }]],
     ]);
     expect(out.unknown).toContain(
-      "nope isn't one of Pi's built-in providers, and no Pi package Buzz loaded adds it.",
+      "nope isn't one of Pi's built-in providers, and no Pi package fisleinn.mcm loaded adds it.",
     );
     expect(out.unknown).toContain("Run `pi install npm:pi-example`");
     expect(out.unknown).toContain(

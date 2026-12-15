@@ -314,7 +314,7 @@ function EditorBase({
           {recoveryProblem && <>. {recoveryProblem}</>}
           {openVersionHistory && (
             <>
-              {". Use a Buzz version that supports them, or open "}
+              {". Use a fisleinn.mcm version that supports them, or open "}
               <Button
                 variant="link"
                 size="text"

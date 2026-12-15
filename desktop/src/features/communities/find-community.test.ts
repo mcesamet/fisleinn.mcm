@@ -126,7 +126,7 @@ it.each([
     "not-buzz",
   ],
   [
-    "a Buzz relay with no community bound to this host",
+    "a fisleinn.mcm relay with no community bound to this host",
     {
       "/": new Response("relay: no community is configured for this host", {
         status: 404,

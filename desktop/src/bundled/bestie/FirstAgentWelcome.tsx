@@ -65,7 +65,7 @@ export function FirstAgentWelcome({
     <article
       className={`${messageStyles.message} ${styles.welcome}`}
       data-layout="timeline"
-      aria-label="Welcome to Buzz"
+      aria-label="Welcome to fisleinn.mcm"
     >
       <span className={messageStyles.messageGutter} />
       <div className={messageStyles.messageBody}>
@@ -90,7 +90,7 @@ export function FirstAgentWelcome({
           </div>
           <div className={messageStyles.messageBubble}>
             <div className={messageStyles.text}>
-              <h3>Welcome to Buzz!</h3>
+              <h3>Welcome to fisleinn.mcm!</h3>
               <p>
                 Since I’m your first agent, you can find me at the top of the
                 left sidebar. As you create more agents, you can change who
@@ -98,7 +98,7 @@ export function FirstAgentWelcome({
               </p>
               <p>
                 In addition to any instructions you’ve given me during setup, I
-                can also answer questions about working in Buzz.
+                can also answer questions about working in fisleinn.mcm.
               </p>
               <p>Ask away, or tell me what you’d like to work on.</p>
             </div>

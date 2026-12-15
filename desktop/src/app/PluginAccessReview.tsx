@@ -90,7 +90,7 @@ function hostDeclarations(
       signature: `Agent execution: ${harness}`,
       title: "Agent execution:",
       label: `Run ${types.find((type) => type.key === harness)?.title ?? harness} on another host`,
-      hint: "Can run native agent code and read files on that host. Buzz keeps the agent's identity.",
+      hint: "Can run native agent code and read files on that host. fisleinn.mcm keeps the agent's identity.",
       icon: PlugIcon,
       details: <code className={styles.sourcePath}>{harness}</code>,
     })),
@@ -117,10 +117,10 @@ function hostDeclarations(
         details: (
           <p className="m-0">
             In a chat this plugin manages, agents get the plugin’s text for{" "}
-            {title} in place of the text Buzz gives them.
+            {title} in place of the text fisleinn.mcm gives them.
             {section?.owner &&
               " Your own choice for this part in Settings → Agent setup still applies there."}{" "}
-            When this plugin first manages a Codex chat that an earlier Buzz
+            When this plugin first manages a Codex chat that an earlier fisleinn.mcm
             version started, that chat starts over once, without its earlier
             context; on another computer, it asks for a new session.
           </p>
@@ -141,7 +141,7 @@ function hostDeclarations(
             <ExecutableArtifactDetails artifact={command.artifact} />
           ) : (
             <p className="mb-0 mt-2">
-              Buzz resolves the program without an executable hash pin.
+              fisleinn.mcm resolves the program without an executable hash pin.
             </p>
           )}
           <p className="mb-0 mt-2">
@@ -162,7 +162,7 @@ function hostDeclarations(
       title: "HTTPS origin:",
       name: `HTTPS origin ${origin}`,
       label: `Connect to ${origin}`,
-      hint: "Buzz can make HTTPS requests to this address for the plugin.",
+      hint: "fisleinn.mcm can make HTTPS requests to this address for the plugin.",
       icon: GlobeIcon,
       details: <code className={styles.sourcePath}>{origin}</code>,
     })),
@@ -204,7 +204,7 @@ function hostDeclarations(
               <p className="m-0">
                 Each request goes to port 443 on a public address and follows no
                 redirect: the plugin sees where a redirect points and decides
-                whether to ask again. Buzz reads at most the page's head and
+                whether to ask again. fisleinn.mcm reads at most the page's head and
                 returns only its preview fields, never the page itself. The
                 address check can't recognize internal sites that resolve to
                 public addresses, such as those reached through a company VPN,
@@ -223,13 +223,13 @@ function hostDeclarations(
               "Webhook gateway: the gateway a community advertises · create, update, list and delete your webhooks · signed as you",
             title: "Webhook gateway:",
             label: "Create, list and delete your webhooks in a community",
-            hint: "Buzz can create, update, list and delete your webhooks at the webhook gateway a community advertises, signed as you.",
+            hint: "fisleinn.mcm can create, update, list and delete your webhooks at the webhook gateway a community advertises, signed as you.",
             icon: GlobeIcon,
             details: (
               <p className="m-0">
                 The plugin names one of your communities rather than an address,
-                and Buzz checks that it is one. A plugin that gets around that
-                check could name another relay. Buzz reads the relay's info for
+                and fisleinn.mcm checks that it is one. A plugin that gets around that
+                check could name another relay. fisleinn.mcm reads the relay's info for
                 its webhook gateway, then creates, updates, lists and deletes
                 your webhooks there, signing each request with your identity.
                 Settings the plugin sends, including a provider's secret, go to
@@ -243,10 +243,10 @@ function hostDeclarations(
       ? [
           {
             key: "deviceSettingWrites",
-            signature: "Device settings: change Buzz's own preferences",
-            title: "Buzz settings:",
-            label: "Change Buzz settings on this device",
-            hint: "Can change Buzz's appearance, clock, name and conversation preferences, as if you changed them in Settings.",
+            signature: "Device settings: change fisleinn.mcm's own preferences",
+            title: "fisleinn.mcm settings:",
+            label: "Change fisleinn.mcm settings on this device",
+            hint: "Can change fisleinn.mcm's appearance, clock, name and conversation preferences, as if you changed them in Settings.",
             icon: GearIcon,
             details: (
               <p className="m-0">
@@ -263,14 +263,14 @@ function hostDeclarations(
         signature: `Federated authority ${manifest.host?.federatedIdentity?.authority}: ${operation.method} ${operation.path}`,
         title: `Federated authority ${manifest.host?.federatedIdentity?.authority}:`,
         label: `${operation.method} ${operation.path}`,
-        hint: "Buzz can call this route with your community session for the plugin.",
+        hint: "fisleinn.mcm can call this route with your community session for the plugin.",
         icon: GlobeIcon,
         details: <code className={styles.sourcePath}>{operation.path}</code>,
       }),
     ),
     ...(manifest.host?.processes ?? []).map((process) => ({
       key: `process:${process.id}`,
-      signature: `Process ${process.id}: ${JSON.stringify([process.program, ...(process.args ?? [])])}${process.bundled ? " (bundled with Buzz)" : ""}${process.chosen ? " (any program the plugin names)" : ""} · artifact: ${JSON.stringify(process.artifact ?? null)} · managed: ${JSON.stringify(process.managed ? { ...process.managed, origins: manifest.host?.networkOrigins ?? [] } : null)} and any further arguments · stdin, full user access`,
+      signature: `Process ${process.id}: ${JSON.stringify([process.program, ...(process.args ?? [])])}${process.bundled ? " (bundled with fisleinn.mcm)" : ""}${process.chosen ? " (any program the plugin names)" : ""} · artifact: ${JSON.stringify(process.artifact ?? null)} · managed: ${JSON.stringify(process.managed ? { ...process.managed, origins: manifest.host?.networkOrigins ?? [] } : null)} and any further arguments · stdin, full user access`,
       title: `Process ${process.id}:`,
       label: process.chosen
         ? "Start any program the plugin names"
@@ -291,14 +291,14 @@ function hostDeclarations(
               args={process.args ?? []}
             />
           )}
-          {process.bundled && <p className="mb-0 mt-2">Bundled with Buzz.</p>}
+          {process.bundled && <p className="mb-0 mt-2">Bundled with fisleinn.mcm.</p>}
           {process.artifact && (
             <ExecutableArtifactDetails artifact={process.artifact} />
           )}
           {process.managed && (
             <div className="mt-2 break-all">
               <p className="m-0">
-                Copy Buzz installs per version:{" "}
+                Copy fisleinn.mcm installs per version:{" "}
                 <code>
                   {process.managed.dir}/&lt;version&gt;/
                   {process.managed.entry ?? process.program}
@@ -346,7 +346,7 @@ function hostDeclarations(
               "MCP servers: tools served to local agents over loopback HTTP",
             title: "MCP servers:",
             label: "Provide tools to local agents",
-            hint: "Exposes plugin tools through Buzz’s local MCP server.",
+            hint: "Exposes plugin tools through fisleinn.mcm’s local MCP server.",
             icon: PlugIcon,
             details: (
               <p className="m-0">
@@ -415,7 +415,7 @@ function hostDeclarations(
                 </p>
                 {!!manifest.host.privateFolders?.length && (
                   <p className="m-0">
-                    Fully manages, and may delete anything in, Buzz’s private
+                    Fully manages, and may delete anything in, fisleinn.mcm’s private
                     folders{" "}
                     <code>{manifest.host.privateFolders.join(", ")}</code>.
                   </p>
@@ -475,7 +475,7 @@ function ComputerAccessAccordion({ accordionKey }: { accordionKey: string }) {
                 listed.
               </p>
               <p className="mb-0 mt-3 text-muted">
-                These declarations describe what the plugin asks Buzz to do.
+                These declarations describe what the plugin asks fisleinn.mcm to do.
                 They don’t limit what its code can do.
               </p>
             </section>

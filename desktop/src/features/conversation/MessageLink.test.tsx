@@ -796,7 +796,7 @@ it("lets registered renderers own chat link presentation like other links", () =
   expect(link).toHaveTextContent("Link face");
 });
 
-it("treats same-community HTTPS /open/ links as internal Buzz links and leaves other origins external", async () => {
+it("treats same-community HTTPS /open/ links as internal fisleinn.mcm links and leaves other origins external", async () => {
   const user = userEvent.setup();
   const origin = "https://community.example";
   const scope = `${origin}:${"f".repeat(64)}`;
@@ -819,7 +819,7 @@ it("treats same-community HTTPS /open/ links as internal Buzz links and leaves o
     key: "test/buzz",
     order: 0,
     matches: (href) => href.startsWith("buzz://"),
-    component: () => <span>Buzz face</span>,
+    component: () => <span>fisleinn.mcm face</span>,
   };
   const entries = [externalRenderer, buzzRenderer];
   const registry = {
@@ -839,7 +839,7 @@ it("treats same-community HTTPS /open/ links as internal Buzz links and leaves o
     </ToastProvider>,
   );
   const sameLink = screen.getByRole("link");
-  expect(sameLink).toHaveTextContent("Buzz face");
+  expect(sameLink).toHaveTextContent("fisleinn.mcm face");
   expect(sameLink).toHaveAttribute("href", sameHref);
   // Click opens in-app instead of following the HTTPS link externally.
   const click = new MouseEvent("click", { bubbles: true, cancelable: true });

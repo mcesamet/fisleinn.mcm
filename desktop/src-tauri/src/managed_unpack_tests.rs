@@ -104,7 +104,7 @@ fn refuses_extension_metadata_past_its_budget() {
     let result = unpack_within(&gz.finish().unwrap()[..], &dir.path().join("out"), 64, 8);
     assert_eq!(
         result,
-        Err("The package unpacks to more than Buzz allows".into())
+        Err("The package unpacks to more than fisleinn.mcm allows".into())
     );
 }
 
@@ -223,7 +223,7 @@ fn a_pax_size_of_zero_raises_no_budget() {
     });
     assert_eq!(
         unpack_big(&archive),
-        Err("The package unpacks to more than Buzz allows".into())
+        Err("The package unpacks to more than fisleinn.mcm allows".into())
     );
 }
 

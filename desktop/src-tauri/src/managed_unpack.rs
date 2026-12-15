@@ -55,7 +55,7 @@ fn unpack_within(
         inner: flate2::read::GzDecoder::new(source),
         budget: budget.clone(),
     });
-    let too_large = || "The package unpacks to more than Buzz allows".to_string();
+    let too_large = || "The package unpacks to more than fisleinn.mcm allows".to_string();
     let bad = |error: io::Error| {
         if budget.over.get() {
             too_large()

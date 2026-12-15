@@ -277,7 +277,7 @@ describe("communityListing", () => {
       [{ publicPages: true }, "Read link previews from any public website"],
       [{ publicImages: true }, "Load images from any public website"],
       [{ managedFiles: true }, "Save temporary files"],
-      [{ deviceSettingWrites: true }, "Change Buzz settings on this device"],
+      [{ deviceSettingWrites: true }, "Change fisleinn.mcm settings on this device"],
       [
         { webhookGateway: true },
         "Create, list and delete your webhooks in a community",
@@ -759,7 +759,7 @@ describe("loadCommunity", () => {
     ).toHaveLength(8);
   });
 
-  it("is empty when the community isn't ready or this Buzz can't read repositories", async () => {
+  it("is empty when the community isn't ready or this fisleinn.mcm can't read repositories", async () => {
     const repos = [
       {
         dtag: "shelf",
@@ -844,7 +844,7 @@ describe("From this community", () => {
     );
     await act(async () =>
       fireEvent.click(
-        within(card).getByRole("button", { name: "Add to Buzz" }),
+        within(card).getByRole("button", { name: "Add to fisleinn.mcm" }),
       ),
     );
     expect(requestInstall).toHaveBeenCalledWith({
@@ -1266,7 +1266,7 @@ describe("Add your plugin, with a community to share in", () => {
     expect(within(dialog).getAllByRole("textbox")[0]).toBe(repository);
   });
 
-  it("offers only the public form when this Buzz can't read repositories", async () => {
+  it("offers only the public form when this fisleinn.mcm can't read repositories", async () => {
     const dialog = await dialogWith(relayWith([], { git: false }).relay);
     expect(
       within(dialog).queryByRole("button", { name: "This community" }),

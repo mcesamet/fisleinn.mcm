@@ -94,7 +94,7 @@ it.each([
   { mode: "own-setup", savedKey: true },
   { mode: "api-key" },
 ] as const)(
-  "quotes Claude once, Buzz's own refusal never, and leaves other errors alone ($mode, $savedKey)",
+  "quotes Claude once, fisleinn.mcm's own refusal never, and leaves other errors alone ($mode, $savedKey)",
   (recovery) => {
     const told = context(recovery);
     const report = formatClaudeTurnError(EXPIRED, told);

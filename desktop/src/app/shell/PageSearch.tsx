@@ -218,7 +218,7 @@ export function PageSearch({
   useEffect(() => {
     const removeShortcut = services?.shortcuts.registerHost({
       id: SEARCH_ID,
-      title: "Search Buzz",
+      title: "Search fisleinn.mcm",
       binding: SEARCH_BINDINGS,
       order: HOST_SHORTCUT_ORDER.search,
       allowInEditable: true,
@@ -226,7 +226,7 @@ export function PageSearch({
     });
     const removeCommand = services?.commands?.registerHost({
       id: "search.global",
-      title: "Search Buzz",
+      title: "Search fisleinn.mcm",
       forPlugins: true,
       run: begin,
     });
@@ -367,8 +367,8 @@ export function PageSearch({
         variant="inverted"
         size="sm"
         shape="capsule"
-        aria-label="Search Buzz"
-        title={`Search Buzz (${formatBinding(binding, apple).text})`}
+        aria-label="Search fisleinn.mcm"
+        title={`Search fisleinn.mcm (${formatBinding(binding, apple).text})`}
         onClick={() => {
           trigger.current?.focus();
           begin();
@@ -389,7 +389,7 @@ export function PageSearch({
           escaped.current = true;
           return false;
         }}
-        title={scopedChannelId ? "Search this conversation" : "Search Buzz"}
+        title={scopedChannelId ? "Search this conversation" : "Search fisleinn.mcm"}
         footerGap="none"
         motion="default"
         dismissOnOutsideClick
@@ -590,7 +590,7 @@ function CommunitySearch({
         query={query}
         onQueryChange={onQueryChange}
         input={input}
-        label={scopedChannelId ? "Search this conversation" : "Search Buzz"}
+        label={scopedChannelId ? "Search this conversation" : "Search fisleinn.mcm"}
         scope={
           scopedChannelId
             ? {
@@ -740,7 +740,7 @@ function CommunitySearch({
           const tag = `@${agent.name}`;
           const ask = () => {
             writeView(scopeKey, NEW_CHAT_DRAFT, {
-              text: `${tag} Search Buzz to answer: ${question}`,
+              text: `${tag} Search fisleinn.mcm to answer: ${question}`,
               recipients: [
                 {
                   pubkey: agent.pubkey,

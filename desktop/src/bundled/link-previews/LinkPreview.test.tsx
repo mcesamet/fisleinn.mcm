@@ -42,7 +42,7 @@ it("shows the link's real domain beside the page's own site name", async () => {
   expect(open).toHaveBeenCalledOnce();
 });
 
-it("leaves a click Buzz can't open to the browser, and modified clicks alone", async () => {
+it("leaves a click fisleinn.mcm can't open to the browser, and modified clicks alone", async () => {
   const open = vi.fn(() => false);
   render(
     <LinkPreview

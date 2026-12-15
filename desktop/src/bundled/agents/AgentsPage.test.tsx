@@ -678,7 +678,7 @@ it("opens the side panel with the type's tabs and the app's Settings and Memory 
   );
 });
 
-it("opens memory Buzz links in their community and rejects a retired page's callback", async () => {
+it("opens memory fisleinn.mcm links in their community and rejects a retired page's callback", async () => {
   const user = userEvent.setup();
   const viewer = "f".repeat(64),
     channelId = "11111111-1111-4111-8111-111111111111",
@@ -1293,7 +1293,7 @@ it("requires a fresh harness preview after another device edits settings", async
     "Unsaved Settings changes will be discarded when you continue.",
   );
   expect(dialog).toHaveTextContent(
-    "Saving stops anything the agent is working on, in every community, and Buzz then offers to resume",
+    "Saving stops anything the agent is working on, in every community, and fisleinn.mcm then offers to resume",
   );
   await user.click(within(dialog).getByRole("button", { name: "Continue" }));
   await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
@@ -2880,7 +2880,7 @@ it("makes a team of chosen agents and lists it with its members", async () => {
   agents.teamSync.mockReturnValue({ local: "failed" });
   act(() => notify());
   expect(form).toHaveTextContent(
-    "Only on this Mac. Moving it to the community failed; Buzz will try again.",
+    "Only on this Mac. Moving it to the community failed; fisleinn.mcm will try again.",
   );
   await user.click(screen.getByRole("button", { name: "Delete team" }));
   let dialog = await screen.findByRole("alertdialog", { name: "Delete Crew?" });

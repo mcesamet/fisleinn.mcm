@@ -25,7 +25,7 @@ const sections = [
     id: "agents",
     title: "Remote agents",
     icon: RobotIcon,
-    description: "Agents take on work for you in Buzz.",
+    description: "Agents take on work for you in fisleinn.mcm.",
     action: "Set up an agent",
   },
   {

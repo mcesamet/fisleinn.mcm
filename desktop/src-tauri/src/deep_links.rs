@@ -36,6 +36,11 @@ fn scheme(raw: &str) -> Option<&str> {
 impl DeepLinks {
     /// Hold one OS-delivered URL for the webview.
     fn push(&self, raw: &str) -> Result<(), String> {
+        let normalized;
+        let raw = if let Some(rest) = raw.strip_prefix("fisleinn://") {
+            normalized = format!("buzz://{rest}");
+            normalized.as_str()
+        } else { raw };
         if scheme(raw) != Some(SCHEME) {
             return Err("Not a buzz deep-link scheme".to_owned());
         }
@@ -74,10 +79,10 @@ pub(crate) fn focus_main<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
             return;
         };
         if let Err(error) = crate::notifications::focus(&window) {
-            eprintln!("Could not focus Buzz for a deep link: {error}");
+            eprintln!("Could not focus fisleinn.mcm for a deep link: {error}");
         }
     }) {
-        eprintln!("Could not focus Buzz for a deep link: {error}");
+        eprintln!("Could not focus fisleinn.mcm for a deep link: {error}");
     }
 }
 
@@ -138,7 +143,7 @@ fn claim_macos_default(bundle_id: &str) -> Result<(), i32> {
         fn LSSetDefaultHandlerForURLScheme(scheme: *const NSString, bundle: *const NSString)
             -> i32;
     }
-    let scheme = NSString::from_str(SCHEME);
+    let scheme = NSString::from_str("fisleinn");
     let bundle = NSString::from_str(bundle_id);
     match unsafe { LSSetDefaultHandlerForURLScheme(&*scheme, &*bundle) } {
         0 => Ok(()),
@@ -179,12 +184,12 @@ mod tests {
     }
 
     #[test]
-    fn the_committed_config_declares_buzz_and_nothing_else() {
+    fn the_committed_config_declares_fisleinn_and_nothing_else() {
         let config: serde_json::Value =
             serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
         assert_eq!(
             config["plugins"]["deep-link"]["desktop"]["schemes"],
-            serde_json::json!([SCHEME])
+            serde_json::json!(["fisleinn"])
         );
     }
 

@@ -22,7 +22,7 @@ function textOf(markup: string) {
 const docHref =
   "buzz://plugin?id=com.squareup.docs&page=docs&route.view=doc&route.community=https%3A%2F%2Fexample.com&route.channel=11111111-1111-4111-8111-111111111111&route.id=22222222-2222-4222-8222-222222222222";
 
-it("claims recognised services and Buzz entities by default and unknown websites as a catch-all", () => {
+it("claims recognised services and fisleinn.mcm entities by default and unknown websites as a catch-all", () => {
   let renderer: LinkRenderer | undefined;
   apply({
     conversation: { registerLink: (value: LinkRenderer) => (renderer = value) },
@@ -36,7 +36,7 @@ it("claims recognised services and Buzz entities by default and unknown websites
   expect(order("https://example.com/")).toBe(100);
 });
 
-it("identifies exact GitHub hosts, ordinary websites, and Buzz entity links", () => {
+it("identifies exact GitHub hosts, ordinary websites, and fisleinn.mcm entity links", () => {
   expect(linkKind("https://github.com/block/buzz")).toBe("github");
   expect(linkKind("https://github.com.example.com/block/buzz")).toBe("web");
   expect(linkKind("https://example.com/github.com")).toBe("web");
@@ -67,11 +67,11 @@ it.each([
   [
     "buzz://plugin?id=com.example.catalog&page=detail",
     "buzz",
-    "Buzz",
+    "fisleinn.mcm",
     "message-circle",
   ],
 ])(
-  "renders semantic Buzz labels and icons for %s",
+  "renders semantic fisleinn.mcm labels and icons for %s",
   (href, kind, label, icon) => {
     const html = renderToStaticMarkup(<LinkLabel href={href} />);
     expect(html).toContain(`data-link-kind="${kind}"`);
@@ -301,7 +301,7 @@ it("keeps the icon with the whole first character of a label", () => {
   expect(container.textContent).toBe("👩🏽‍💻-builders");
 });
 
-it("renders same-community HTTPS /open/ links as Buzz links and leaves other origins as web", () => {
+it("renders same-community HTTPS /open/ links as fisleinn.mcm links and leaves other origins as web", () => {
   const origin = "https://community.example";
   const event = "a".repeat(64);
   const root = "b".repeat(64);

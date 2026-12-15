@@ -138,7 +138,7 @@ export class CommandsService extends Service implements Commands {
   /** Host composition only; not part of the injected plugin contract. */
   registerHost(command: HostCommandDefinition): () => void {
     if (this.ctx.pluginOwner)
-      throw new Error("Only Buzz can register host commands");
+      throw new Error("Only fisleinn.mcm can register host commands");
     if (!command.id) throw new Error("Command id must be non-empty");
     if (this.hostCommands.has(command.id))
       throw new Error(`Host command already registered: ${command.id}`);

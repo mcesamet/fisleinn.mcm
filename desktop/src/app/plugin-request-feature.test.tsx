@@ -38,7 +38,7 @@ const browser = {
   id: "example.browser",
   name: "Browser",
   apiVersion: 1 as const,
-  description: "Open HTTP(S) links in Buzz's side panel.",
+  description: "Open HTTP(S) links in fisleinn.mcm's side panel.",
 };
 const agentKey = keypair();
 const reason = "Open the staging site you linked";

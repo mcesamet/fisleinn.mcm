@@ -14,7 +14,7 @@ const names = (agents: readonly Agent[]) =>
     agents.map((agent) => agent.name),
   );
 const wereWorking = (agents: readonly Agent[]) =>
-  `${names(agents)} ${agents.length === 1 ? "was" : "were"} working when Buzz closed or reloaded.`;
+  `${names(agents)} ${agents.length === 1 ? "was" : "were"} working when fisleinn.mcm closed or reloaded.`;
 /** Why the interrupted agents stopped: Buzz closing or reloading, a change of
  * their harness, or both. */
 const stopped = (service: Agents, agents: readonly Agent[]) => {
@@ -25,7 +25,7 @@ const stopped = (service: Agents, agents: readonly Agent[]) => {
   const one = agents.length === 1;
   return switched === agents.length
     ? `${names(agents)} ${one ? "was" : "were"} stopped when ${one ? "its" : "their"} harness changed.`
-    : `${names(agents)} were working when Buzz closed or reloaded, or when a harness changed.`;
+    : `${names(agents)} were working when fisleinn.mcm closed or reloaded, or when a harness changed.`;
 };
 
 /** Asks the owner whether agents that were working when the app last closed

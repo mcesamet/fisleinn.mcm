@@ -37,7 +37,7 @@ export class PluginDevelopmentService extends Service {
   plugins(): PluginManager {
     const owner = this.ctx.pluginOwner;
     if (!owner || !isBundledOwner(owner) || owner.id !== PLUGIN_DEVELOPMENT)
-      throw new Error("Only Buzz's Plugin development plugin manages plugins.");
+      throw new Error("Only fisleinn.mcm's Plugin development plugin manages plugins.");
     return managerOf(this)();
   }
 }

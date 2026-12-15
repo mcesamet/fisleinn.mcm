@@ -527,7 +527,7 @@ export class ClaudeSetup {
     const status = this.state.status;
     if (status?.state === "outdated")
       throw new Error(
-        `Claude ${status.version} is older than Buzz needs (${MIN_VERSION}), and updating it failed. Update it in Settings.`,
+        `Claude ${status.version} is older than fisleinn.mcm needs (${MIN_VERSION}), and updating it failed. Update it in Settings.`,
       );
   }
   /** Makes `work` what deliveries wait on, until it ends. */
@@ -644,7 +644,7 @@ export class ClaudeSetup {
       return;
     if (compareVersions(latest, MIN_VERSION) < 0)
       throw new Error(
-        `Claude ${latest} is older than Buzz needs (${MIN_VERSION}).`,
+        `Claude ${latest} is older than fisleinn.mcm needs (${MIN_VERSION}).`,
       );
     const native = this.host;
     const platform = PLATFORMS[await native.platform()];
@@ -670,7 +670,7 @@ export class ClaudeSetup {
       this.refused.add(latest);
       const reason = `Claude ${latest} failed its test: ${message(error)}`;
       this.set({
-        notice: current ? `${reason}. Buzz keeps using ${current}.` : reason,
+        notice: current ? `${reason}. fisleinn.mcm keeps using ${current}.` : reason,
       });
       throw new Error(reason);
     }

@@ -731,7 +731,7 @@ describe("harnessKit.reply", () => {
 });
 
 describe("harnessKit.tools", () => {
-  it("answers MCP with the Buzz tools", async () => {
+  it("answers MCP with the fisleinn.mcm tools", async () => {
     const { kit, agent } = setup();
     const handler = kit.tools(agent);
     const listed = (await handler({
@@ -748,7 +748,7 @@ describe("harnessKit.tools", () => {
       method: "initialize",
       params: {},
     })) as { result: { instructions?: string } };
-    expect(started.result.instructions).toContain("Read and act in Buzz");
+    expect(started.result.instructions).toContain("Read and act in fisleinn.mcm");
   });
 
   it("answers a message without a jsonrpc field", async () => {

@@ -166,8 +166,8 @@ export function LinkedKeyCheck({
   const account = session?.email ?? "Your Builderlab account";
   const prompt = found.restorable ? (
     <AlertDialog
-      title="Your account has a different Buzz identity"
-      description={`${account} uses a different Buzz identity than the one on this computer. Choose which one to use here.`}
+      title="Your account has a different fisleinn.mcm identity"
+      description={`${account} uses a different fisleinn.mcm identity than the one on this computer. Choose which one to use here.`}
       onClose={dismiss}
       initialFocus={keep}
       actions={
@@ -188,13 +188,13 @@ export function LinkedKeyCheck({
   ) : (
     <AlertDialog
       title="Your account’s identity is on another device"
-      description={`${account} uses a Buzz identity that isn’t on this computer and isn’t backed up, so Buzz keeps using this computer’s identity.`}
+      description={`${account} uses a fisleinn.mcm identity that isn’t on this computer and isn’t backed up, so fisleinn.mcm keeps using this computer’s identity.`}
       onClose={dismiss}
       actions={<Button onClick={dismiss}>OK</Button>}
     >
       <p className="m-0 text-body text-subtle">
-        To use it here, open Buzz on the device that has it and back up its key
-        in Settings → Identity. Buzz then offers to switch.
+        To use it here, open fisleinn.mcm on the device that has it and back up its key
+        in Settings → Identity. fisleinn.mcm then offers to switch.
       </p>
     </AlertDialog>
   );

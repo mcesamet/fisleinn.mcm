@@ -54,7 +54,7 @@ export function Invited({
         </h1>
         <p className="mt-2 text-body text-subtle">
           You need an account to join. Your browser will open so you can create
-          one or sign in, then you’ll come back to Buzz to join.
+          one or sign in, then you’ll come back to fisleinn.mcm to join.
         </p>
       </div>
       <FoundCommunityRow found={found} address={found.host} />
@@ -88,7 +88,7 @@ export function Invited({
               data-return-focus="sign-up"
               onClick={() => onStart(true)}
             >
-              I’m new to Buzz
+              I’m new to fisleinn.mcm
             </Button>
             <Button
               size="lg"
@@ -96,7 +96,7 @@ export function Invited({
               data-return-focus="returning"
               onClick={onFindAccount}
             >
-              I’ve used Buzz before
+              I’ve used fisleinn.mcm before
             </Button>
           </>
         )}

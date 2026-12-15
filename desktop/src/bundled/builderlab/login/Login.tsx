@@ -10,7 +10,7 @@ import { LINK_REFUSAL_GUIDANCE } from "../link-outcomes";
 const kept = () =>
   brokerBuilderlab()
     ? "Your sign-in stays on the development server through app reloads, until you sign out or the session expires."
-    : "Buzz keeps your sign-in in your system keychain until you sign out.";
+    : "fisleinn.mcm keeps your sign-in in your system keychain until you sign out.";
 
 export function Login({
   session,
@@ -18,7 +18,7 @@ export function Login({
   active,
   showHeading = true,
   cancelOnUnmount = true,
-  unavailableReason = "Open the Buzz desktop app to sign in with Builderlab.",
+  unavailableReason = "Open the fisleinn.mcm desktop app to sign in with Builderlab.",
   openIdentity,
   notice = false,
   linkRefusal,
@@ -156,7 +156,7 @@ export function Login({
         </div>
         {available && state.status === "pending" && !state.checking && (
           <p role="status" className="m-0 text-body-sm text-secondary">
-            Finish sign-in in your browser, then return to Buzz.
+            Finish sign-in in your browser, then return to fisleinn.mcm.
           </p>
         )}
         {available && (state.error || linkRefused) && (
@@ -193,7 +193,7 @@ export function Login({
               {state.checking
                 ? "Checking your Builderlab sign-in…"
                 : state.status === "pending"
-                  ? "Finish sign-in in your browser, then return to Buzz."
+                  ? "Finish sign-in in your browser, then return to fisleinn.mcm."
                   : state.account
                     ? state.account.email
                       ? `Signed in as ${state.account.email}.`

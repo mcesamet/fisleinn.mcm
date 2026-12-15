@@ -201,7 +201,7 @@ export function PluginMenu({
       {confirmDelete && (
         <AlertDialog
           title={`Delete ${plugin.manifest.name}?`}
-          description={`Removes this plugin and its rollback history from Buzz. You can install it again later.${protection ?? ""}`}
+          description={`Removes this plugin and its rollback history from fisleinn.mcm. You can install it again later.${protection ?? ""}`}
           pending={busy || deleting}
           finalFocus={deleteTrigger}
           initialFocus={cancelDelete}

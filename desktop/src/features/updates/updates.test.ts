@@ -161,7 +161,7 @@ it.each(["check failed", "stale feed", "download failed"])(
 
 it("reports a refused restart and stays running", async () => {
   platform.relaunch.mockRejectedValueOnce(
-    "Agent shutdown incomplete; restart Buzz to finish the update: busy",
+    "Agent shutdown incomplete; restart fisleinn.mcm to finish the update: busy",
   );
   const updates = start();
   const { update, download, install } = handle();
@@ -174,7 +174,7 @@ it("reports a refused restart and stays running", async () => {
   expect(updates.snapshot()).toEqual({
     state: "error",
     message:
-      "Agent shutdown incomplete; restart Buzz to finish the update: busy",
+      "Agent shutdown incomplete; restart fisleinn.mcm to finish the update: busy",
   });
 });
 

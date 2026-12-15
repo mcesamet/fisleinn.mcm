@@ -139,7 +139,7 @@ it("won't save a reserved env name, and says so once the field is left", async (
   await userEvent.tab();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole("textbox", { name: "Workspace" }));
-  expect(screen.getByRole("alert")).toHaveTextContent("reserved for Buzz");
+  expect(screen.getByRole("alert")).toHaveTextContent("reserved for fisleinn.mcm");
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
   expect(saves).toHaveLength(0);
 });

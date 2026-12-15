@@ -613,7 +613,7 @@ it.each([
   "buzz:///?x=1",
   "buzz://#top",
 ])(
-  "a bare warm link (%s) only brings Buzz forward: no notice, visit or failure",
+  "a bare warm link (%s) only brings fisleinn.mcm forward: no notice, visit or failure",
   async (url) => {
     const t = harness(ready);
     await settle();

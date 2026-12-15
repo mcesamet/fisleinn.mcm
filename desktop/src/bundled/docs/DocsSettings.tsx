@@ -21,7 +21,7 @@ export function DocsSettings({
       <SettingsGroup>
         <SwitchPreferenceRow
           label="Load external images automatically"
-          description="Load images hosted outside Buzz in all Docs."
+          description="Load images hosted outside fisleinn.mcm in all Docs."
           checked={loadExternal}
           onCheckedChange={(checked) => {
             if (active()) preference.set(checked);

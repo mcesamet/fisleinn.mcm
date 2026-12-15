@@ -133,7 +133,7 @@ describe("problems", () => {
     "rejects the reserved env name %s",
     (name) => {
       expect(problems({ ...base, env: { [name]: "x" } })[0]).toContain(
-        "is reserved for Buzz",
+        "is reserved for fisleinn.mcm",
       );
     },
   );
@@ -204,7 +204,7 @@ describe("launch", () => {
     const forged = { ...base, env: { BUZZ_PRIVATE_KEY: "x" } };
     const stored = { ...forged, approval: await digest(forged) };
     expect(await launch(stored)).toEqual({
-      error: expect.stringContaining("reserved for Buzz"),
+      error: expect.stringContaining("reserved for fisleinn.mcm"),
     });
   });
 

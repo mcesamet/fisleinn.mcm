@@ -2146,7 +2146,7 @@ export class AgentsService extends Service implements Agents {
       memories: (slug, strong) => {
         const reads = ownerReads(this.relay(key), pubkey);
         if (!reads)
-          throw new Error("Memory can be edited once Buzz is connected.");
+          throw new Error("Memory can be edited once fisleinn.mcm is connected.");
         return reads.memoryListing(
           AbortSignal.timeout(MEMORY_EDIT_TIMEOUT_MS),
           slug,
@@ -2552,7 +2552,7 @@ export class AgentsService extends Service implements Agents {
       typeof tool.call !== "function"
     )
       throw new Error(
-        "Agent tools need a lowercase name no Buzz tool has, a description, a JSON object inputSchema and call",
+        "Agent tools need a lowercase name no fisleinn.mcm tool has, a description, a JSON object inputSchema and call",
       );
     // Reserved from registration, not activation: plugins starting together
     // are not active yet, and the second to take a name must fail.
@@ -2672,7 +2672,7 @@ export class AgentsService extends Service implements Agents {
       )
     )
       throw new Error(
-        "Attention command sources are built into Buzz. Update the Attention UI plugin.",
+        "Attention command sources are built into fisleinn.mcm. Update the Attention UI plugin.",
       );
     if (
       !plugin ||
@@ -4895,7 +4895,7 @@ export class AgentsService extends Service implements Agents {
       this.sessionState(key, place) === "unavailable"
     )
       throw new Error(
-        "Use session controls in the Buzz app that runs this agent.",
+        "Use session controls in the fisleinn.mcm app that runs this agent.",
       );
     await runnersOf(this).control(key, async () => {
       const current = shown();
@@ -6158,7 +6158,7 @@ export class AgentsService extends Service implements Agents {
       }
     if (failed.length)
       throw new Error(
-        `${identity.name} was deleted, but Buzz couldn't clear it as your Bestie in ${failed.join(", ")}. Open Bestie to choose another.`,
+        `${identity.name} was deleted, but fisleinn.mcm couldn't clear it as your Bestie in ${failed.join(", ")}. Open Bestie to choose another.`,
       );
   }
   /** Archives the config channel in the agent's home community, which it is
@@ -6532,7 +6532,7 @@ export class AgentsService extends Service implements Agents {
         const strands =
           !signal.aborted && this.bound.get(origin)?.binding === binding;
         const next = strands
-          ? "Try deleting it again, or remove it from Buzz anyway."
+          ? "Try deleting it again, or remove it from fisleinn.mcm anyway."
           : "Try deleting it again.";
         const running = agent.unfinished ? "" : " It may still be running.";
         const stranded =
@@ -6560,9 +6560,9 @@ export class AgentsService extends Service implements Agents {
           this.consent(agent, binding),
         );
       } catch (error) {
-        console.warn(`Agent ${agent.name} was not removed from Buzz`, error);
+        console.warn(`Agent ${agent.name} was not removed from fisleinn.mcm`, error);
         throw new Error(
-          `${agent.name} wasn't removed from Buzz: ${message(error).replace(/\.$/, "")}. Try again.`,
+          `${agent.name} wasn't removed from fisleinn.mcm: ${message(error).replace(/\.$/, "")}. Try again.`,
         );
       }
       await this.handOnHosted(agent, binding);
@@ -6611,7 +6611,7 @@ export class AgentsService extends Service implements Agents {
       await handOnMainAgent(binding.session, pubkey);
     } catch {
       throw new Error(
-        `${name} was deleted, but Buzz couldn't clear it as your Bestie. Open Bestie to choose another.`,
+        `${name} was deleted, but fisleinn.mcm couldn't clear it as your Bestie. Open Bestie to choose another.`,
       );
     }
   }
@@ -7767,7 +7767,7 @@ export class AgentsService extends Service implements Agents {
     const type = this.types().find((type) => type.key === agent.type);
     if (!type?.retire)
       throw new Error(
-        "This runtime cannot safely change protection while Buzz is open",
+        "This runtime cannot safely change protection while fisleinn.mcm is open",
       );
     await runnersOf(this).retype(agent.key, agent.name, async () => {
       if (protecting)

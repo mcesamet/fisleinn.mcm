@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Buzz",
+  "productName": "fisleinn.mcm",
   "version": "1.0.1",
   "identifier": "xyz.block.buzz.desktop",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Buzz",
+        "title": "fisleinn.mcm",
         "dragDropEnabled": false,
         "width": 1200,
         "height": 800,
@@ -50,7 +50,7 @@
   },
   "plugins": {
     "deep-link": {
-      "desktop": { "schemes": ["buzz"] }
+      "desktop": { "schemes": ["fisleinn"] }
     }
   }
 }

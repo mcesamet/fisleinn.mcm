@@ -268,7 +268,7 @@ export class ShortcutsService extends Service implements Shortcuts {
    * eligibility, outside any editable. Plugins use `ctx.commands`. */
   runHost(id: string): boolean {
     if (this.ctx.pluginOwner)
-      throw new Error("Only Buzz can run host shortcuts");
+      throw new Error("Only fisleinn.mcm can run host shortcuts");
     const shortcut = this.hostBindings.get(id);
     if (
       !shortcut ||
@@ -310,7 +310,7 @@ export class ShortcutsService extends Service implements Shortcuts {
   /** Host composition only: queue observers without delaying ordinary dispatch. */
   notifyReload() {
     if (this.ctx.pluginOwner)
-      throw new Error("Only Buzz can notify reload observers");
+      throw new Error("Only fisleinn.mcm can notify reload observers");
     for (const entry of this.reloadObservers.snapshot()) {
       void Promise.resolve()
         .then(() => {
@@ -327,7 +327,7 @@ export class ShortcutsService extends Service implements Shortcuts {
   /** Host composition only; not part of the injected plugin contract. */
   registerHost(shortcut: HostShortcutDefinition, { local = false } = {}) {
     if (this.ctx.pluginOwner)
-      throw new Error("Only Buzz can register host shortcuts");
+      throw new Error("Only fisleinn.mcm can register host shortcuts");
     const entry: HostShortcut = Object.freeze({
       ...normalizeShortcut(shortcut),
       local,
@@ -347,12 +347,12 @@ export class ShortcutsService extends Service implements Shortcuts {
   /** Host-only read path for Settings; plugins keep seeing only contributions. */
   hostSnapshot() {
     if (this.ctx.pluginOwner)
-      throw new Error("Only Buzz can read host shortcuts");
+      throw new Error("Only fisleinn.mcm can read host shortcuts");
     return this.hostReady;
   }
   hostSubscribe(listener: () => void) {
     if (this.ctx.pluginOwner)
-      throw new Error("Only Buzz can subscribe to host shortcuts");
+      throw new Error("Only fisleinn.mcm can subscribe to host shortcuts");
     this.hostListeners.add(listener);
     return () => {
       this.hostListeners.delete(listener);

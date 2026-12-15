@@ -43,7 +43,7 @@ export function useLegacyIdentityOffer(identity: Identity, open: boolean) {
   const dismiss = () => setOffered(false);
   const offer = (
     <AlertDialog
-      title="Continue with your Buzz identity?"
+      title="Continue with your fisleinn.mcm identity?"
       description="Old Buzz was used on this device. Continue with the identity it saved instead of setting up a new one. Your computer may ask you to allow access."
       onClose={dismiss}
       pending={state.busy}

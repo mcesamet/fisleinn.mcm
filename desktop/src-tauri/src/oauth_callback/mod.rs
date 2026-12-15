@@ -494,13 +494,13 @@ async fn reply(
     };
     let artwork = base64::engine::general_purpose::STANDARD.encode(include_bytes!("cubes.webp"));
     let artwork = include_str!("artwork.html").replace("{{artwork}}", &artwork);
-    let provider = if builderlab { "Builderlab" } else { "Buzz" };
+    let provider = if builderlab { "Builderlab" } else { "fisleinn.mcm" };
     let mark = if builderlab {
         include_str!("../../../public/builderlab-mark.svg")
     } else {
         include_str!("../../../public/buzz-mark.svg")
     };
-    let label = if builderlab { "" } else { "<span>Buzz</span>" };
+    let label = if builderlab { "" } else { "<span>fisleinn.mcm</span>" };
     let brand = include_str!("brand.html")
         .replace("{{provider}}", provider)
         .replace("{{mark}}", mark)

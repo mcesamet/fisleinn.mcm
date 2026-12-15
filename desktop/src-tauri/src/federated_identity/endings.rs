@@ -182,7 +182,7 @@ pub(super) fn add(endings: &mut Vec<Ending>, path: Option<&Path>, ending: Ending
                 return;
             }
             if failed.is_some() {
-                eprintln!("Buzz could not save why the sign-in ended");
+                eprintln!("fisleinn.mcm could not save why the sign-in ended");
             }
             endings.push(ending);
             keep_newest(endings);

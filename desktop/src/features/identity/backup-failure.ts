@@ -51,12 +51,12 @@ export const BACKUP_FAILURES = {
   },
   other_key_linked: {
     message:
-      "Your Builderlab account already has a different Buzz identity, so this one can’t be backed up there, and communities may refuse it when you sign in with this account. You may have used this identity with a different email before. Try that one. If that doesn’t work, contact support.",
+      "Your Builderlab account already has a different fisleinn.mcm identity, so this one can’t be backed up there, and communities may refuse it when you sign in with this account. You may have used this identity with a different email before. Try that one. If that doesn’t work, contact support.",
     retryable: false,
   },
   invalid_service: {
     message:
-      "Buzz couldn’t verify Builderlab’s backup service, so your key wasn’t sent.",
+      "fisleinn.mcm couldn’t verify Builderlab’s backup service, so your key wasn’t sent.",
     retryable: false,
   },
   refused: { message: "Builderlab refused this backup.", retryable: false },
@@ -66,7 +66,7 @@ export const BACKUP_FAILURES = {
   ),
   // A retry re-sends the same encrypted bytes, which kgoose treats as stored.
   unconfirmed: retry("Builderlab couldn’t confirm your backup."),
-  storage: retry("Buzz couldn’t save backup progress on this device."),
+  storage: retry("fisleinn.mcm couldn’t save backup progress on this device."),
   unknown: { message: "Your key wasn’t backed up.", retryable: false },
 } as const satisfies Record<
   string,

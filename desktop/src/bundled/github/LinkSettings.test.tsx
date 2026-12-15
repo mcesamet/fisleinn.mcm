@@ -15,11 +15,11 @@ afterEach(() => {
   localStorage.clear();
 });
 
-it("defaults to Buzz and persists browser opening across settings remounts", async () => {
+it("defaults to fisleinn.mcm and persists browser opening across settings remounts", async () => {
   const user = userEvent.setup();
   const view = render(<LinkSettings active={() => true} />);
   const toggle = screen.getByRole("switch", {
-    name: "Open GitHub links in Buzz",
+    name: "Open GitHub links in fisleinn.mcm",
   });
   expect(toggle).toBeChecked();
   await user.click(toggle);

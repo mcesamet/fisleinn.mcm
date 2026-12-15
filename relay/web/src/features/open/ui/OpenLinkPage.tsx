@@ -54,23 +54,23 @@ export function OpenLinkPage() {
   return (
     <div className="invite-page">
       <BeeField count={24} sizeScale={0.75} zIndex={-1} />
-      <img className="invite-mark" src={buzzMark} alt="Buzz" />
+      <img className="invite-mark" src={buzzMark} alt="fisleinn.mcm" />
       <div className="invite-stack">
         <div className="invite-card">
           {link ? (
             <>
-              <h1>{opensOnLoad ? "Opening Buzz…" : "Open in Buzz"}</h1>
+              <h1>{opensOnLoad ? "Opening fisleinn.mcm…" : "Open in fisleinn.mcm"}</h1>
               <p className="invite-intro">
                 {opensOnLoad
-                  ? "If Buzz doesn't open, use the button below."
-                  : "Tap the button below to open this link in Buzz."}
+                  ? "If fisleinn.mcm doesn't open, use the button below."
+                  : "Tap the button below to open this link in fisleinn.mcm."}
               </p>
               <div className="invite-actions">
                 <Button
                   asChild
                   className="h-10 w-full bg-black text-white hover:bg-black/90 focus-visible:ring-black"
                 >
-                  <a href={link}>Open in Buzz</a>
+                  <a href={link}>Open in fisleinn.mcm</a>
                 </Button>
               </div>
             </>
@@ -78,15 +78,15 @@ export function OpenLinkPage() {
             <>
               <h1>Open this link on a computer</h1>
               <p className="invite-intro">
-                The Buzz mobile app can&apos;t open this link yet. Open it in
-                Buzz on your computer.
+                The fisleinn.mcm mobile app can&apos;t open this link yet. Open it in
+                fisleinn.mcm on your computer.
               </p>
             </>
           ) : (
             <>
               <h1>This link doesn&apos;t work</h1>
               <p className="invite-intro">
-                Buzz can&apos;t open this address. Check the link and try again.
+                fisleinn.mcm can&apos;t open this address. Check the link and try again.
               </p>
             </>
           )}
@@ -100,7 +100,7 @@ export function OpenLinkPage() {
               rel="noreferrer"
               target="_blank"
             >
-              Download Buzz
+              Download fisleinn.mcm
             </a>
           </p>
         ) : null}

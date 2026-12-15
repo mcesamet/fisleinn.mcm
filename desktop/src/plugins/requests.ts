@@ -255,7 +255,7 @@ export function createPluginRequests({
     if (input.action === "remove" && bundled)
       throw new Error("Bundled plugins cannot be removed");
     if (input.action !== "update") return { pluginId: id, pluginName: name };
-    if (bundled) throw new Error("Bundled plugins update with Buzz");
+    if (bundled) throw new Error("Bundled plugins update with fisleinn.mcm");
     unmanaged(id);
     const recorded = plugin.updateSource;
     // A folder install updates from its saved folder, as Settings' Update does.

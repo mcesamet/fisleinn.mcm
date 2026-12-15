@@ -79,7 +79,7 @@ describe("readSettings", () => {
     });
   });
 
-  it("sees a policy's headers and any flag env key Buzz doesn't write", () => {
+  it("sees a policy's headers and any flag env key fisleinn.mcm doesn't write", () => {
     const read = readSettings(
       answer({
         policySettings: { ANTHROPIC_CUSTOM_HEADERS: "x-policy: 1" },
@@ -149,7 +149,7 @@ describe("ineligible", () => {
     expect(ineligible(current(`${GATEWAY}/a`, true), GATEWAY)).toBe(PROVIDER);
   });
 
-  it("refuses a policy's headers, which outrank Buzz's", () => {
+  it("refuses a policy's headers, which outrank fisleinn.mcm's", () => {
     const on = current(`${GATEWAY}/a`);
     expect(ineligible({ ...on, policy: true }, GATEWAY)).toBe(POLICY_HEADERS);
   });
@@ -228,7 +228,7 @@ describe("ClaudeProcess.attribute", () => {
     }
   }
 
-  it("updates, keeps for a steer, and removes Buzz's headers in one process", async () => {
+  it("updates, keeps for a steer, and removes fisleinn.mcm's headers in one process", async () => {
     const { claude, fake } = await started(ON_GATEWAY);
     await expect(claude.attribute(attribution("1".repeat(64)))).resolves.toBe(
       undefined,
@@ -303,7 +303,7 @@ describe("ClaudeProcess.attribute", () => {
       expect(subtypes(fake.received)).not.toContain("apply_flag_settings");
   });
 
-  it("never erases a flag env key Buzz didn't write, saying its headers may remain", async () => {
+  it("never erases a flag env key fisleinn.mcm didn't write, saying its headers may remain", async () => {
     const { claude, fake } = await started(ON_GATEWAY);
     await claude.attribute(attribution("1".repeat(64)));
     fake.flagEnv = { ...fake.flagEnv, OTHER: "1" };
@@ -355,12 +355,12 @@ describe("ClaudeProcess.attribute", () => {
     expect(fake.received.length).toBe(settled);
   });
 
-  it("launches with no flag settings, so the flag env is Buzz's alone", async () => {
+  it("launches with no flag settings, so the flag env is fisleinn.mcm's alone", async () => {
     const { fake } = await started(ON_GATEWAY);
     expect(fake.options.args).not.toContain("--settings");
   });
 
-  it("does nothing for a process Buzz never attributed", async () => {
+  it("does nothing for a process fisleinn.mcm never attributed", async () => {
     const { claude, fake } = await started(ON_GATEWAY);
     await expect(claude.attribute(undefined)).resolves.toBeUndefined();
     expect(subtypes(fake.received)).toEqual(["initialize"]);
@@ -472,7 +472,7 @@ describe("ClaudeProcess.attribute", () => {
     const { claude, fake } = await started(ON_GATEWAY);
     fake.refuseEnv = true;
     await expect(claude.attribute(attribution(null))).resolves.toMatch(
-      /didn't confirm Buzz's header change/,
+      /didn't confirm fisleinn\.mcm's header change/,
     );
     await expect(claude.send("still runs")).resolves.toMatchObject({
       ok: true,

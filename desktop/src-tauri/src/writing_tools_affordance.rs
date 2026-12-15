@@ -76,7 +76,7 @@ pub(crate) fn install(webview: &tauri::webview::PlatformWebview) {
         );
         if !installed && class.instance_method(selector).is_some() {
             eprintln!(
-                "Could not install Buzz Writing Tools affordance override on {}",
+                "Could not install fisleinn.mcm Writing Tools affordance override on {}",
                 class.name().to_string_lossy()
             );
         }

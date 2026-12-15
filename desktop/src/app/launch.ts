@@ -33,7 +33,7 @@ declare global {
  * before its launch ended; "Buzz stopped working" when React unmounts it after
  * the launch ended. */
 export function showStartupFailure(error: unknown, detail?: string) {
-  console.error("Buzz could not start or continue", error);
+  console.error("fisleinn.mcm could not start or continue", error);
   window.__buzzStartup?.failed(error, detail);
 }
 

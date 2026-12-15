@@ -62,7 +62,7 @@ pub(crate) fn onboarding_preserve_window<R: Runtime>(
     // The snapshot copies the plugin's file, so it takes the scale paired with it.
     if let Err(error) = std::fs::copy(dir.join(SCALE), dir.join(INTRO_SCALE)) {
         if error.kind() != std::io::ErrorKind::NotFound {
-            eprintln!("Could not save Buzz window scale: {error}");
+            eprintln!("Could not save fisleinn.mcm window scale: {error}");
         }
     }
     Ok(())
@@ -215,7 +215,7 @@ fn write_kept_scale<R: Runtime>(app: &tauri::AppHandle<R>) {
         Ok(())
     });
     if let Err(error) = result {
-        eprintln!("Could not save Buzz window scale: {error}");
+        eprintln!("Could not save fisleinn.mcm window scale: {error}");
     }
 }
 
@@ -312,7 +312,7 @@ pub(crate) fn restore<R: Runtime>(window: &Window<R>) -> tauri::Result<()> {
     }
     if let Some((saved, scales)) = restore_input(&dir, &filename, window.label(), false) {
         if let Err(error) = restore_geometry(window, saved, scales) {
-            eprintln!("Could not restore Buzz window geometry: {error}");
+            eprintln!("Could not restore fisleinn.mcm window geometry: {error}");
         }
     }
     let kept = kept_scale(window.app_handle());

@@ -1185,11 +1185,11 @@ pub fn run() {
                 .watch(app.handle().clone());
             if let Some(window) = app.get_webview_window("main") {
                 if let Err(error) = window_state::restore(&window.as_ref().window()) {
-                    eprintln!("Could not restore Buzz window: {error}");
+                    eprintln!("Could not restore fisleinn.mcm window: {error}");
                 }
                 #[cfg(target_os = "macos")]
                 if let Err(error) = window_state::opaque_background(&window) {
-                    eprintln!("Could not set the Buzz window background: {error}");
+                    eprintln!("Could not set the fisleinn.mcm window background: {error}");
                 }
             }
             #[cfg(target_os = "macos")]
@@ -1511,7 +1511,7 @@ pub fn run() {
                     // Keep the webview and running agents alive until explicit Quit.
                     api.prevent_close();
                     if let Err(error) = window.hide() {
-                        eprintln!("Could not close Buzz window: {error}");
+                        eprintln!("Could not close fisleinn.mcm window: {error}");
                     } else {
                         reshow::closed();
                     }
@@ -1521,7 +1521,7 @@ pub fn run() {
             browser::window_event(window, event);
         })
         .build(context)
-        .expect("failed to build Buzz Foundation")
+        .expect("failed to build fisleinn.mcm Foundation")
         .run(|app, event| {
             #[cfg(target_os = "macos")]
             if matches!(event, tauri::RunEvent::Reopen { .. }) {

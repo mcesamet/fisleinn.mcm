@@ -1,5 +1,6 @@
 {
-  "productName": "Fisleinn",
+  "productName": "fisleinn.mcm",
+  "mainBinaryName": "fisleinn",
   "identifier": "com.mcesamet.fisleinn",
   "bundle":{"resources":{"resources/bin/":"bin/","resources/fisleinn/":"fisleinn/"}},"plugins": {"deep-link":{"desktop":{"schemes":["fisleinn"]}}}
 }

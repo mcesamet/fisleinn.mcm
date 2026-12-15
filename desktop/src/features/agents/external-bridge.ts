@@ -41,15 +41,15 @@ export async function connectExternalAgent(
   // `ctx.extend`, and the run handle below carries host-only capabilities.
   const owner = deps.ctx.pluginOwner;
   if (!owner || !isBundledOwner(owner) || owner.id !== "buzz.agents")
-    throw new Error("Authorize external apps in Buzz.");
+    throw new Error("Authorize external apps in fisleinn.mcm.");
   const host = deps.ctx.host;
   if (!host?.serveMcp)
-    throw new Error("External connections require Buzz desktop.");
+    throw new Error("External connections require fisleinn.mcm desktop.");
   // A run's handle: the app acts as the agent itself, with its settings,
   // plugin requests and handoff, not as a plugin acting through it. Its
   // wakes say they came from the app, not from the agent's conversations.
   const run = deps.runnerHandle(key);
-  if (!run) throw new Error("This agent is not running in this copy of Buzz.");
+  if (!run) throw new Error("This agent is not running in this copy of fisleinn.mcm.");
   // Workspace filing is for local turns, not an external app's run authority.
   const { workspaces: _, ...external } = run;
   const { handoff } = external;
@@ -98,7 +98,7 @@ export async function connectExternalAgent(
         .selectable.some((agent) => agent.pubkey === handle.pubkey)
     )
       throw new Error(
-        "The external connection has ended. Authorize the external app again in Buzz.",
+        "The external connection has ended. Authorize the external app again in fisleinn.mcm.",
       );
   };
   const changed = () => {
@@ -183,7 +183,7 @@ export async function connectExternalAgent(
                     JSON.stringify(scopes))
               )
                 throw new Error(
-                  "Buzz approval does not match the selected identity and access.",
+                  "fisleinn.mcm approval does not match the selected identity and access.",
                 );
               return authorize(nativeRequest);
             },

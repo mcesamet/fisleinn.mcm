@@ -21,10 +21,10 @@ export function UpdateAction({ updates }: { updates: Updates }) {
       ? {
           checking: "Checking for updates",
           downloading: `Downloading ${status.version}`,
-          installing: "Updating Buzz",
+          installing: "Updating fisleinn.mcm",
         }[status.step]
       : null;
-  const label = busy ?? `${action}. Buzz will restart.`;
+  const label = busy ?? `${action}. fisleinn.mcm will restart.`;
   // The spinner hides the label, so it shows only for the install itself.
   const preparing = state === "installing" && status.step !== "installing";
   return (

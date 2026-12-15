@@ -88,7 +88,7 @@ export function IdentitySetup({
                 disabled={state.busy}
                 onClick={() => void identity.importLegacy()}
               >
-                Continue with your Buzz identity
+                Continue with your fisleinn.mcm identity
               </Button>
             )}
             <Button
@@ -146,7 +146,7 @@ export function IdentitySetup({
       >
         <div className={importing ? styles.importContent : styles.setupContent}>
           <h1 id="identity-setup-title" className="text-heading">
-            {importing ? "Use your existing identity" : "Your Buzz identity"}
+            {importing ? "Use your existing identity" : "Your fisleinn.mcm identity"}
           </h1>
           {state.status === "loading" ? (
             <p role="status">Opening your saved identity…</p>

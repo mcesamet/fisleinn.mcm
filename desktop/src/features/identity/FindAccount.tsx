@@ -54,7 +54,7 @@ export function FindAccount({
           Let’s find your account
         </h1>
         <p className="mt-2 text-body text-subtle">
-          Pick how you used Buzz before. None of these create a new identity.
+          Pick how you used fisleinn.mcm before. None of these create a new identity.
         </p>
       </div>
       <LoadingRegion
@@ -67,8 +67,8 @@ export function FindAccount({
             {legacy && (
               <Choice
                 primary
-                label="Continue with your Buzz identity"
-                description="Buzz was used on this computer before. Your computer may ask you to allow access."
+                label="Continue with your fisleinn.mcm identity"
+                description="fisleinn.mcm was used on this computer before. Your computer may ask you to allow access."
                 disabled={busy}
                 onClick={onLegacy}
               />
@@ -84,7 +84,7 @@ export function FindAccount({
                 description={
                   legacy
                     ? "Signing in won’t remove the identity saved by old Buzz."
-                    : "Use the email you signed in with before. If your identity was backed up, Buzz brings it back."
+                    : "Use the email you signed in with before. If your identity was backed up, fisleinn.mcm brings it back."
                 }
                 disabled={busy}
                 returnFocus="sign-in"
@@ -96,9 +96,9 @@ export function FindAccount({
                 label={
                   lookupFailed
                     ? "Try again"
-                    : "Find my Buzz identity on this Mac"
+                    : "Find my fisleinn.mcm identity on this Mac"
                 }
-                description="If you used Buzz here before, even if you deleted it, Buzz can check this Mac for it and use it to sign you in. Your Mac may ask you to allow access."
+                description="If you used fisleinn.mcm here before, even if you deleted it, fisleinn.mcm can check this Mac for it and use it to sign you in. Your Mac may ask you to allow access."
                 disabled={busy}
                 onClick={onLegacy}
               />

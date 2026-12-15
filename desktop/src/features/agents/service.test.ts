@@ -477,7 +477,7 @@ it("binds a dedicated native agent and preserves its target when a provider chan
   native.claim.mockResolvedValueOnce(false);
   await expect(
     adapter.agents.bindExecution(agent.key, binding),
-  ).rejects.toThrow("Another copy of Buzz is running this agent");
+  ).rejects.toThrow("Another copy of fisleinn.mcm is running this agent");
   expect(service.executionBinding(agent.key)).toBeUndefined();
   let finishRetirement = () => {};
   const retiring = new Promise<void>((resolve) => {
@@ -5076,7 +5076,7 @@ describe("an agent on Automatic and the recommended harness", () => {
     expect(f.native.setType).not.toHaveBeenCalled();
   });
 
-  it("leaves it to the copy of Buzz that runs it", async () => {
+  it("leaves it to the copy of fisleinn.mcm that runs it", async () => {
     const f = await harnesses();
     f.native.claim.mockResolvedValue(false);
     await f.service.create({
@@ -9233,7 +9233,7 @@ it("changes an agent's type between turns, carrying what the new type adopts", a
   native.setType.mockClear();
   native.claim.mockResolvedValueOnce(false);
   await expect(service.retype(bot, "other/relay")).rejects.toThrow(
-    "Another copy of Buzz is running this agent",
+    "Another copy of fisleinn.mcm is running this agent",
   );
   expect(native.setType).not.toHaveBeenCalled();
   native.claim.mockRejectedValueOnce(new Error("claim unavailable"));
@@ -9464,7 +9464,7 @@ it("writes no memory while its community is disconnected", async () => {
   fail();
   await expect(
     pages.writeMemory(agent, "core", "x", undefined),
-  ).rejects.toThrow("Memory can be edited once Buzz is connected.");
+  ).rejects.toThrow("Memory can be edited once fisleinn.mcm is connected.");
   expect(native.remember).not.toHaveBeenCalled();
 });
 
@@ -9703,7 +9703,7 @@ it("reports a Bestie account cleanup failure after the agent is deleted", async 
     new Error("account offline"),
   );
   await expect(service.remove(bot)).rejects.toThrow(
-    "Echo was deleted, but Buzz couldn't clear it as your Bestie",
+    "Echo was deleted, but fisleinn.mcm couldn't clear it as your Bestie",
   );
   expect(service.find(bot)).toBeUndefined();
   expect(forgetDefaultAgent).toHaveBeenCalledWith(bot);
@@ -12343,7 +12343,7 @@ it("a copy of the app that does not hold the agent sends nothing to the classifi
   expect(run).not.toHaveBeenCalled();
 });
 
-it("gives the classifier Buzz's thread parent: the marked reply, in any case; a lone root is no reply", async () => {
+it("gives the classifier fisleinn.mcm's thread parent: the marked reply, in any case; a lone root is no reply", async () => {
   const jev = fakeJev();
   const { native, emit } = await classifiedAgent(jev);
   const parent = "A".repeat(64);
@@ -18975,7 +18975,7 @@ it("says a hosted agent wasn't archived when its community advertises no archive
   archives.unavailable = true;
   remote.remove.mockRejectedValueOnce(new Error("provider down"));
   await expect(service.remove(hostedKey)).rejects.toThrow(
-    "Couldn't delete Sky: provider down. It may still be running. Try deleting it again, or remove it from Buzz anyway.",
+    "Couldn't delete Sky: provider down. It may still be running. Try deleting it again, or remove it from fisleinn.mcm anyway.",
   );
   expect(archives.request).not.toHaveBeenCalled();
   expect(service.find(hostedKey)?.place).toBe("hosted");
@@ -19005,7 +19005,7 @@ it("deletes an unfinished setup with no profile without archiving it, but not on
   remote.remove.mockRejectedValueOnce(new Error("provider down"));
   await expect(service.remove(hostedKey)).rejects.toThrow(
     new Error(
-      "Couldn't delete Sky: provider down. Try deleting it again, or remove it from Buzz anyway.",
+      "Couldn't delete Sky: provider down. Try deleting it again, or remove it from fisleinn.mcm anyway.",
     ),
   );
   steps.length = 0;
@@ -19043,7 +19043,7 @@ it("deletes a hosted agent from its provider, then from its community", async ()
   steps.length = 0;
   remote.remove.mockRejectedValueOnce(new Error("provider down"));
   await expect(service.remove(hostedKey)).rejects.toThrow(
-    "Sky was hidden in this community, but couldn't be shut down: provider down. It may still be running. Try deleting it again, or remove it from Buzz anyway.",
+    "Sky was hidden in this community, but couldn't be shut down: provider down. It may still be running. Try deleting it again, or remove it from fisleinn.mcm anyway.",
   );
   expect(steps).toEqual(["archive"]);
   expect(archives.request).toHaveBeenLastCalledWith(
@@ -19097,7 +19097,7 @@ it("deletes an unfinished hosted agent from its community too, as its profile ma
   expect(service.find(hostedKey)).toBeUndefined();
 });
 
-it("removes a hosted agent from Buzz anyway once its provider can't, with the provider's error shown", async () => {
+it("removes a hosted agent from fisleinn.mcm anyway once its provider can't, with the provider's error shown", async () => {
   const { service, plugin } = await setup();
   const { type, remote } = cloud();
   plugin.agents.register(type);
@@ -19110,13 +19110,13 @@ it("removes a hosted agent from Buzz anyway once its provider can't, with the pr
     new Error("Agent not found in this Builderlab account."),
   );
   const failure =
-    "Sky was hidden in this community, but couldn't be shut down: Agent not found in this Builderlab account. It may still be running. Try deleting it again, or remove it from Buzz anyway.";
+    "Sky was hidden in this community, but couldn't be shut down: Agent not found in this Builderlab account. It may still be running. Try deleting it again, or remove it from fisleinn.mcm anyway.";
   await expect(service.remove(hostedKey)).rejects.toThrow(failure);
   expect(service.find(hostedKey)?.strandedError).toBe(failure);
   // A step that fails keeps it listed, to try again.
   records.unshare.mockRejectedValueOnce(new Error("still listed"));
   await expect(service.removeFromBuzz(hostedKey)).rejects.toThrow(
-    "Sky wasn't removed from Buzz: still listed. Try again.",
+    "Sky wasn't removed from fisleinn.mcm: still listed. Try again.",
   );
   expect(service.find(hostedKey)?.strandedError).toBe(failure);
   steps.length = 0;
@@ -19128,7 +19128,7 @@ it("removes a hosted agent from Buzz anyway once its provider can't, with the pr
   expect(service.find(hostedKey)).toBeUndefined();
 });
 
-it("clears a hosted agent removed from Buzz anyway as Bestie, and says so when that fails", async () => {
+it("clears a hosted agent removed from fisleinn.mcm anyway as Bestie, and says so when that fails", async () => {
   const { service, plugin } = await setup();
   const { type, remote } = cloud();
   plugin.agents.register(type);
@@ -19144,7 +19144,7 @@ it("clears a hosted agent removed from Buzz anyway as Bestie, and says so when t
     const removed = service.removeFromBuzz(hostedKey);
     if (failing)
       await expect(removed).rejects.toThrow(
-        "Sky was deleted, but Buzz couldn't clear it as your Bestie",
+        "Sky was deleted, but fisleinn.mcm couldn't clear it as your Bestie",
       );
     else await removed;
     expect(forgetDefaultAgent).toHaveBeenCalledWith(hostedKey);
@@ -19152,7 +19152,7 @@ it("clears a hosted agent removed from Buzz anyway as Bestie, and says so when t
   }
 });
 
-it("offers no Remove from Buzz anyway when its community disconnects while its provider removes it", async () => {
+it("offers no Remove from fisleinn.mcm anyway when its community disconnects while its provider removes it", async () => {
   const { service, plugin, connect } = await setup();
   const { type, remote } = cloud();
   plugin.agents.register(type);
@@ -19183,7 +19183,7 @@ it("offers no Remove from Buzz anyway when its community disconnects while its p
   );
 });
 
-it("offers no Remove from Buzz anyway once a setup whose Delete failed is finished", async () => {
+it("offers no Remove from fisleinn.mcm anyway once a setup whose Delete failed is finished", async () => {
   const { service, plugin } = await setup();
   const { type, remote } = cloud();
   plugin.agents.register(type);
@@ -19193,7 +19193,7 @@ it("offers no Remove from Buzz anyway once a setup whose Delete failed is finish
   ).rejects.toThrow();
   remote.remove.mockRejectedValueOnce(new Error("provider down"));
   await expect(service.remove(hostedKey)).rejects.toThrow(
-    "remove it from Buzz anyway",
+    "remove it from fisleinn.mcm anyway",
   );
   expect(service.find(hostedKey)?.strandedError).toBeDefined();
   // Live at its provider once activated, even when its record then fails.
@@ -19212,7 +19212,7 @@ it("offers no Remove from Buzz anyway once a setup whose Delete failed is finish
   );
 });
 
-it("offers no Remove from Buzz anyway when a hosted agent's archive fails", async () => {
+it("offers no Remove from fisleinn.mcm anyway when a hosted agent's archive fails", async () => {
   const { service, plugin, archives } = await setup();
   const { type, remote } = cloud();
   plugin.agents.register(type);
@@ -19231,7 +19231,7 @@ it("offers no Remove from Buzz anyway when a hosted agent's archive fails", asyn
   );
 });
 
-it("removes an unfinished setup whose provider isn't installed from Buzz, without saying it may be running", async () => {
+it("removes an unfinished setup whose provider isn't installed from fisleinn.mcm, without saying it may be running", async () => {
   const storage = memoryStorage();
   {
     const { service, plugin } = await setup({ storage });
@@ -19248,7 +19248,7 @@ it("removes an unfinished setup whose provider isn't installed from Buzz, withou
     unfinished: true,
   });
   await expect(service.remove(hostedKey)).rejects.toThrow(
-    "Sky was hidden in this community, but couldn't be deleted remotely: its plugin isn't installed in this app. Try deleting it again, or remove it from Buzz anyway.",
+    "Sky was hidden in this community, but couldn't be deleted remotely: its plugin isn't installed in this app. Try deleting it again, or remove it from fisleinn.mcm anyway.",
   );
   await service.removeFromBuzz(hostedKey);
   expect(service.find(hostedKey)).toBeUndefined();
@@ -27307,7 +27307,7 @@ it.each(["community selection", "reconnect", "identity", "runtime", "revoke"])(
         () => {},
         ["agent"],
       ),
-    ).rejects.toThrow("Authorize external apps in Buzz.");
+    ).rejects.toThrow("Authorize external apps in fisleinn.mcm.");
     const owner = f.ctx.extend({
       pluginOwner: bundledOwner({ id: "buzz.agents", revision: "one" }),
     });
@@ -30296,7 +30296,7 @@ it("gives a run this device's plugins as the agent, and refuses a request its re
   }
 });
 
-describe("Buzz settings", () => {
+describe("fisleinn.mcm settings", () => {
   const root = "e".repeat(64);
   function catalog() {
     let value: SettingValue = "calm";
@@ -30734,7 +30734,7 @@ describe("gateway routing", () => {
 
 describe("agent gateway gate", () => {
   const GATEWAY_BLOCKED =
-    "Buzz couldn't reach the agent gateway. Check your network connection, then try again.";
+    "fisleinn.mcm couldn't reach the agent gateway. Check your network connection, then try again.";
   const eligible: EligibleRoute = Object.freeze({
     kind: "eligible",
     revision: 3,
@@ -30815,7 +30815,7 @@ describe("agent gateway gate", () => {
     return { ...f, run, models };
   }
   const NOTICE =
-    "Ran without the agent gateway: Buzz couldn't reach the gateway.";
+    "Ran without the agent gateway: fisleinn.mcm couldn't reach the gateway.";
 
   it("runs a blocked membership's harness with its own configuration and notes that on the turn", async () => {
     ready.mockResolvedValue(blockedRoute);
@@ -30897,7 +30897,7 @@ describe("agent gateway gate", () => {
     "The agent gateway didn't accept your sign-in or denied this agent. Sign in again, then retry.";
 
   const PENDING =
-    "Buzz is still checking this agent's gateway access. Try again in a moment.";
+    "fisleinn.mcm is still checking this agent's gateway access. Try again in a moment.";
 
   /** `liveRoutes` with this launch's plugin selection pending until the
    * test settles it, the runner reading the selection from these routes. */
@@ -31035,7 +31035,7 @@ describe("agent gateway gate", () => {
   });
 
   const SELECTION_PENDING =
-    "Ran without gateway attribution: Buzz was still deciding which agents use the gateway.";
+    "Ran without gateway attribution: fisleinn.mcm was still deciding which agents use the gateway.";
   /** Mentions the attribution-only agent again, as `id`. */
   const mentionAgain = (f: Awaited<ReturnType<typeof mentioned>>, id: string) =>
     f.emit({
@@ -31279,7 +31279,7 @@ describe("agent gateway gate", () => {
       expect(first?.gatewayFallback).toEqual({
         reason: "readiness_pending",
         notice:
-          "Ran without gateway attribution: Buzz was still checking this agent's gateway access.",
+          "Ran without gateway attribution: fisleinn.mcm was still checking this agent's gateway access.",
       });
       answer(200, '{"harnesses":["relay"]}');
       await vi.waitFor(() =>
@@ -31319,7 +31319,7 @@ describe("agent gateway gate", () => {
     expect(f.run.mock.calls[0]?.[0]?.gatewayFallback).toEqual({
       reason: "network",
       notice:
-        "Ran without gateway attribution: Buzz couldn't reach the gateway.",
+        "Ran without gateway attribution: fisleinn.mcm couldn't reach the gateway.",
     });
   });
 

@@ -102,7 +102,7 @@ export function useHeadReadPending(
 }
 
 export const RECOVERY_NOTICE =
-  "Buzz is having trouble connecting. Retrying automatically.";
+  "fisleinn.mcm is having trouble connecting. Retrying automatically.";
 
 /** Says the recovery notice once to assistive technology, however many
  * places show its line. Mounted before the trouble so that it is announced,

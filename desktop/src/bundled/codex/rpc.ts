@@ -108,7 +108,7 @@ export class AppServer {
       {
         clientInfo: {
           name: "buzz_codex_plugin",
-          title: "Buzz Codex",
+          title: "fisleinn.mcm Codex",
           version: "0.1.0",
         },
         capabilities: {
@@ -210,7 +210,7 @@ export class AppServer {
             error: {
               code: -32601,
               message:
-                "Buzz Codex runs with approvalPolicy=never; interactive requests are unsupported",
+                "fisleinn.mcm Codex runs with approvalPolicy=never; interactive requests are unsupported",
             },
           }).catch((error) => this.fail(error));
         } else {
@@ -315,7 +315,7 @@ export class AppServer {
     this.fail(
       new Error(
         cleanup
-          ? `Buzz closed the Codex connection after ${cleanup} failed`
+          ? `fisleinn.mcm closed the Codex connection after ${cleanup} failed`
           : "Codex connection closed",
       ),
     );

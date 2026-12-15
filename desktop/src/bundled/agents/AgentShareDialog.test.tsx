@@ -573,7 +573,7 @@ it("exports the agent as an .agent.json snapshot", async () => {
   // The menu says what an agent card is before offering the backup format.
   expect(
     await screen.findByText(
-      "An agent card is an image that holds the agent’s setup, so anyone can add it to Buzz.",
+      "An agent card is an image that holds the agent’s setup, so anyone can add it to fisleinn.mcm.",
     ),
   ).toBeInTheDocument();
   await user.click(
@@ -615,7 +615,7 @@ it("shows the card and what it does before exporting it", async () => {
   // Its name and stats; the echo type has no summary, so its default model.
   expect(text).toEqual(
     expect.arrayContaining([
-      "BUZZ AGENT",
+      "fisleinn.mcm AGENT",
       "ADA",
       "HARNESS",
       "Echo",

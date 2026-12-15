@@ -137,7 +137,7 @@ export function PinnedBestie({
         <Notice
           title="Your agents are unavailable"
           description={
-            choices.error ?? "Buzz couldn’t finish reading your agents."
+            choices.error ?? "fisleinn.mcm couldn’t finish reading your agents."
           }
           action={
             <Button
@@ -171,7 +171,7 @@ export function PinnedBestie({
           title="Your chats are unavailable"
           description={
             channels.error ??
-            "Buzz couldn’t read your chats, so this one can’t be opened."
+            "fisleinn.mcm couldn’t read your chats, so this one can’t be opened."
           }
           action={
             <Button
@@ -267,7 +267,7 @@ function DirectMessage({
           setError(
             reason instanceof Error
               ? reason.message
-              : "Buzz couldn’t open this conversation.",
+              : "fisleinn.mcm couldn’t open this conversation.",
           );
       }
     })();

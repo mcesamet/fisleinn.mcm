@@ -44,7 +44,7 @@
 }
 
 :root[data-color-mode="dark"] .buzz-launch img {
-  filter: invert(1);
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

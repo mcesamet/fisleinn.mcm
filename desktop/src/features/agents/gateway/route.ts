@@ -87,7 +87,7 @@ export type GatewayRequest = (request: HostRequest) => Promise<HostResponse>;
 
 const MESSAGES: Record<BlockedReason, string> = {
   readiness_pending:
-    "Buzz is still checking this agent's gateway access. Try again in a moment.",
+    "fisleinn.mcm is still checking this agent's gateway access. Try again in a moment.",
   descriptor_invalid:
     "This build's agent gateway configuration is invalid, so its agents can't run.",
   community_id_missing:
@@ -98,7 +98,7 @@ const MESSAGES: Record<BlockedReason, string> = {
     "This agent's owner or key isn't valid for gateway routing.",
   auth: "The agent gateway didn't accept your sign-in or denied this agent. Sign in again, then retry.",
   network:
-    "Buzz couldn't reach the agent gateway. Check your network connection, then try again.",
+    "fisleinn.mcm couldn't reach the agent gateway. Check your network connection, then try again.",
   gateway_error:
     "The agent gateway couldn't confirm model access. Try again shortly.",
 };
@@ -116,7 +116,7 @@ const FALLBACK: Record<FallbackReason, string> = {
   community_id_mismatch:
     "this community doesn't match this build's agent gateway configuration",
   identity_invalid: "this agent's owner or key isn't valid for the gateway",
-  network: "Buzz couldn't reach the gateway",
+  network: "fisleinn.mcm couldn't reach the gateway",
   gateway_error: "the gateway couldn't confirm model access",
 };
 /** The notice on a turn that a blocked route sent to the harness's own
@@ -128,7 +128,7 @@ export const fallbackNotice = (reason: FallbackReason) =>
 const UNATTRIBUTED: Record<BlockedReason, string> = {
   ...FALLBACK,
   auth: "the agent gateway didn't accept your sign-in or denied this agent",
-  readiness_pending: "Buzz was still checking this agent's gateway access",
+  readiness_pending: "fisleinn.mcm was still checking this agent's gateway access",
 };
 /** The notice on an attribution-only turn that a blocked route left
  * unattributed. Its harness runs on its own configuration, which may still
@@ -140,7 +140,7 @@ export const unattributedNotice = (reason: BlockedReason) =>
  * True whatever the selection turns out to be, including one that leaves
  * the harness out. */
 export const SELECTION_PENDING_NOTICE =
-  "Ran without gateway attribution: Buzz was still deciding which agents use the gateway.";
+  "Ran without gateway attribution: fisleinn.mcm was still deciding which agents use the gateway.";
 
 /** How long a turn waits for an access check in flight, such as the first
  * one at cold start, before it fails as still pending. Below the probe's own

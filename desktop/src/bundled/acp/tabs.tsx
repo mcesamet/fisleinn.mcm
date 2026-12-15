@@ -644,7 +644,7 @@ export function createTabs({
           <>
             <p>
               The harness also loads the MCP servers in its own configuration,
-              next to the Buzz tools.
+              next to the fisleinn.mcm tools.
             </p>
             <p>
               {launchChanged

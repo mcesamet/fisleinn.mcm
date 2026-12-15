@@ -92,7 +92,7 @@ describe("previewCards", () => {
     ]);
   });
 
-  it("skips same-community HTTPS /open/ Buzz links while keeping other origins and non-/open/ pages", () => {
+  it("skips same-community HTTPS /open/ fisleinn.mcm links while keeping other origins and non-/open/ pages", () => {
     const origin = "https://community.example";
     const id = "a".repeat(64);
     const content = [

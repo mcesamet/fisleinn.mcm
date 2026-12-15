@@ -248,7 +248,7 @@ const homeSetup = () =>
   });
 
 describe.skipIf(!BIN)("goose-acp", () => {
-  it("enables a deferred Buzz tool before executing it", {
+  it("enables a deferred fisleinn.mcm tool before executing it", {
     timeout: 180_000,
   }, async () => {
     const catalogs: string[][] = [];
@@ -333,7 +333,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         choice: () => ({ provider: "openai", model: "gpt-4o" }),
-        systemPrompt: "You are a Buzz agent.",
+        systemPrompt: "You are a fisleinn.mcm agent.",
       });
       const result = await session.send("List my interests, then reply done.");
       expect(result.ok).toBe(true);
@@ -406,7 +406,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
     }
   });
 
-  it("answers with the Buzz tools, the Buzz prompt and a title", {
+  it("answers with the fisleinn.mcm tools, the fisleinn.mcm prompt and a title", {
     timeout: 180_000,
   }, async () => {
     const { goose, cwd, tools, calls, sends } = await live();
@@ -421,7 +421,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
           scope: "thread",
           cwd,
           agent: { name: "Ada", pubkey: "a".repeat(64) },
-          instructions: `End every message you send in Buzz with the codeword ${code}.`,
+          instructions: `End every message you send in fisleinn.mcm with the codeword ${code}.`,
         }),
       });
       session.conversation = "channel/root";
@@ -429,7 +429,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         sessionId: session.id,
       })) as { session: { title?: string } };
       expect(info.session.title).toBe(title);
-      const settled = await session.send("Say hello to me in Buzz.");
+      const settled = await session.send("Say hello to me in fisleinn.mcm.");
       expect(settled).toEqual({ ok: true, answered: true });
       expect(calls.some((call) => call.method === "tools/list")).toBe(true);
       // goose reached the tools over HTTP with the token, and no request was
@@ -437,7 +437,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
       expect(hits.some((hit) => hit.status === 200)).toBe(true);
       expect(hits.filter((hit) => hit.status === 404)).toEqual([]);
       const server = session.server;
-      if (!server) throw new Error("no Buzz MCP server");
+      if (!server) throw new Error("no fisleinn.mcm MCP server");
       // Alone, the token admits nothing.
       const stolen = await fetch(server.url, {
         method: "POST",
@@ -463,7 +463,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
 
   // Re-enable when Buzz can keep MCP credentials out of Goose's saved
   // extension allowlist. aaif-goose/goose#13435 only protects mcpServers.
-  it.skip("keeps the Buzz MCP token out of the session database", {
+  it.skip("keeps the fisleinn.mcm MCP token out of the session database", {
     timeout: 180_000,
   }, async () => {
     // Use Goose's own MCP client. CLI providers can defer tools until a turn.
@@ -477,11 +477,11 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         choice: () => ({ provider: "openai", model: "gpt-4o" }),
-        title: "Buzz MCP token persistence",
+        title: "fisleinn.mcm MCP token persistence",
         systemPrompt: "",
       });
       const server = session.server;
-      if (!server) throw new Error("no Buzz MCP server");
+      if (!server) throw new Error("no fisleinn.mcm MCP server");
       const listed = (await goose.request("_goose/unstable/tools/list", {
         sessionId: session.id,
         extensionName: "buzz",
@@ -552,11 +552,11 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         systemPrompt:
-          "You are a Buzz agent. You reply in Buzz only by calling the send tool, once, with final true.",
+          "You are a fisleinn.mcm agent. You reply in fisleinn.mcm only by calling the send tool, once, with final true.",
       });
       const steps: string[] = [];
       const first = session.send(
-        "Run the shell command `sleep 10`, then reply in Buzz with the word done.",
+        "Run the shell command `sleep 10`, then reply in fisleinn.mcm with the word done.",
         { step: (tool) => steps.push(tool) },
       );
       await expect
@@ -599,12 +599,12 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         systemPrompt:
-          "You are a Buzz agent. You reply in Buzz only by calling the send tool, once, with final true.",
+          "You are a fisleinn.mcm agent. You reply in fisleinn.mcm only by calling the send tool, once, with final true.",
       });
       const steps: string[] = [];
       const started = Date.now();
       const settled = session.send(
-        "Run the shell command `sleep 60`, then reply in Buzz with the word done.",
+        "Run the shell command `sleep 60`, then reply in fisleinn.mcm with the word done.",
         { step: (tool) => steps.push(tool) },
       );
       await expect
@@ -625,7 +625,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
       expect(sends()).toEqual([]);
       // The session takes the next message as usual.
       await expect(
-        session.send("Reply in Buzz with the word again."),
+        session.send("Reply in fisleinn.mcm with the word again."),
       ).resolves.toEqual({ ok: true, answered: true });
       expect(sends().at(-1)?.arguments?.text?.toLowerCase()).toContain("again");
     } finally {
@@ -648,14 +648,14 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         systemPrompt:
-          "You are a Buzz agent. You reply in Buzz only by calling the send tool, once, with final true.",
+          "You are a fisleinn.mcm agent. You reply in fisleinn.mcm only by calling the send tool, once, with final true.",
       });
-      await session.send("Reply in Buzz with the word hello.");
+      await session.send("Reply in fisleinn.mcm with the word hello.");
       await session.idle();
       expect(cancels).toEqual([{ sessionId: session.id }]);
       // goose saved the send's result, not an interrupted call.
       await session.send(
-        "Reply in Buzz with the exact text your last send tool call returned, or the word interrupted if it did not complete.",
+        "Reply in fisleinn.mcm with the exact text your last send tool call returned, or the word interrupted if it did not complete.",
       );
       await session.idle();
       expect(sends().at(-1)?.arguments?.text).toContain("Sent.");
@@ -672,7 +672,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
       const session = await goose.open({
         cwd,
         tools,
-        systemPrompt: "You are a Buzz agent. Answer in one short sentence.",
+        systemPrompt: "You are a fisleinn.mcm agent. Answer in one short sentence.",
       });
       await session.send("Remember the word pineapple.");
       await expect(session.send("/compact")).resolves.toEqual({
@@ -711,7 +711,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
             cwd,
             tools,
             systemPrompt:
-              "You are a Buzz agent. You reply in Buzz only by calling the send tool, once, with final true.",
+              "You are a fisleinn.mcm agent. You reply in fisleinn.mcm only by calling the send tool, once, with final true.",
           }),
         ),
       );
@@ -719,7 +719,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         Promise.all(
           sessions.map((session) =>
             session.send(
-              "Run the shell command `pwd`, then reply in Buzz with its exact output.",
+              "Run the shell command `pwd`, then reply in fisleinn.mcm with its exact output.",
             ),
           ),
         ),
@@ -877,7 +877,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
       ).toMatchObject({ ok: false });
   });
 
-  it("omits Goose subagent delegation when off and enables summon plus shared Buzz MCP when on", {
+  it("omits Goose subagent delegation when off and enables summon plus shared fisleinn.mcm MCP when on", {
     timeout: 180_000,
   }, async () => {
     const { goose, cwd, tools } = await live({
@@ -914,7 +914,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         choice: () => ({ provider: "openai", model: "gpt-4o" }),
-        systemPrompt: "You are a Buzz agent.",
+        systemPrompt: "You are a fisleinn.mcm agent.",
         subagents: false,
       });
       const offTools = (await goose.request("_goose/unstable/tools/list", {
@@ -923,7 +923,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
       const offNames = offTools.tools.map((tool) => tool.name);
       expect(offNames).toContain("buzz__send");
       expect(offNames).not.toContain("delegate");
-      if (!offSession.server) throw new Error("no Buzz MCP server");
+      if (!offSession.server) throw new Error("no fisleinn.mcm MCP server");
       // Single-claim MCP rejects a second initialize when subagents are off.
       expect((await probeSecondClient(offSession.server)).status).toBe(404);
 
@@ -931,7 +931,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd,
         tools,
         choice: () => ({ provider: "openai", model: "gpt-4o" }),
-        systemPrompt: "You are a Buzz agent.",
+        systemPrompt: "You are a fisleinn.mcm agent.",
         subagents: true,
       });
       const onTools = (await goose.request("_goose/unstable/tools/list", {
@@ -940,7 +940,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
       const onNames = onTools.tools.map((tool) => tool.name);
       expect(onNames).toContain("buzz__send");
       expect(onNames).toContain("delegate");
-      if (!onSession.server) throw new Error("no Buzz MCP server");
+      if (!onSession.server) throw new Error("no fisleinn.mcm MCP server");
       // Shared-session MCP admits a second initialize (for delegates) when on.
       expect((await probeSecondClient(onSession.server)).status).toBe(200);
     } finally {
@@ -1074,7 +1074,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
           cwd,
           tools,
           choice,
-          systemPrompt: "You are a Buzz agent.",
+          systemPrompt: "You are a fisleinn.mcm agent.",
           subagents: true,
         });
         expect(await session.send("Delegate one task.")).toMatchObject({
@@ -1111,7 +1111,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
     },
   );
 
-  it("refreshes Buzz tools for fresh delegates across forwarded turns, while a resumed delegate keeps its closed turn-1 listener", {
+  it("refreshes fisleinn.mcm tools for fresh delegates across forwarded turns, while a resumed delegate keeps its closed turn-1 listener", {
     timeout: 180_000,
   }, async () => {
     const providerId = "databricks_v2" as const;
@@ -1251,7 +1251,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd: turn1.cwd,
         tools: turn1.tools,
         choice,
-        systemPrompt: "You are a Buzz agent.",
+        systemPrompt: "You are a fisleinn.mcm agent.",
         subagents: true,
       });
       savedId = session.id;
@@ -1272,7 +1272,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd: turn2.cwd,
         tools: turn2.tools,
         choice,
-        systemPrompt: "You are a Buzz agent.",
+        systemPrompt: "You are a fisleinn.mcm agent.",
         load: savedId,
         subagents: true,
       });
@@ -1385,7 +1385,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
         cwd: ordinary.cwd,
         tools: ordinary.tools,
         choice,
-        systemPrompt: "You are a Buzz agent.",
+        systemPrompt: "You are a fisleinn.mcm agent.",
         tags: sessionTags(agent, conversation),
       });
       saved = session.id;
@@ -1433,7 +1433,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
               serve,
               onProcess,
             }),
-          launch: async () => ({ cwd, systemPrompt: "You are a Buzz agent." }),
+          launch: async () => ({ cwd, systemPrompt: "You are a fisleinn.mcm agent." }),
           tools: async (_conversation, message) =>
             respond(undefined, {}, message),
           provider: "databricks",
@@ -1655,7 +1655,7 @@ describe.skipIf(!BIN)("goose-acp", () => {
               serve: delayedServe,
               onProcess,
             }),
-          launch: async () => ({ cwd, systemPrompt: "You are a Buzz agent." }),
+          launch: async () => ({ cwd, systemPrompt: "You are a fisleinn.mcm agent." }),
           tools,
           provider: "databricks",
           choice,

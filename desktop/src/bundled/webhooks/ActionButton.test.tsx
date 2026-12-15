@@ -144,5 +144,5 @@ it("keeps a failure that lands after the card was edited", async () => {
 it("is unavailable without a way to run", () => {
   render(<ActionButton id="unavailable" revision="1" label="Acknowledge" />);
   expect(buttons()[0]?.disabled).toBe(true);
-  expect(statuses()).toEqual(["Needs Buzz desktop."]);
+  expect(statuses()).toEqual(["Needs fisleinn.mcm desktop."]);
 });

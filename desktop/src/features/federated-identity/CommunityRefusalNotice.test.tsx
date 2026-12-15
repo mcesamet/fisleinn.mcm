@@ -159,10 +159,10 @@ it("never signs out on a second click before the check's retry is refused", asyn
 it("says plainly when this device has no sign-in for the community", async () => {
   mount("sign-in");
   const dialog = await notice(
-    "This community needs a sign-in Buzz doesn’t support yet",
+    "This community needs a sign-in fisleinn.mcm doesn’t support yet",
   );
   expect(dialog).toHaveAccessibleDescription(
-    "Ask the community’s admin which Buzz version or server to use.",
+    "Ask the community’s admin which fisleinn.mcm version or server to use.",
   );
   expect(buttons(dialog)).toEqual([]);
 });
@@ -348,7 +348,7 @@ it("says when secure storage or the clock holds up a connected community's saved
     h.publish({ status: "unavailable", failure: "network-unavailable" });
   });
   expect(announced()).toHaveTextContent(
-    /^Buzz is having trouble connecting\. Retrying automatically\.$/,
+    /^fisleinn\.mcm is having trouble connecting\. Retrying automatically\.$/,
   );
   act(() => {
     h.publish({ status: "unavailable", failure: "clock-unavailable" });

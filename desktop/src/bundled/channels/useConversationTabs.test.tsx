@@ -1074,7 +1074,7 @@ it("a launcher takes over a tab a link already opened for its target", () => {
   expect(h.entries()).toHaveLength(0);
 });
 
-it("leaves a same-community /open/ link to Buzz when a panel claims web pages", () => {
+it("leaves a same-community /open/ link to fisleinn.mcm when a panel claims web pages", () => {
   const h = launcherHarness();
   Object.assign(h.panel, {
     matches: (target: string) => target.startsWith("https://"),
@@ -2514,12 +2514,12 @@ it.each([
     text: "This conversation didn’t load.",
   },
   {
-    name: "a channel missing from a list Buzz cannot read without a connection",
+    name: "a channel missing from a list fisleinn.mcm cannot read without a connection",
     kind: "thread",
     list: "idle",
     roster: rosterRead("idle"),
     cachedOnly: true,
-    text: "This conversation may appear once Buzz reconnects.",
+    text: "This conversation may appear once fisleinn.mcm reconnects.",
   },
   // A cold start: the list is ready from restored events, or from one page
   // of a longer read, before the relay has answered with a complete roster.
@@ -2563,11 +2563,11 @@ it.each([
     text: "This conversation didn’t load.",
   },
   {
-    name: "saved membership while Buzz is not connected",
+    name: "saved membership while fisleinn.mcm is not connected",
     kind: "thread",
     current: { cached: true as const, readOnly: true as const },
     cachedOnly: true,
-    text: "This conversation will appear once Buzz reconnects.",
+    text: "This conversation will appear once fisleinn.mcm reconnects.",
   },
   {
     name: "a Solo chat with denied viewer membership and retained peers",

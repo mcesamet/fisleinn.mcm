@@ -208,7 +208,7 @@ it("names the server it acts on and creates under its host", async () => {
   expect(input).toHaveAccessibleDescription(".communities.staging.example");
 });
 
-it("connects the Buzz identity when the account has none", async () => {
+it("connects the fisleinn.mcm identity when the account has none", async () => {
   routes["/api/builderlab/identity"] = () => ({
     error: { code: "missing_mapping", setup_needed: true },
   });
@@ -218,10 +218,10 @@ it("connects the Buzz identity when the account has none", async () => {
   routes["/api/builderlab/bind"] = () => ({ identity: { pubkey_hex: local } });
   renderCard();
   const connect = await screen.findByRole("button", {
-    name: "Connect Buzz identity",
+    name: "Connect fisleinn.mcm identity",
   });
   expect(
-    screen.queryByRole("img", { name: "Buzz identity connected" }),
+    screen.queryByRole("img", { name: "fisleinn.mcm identity connected" }),
   ).not.toBeInTheDocument();
   fireEvent.click(connect);
   routes["/api/builderlab/identity"] = () => ({
@@ -244,7 +244,7 @@ it("pauses create and offers a warned switch when the account uses another ident
   expect(region).toHaveTextContent(npubEncode(other));
   expect(region).toHaveTextContent(npubEncode(local));
   expect(
-    screen.queryByRole("img", { name: "Buzz identity connected" }),
+    screen.queryByRole("img", { name: "fisleinn.mcm identity connected" }),
   ).not.toBeInTheDocument();
   expect(
     screen.getByRole("button", { name: "Create community" }),
@@ -502,7 +502,7 @@ it("archives and transfers after confirmation, surfacing friendly errors", async
   });
   fireEvent.click(screen.getByRole("button", { name: "Transfer ownership" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "That person needs a connected Buzz identity before you can transfer ownership to them. Reference code for support: corr-1",
+    "That person needs a connected fisleinn.mcm identity before you can transfer ownership to them. Reference code for support: corr-1",
   );
   const reads = calls.filter(([url]) => url === "/api/builderlab/list").length;
   fireEvent.focus(window);
@@ -661,7 +661,7 @@ it("keeps create and copy paused until this device's key is read and matches", a
   });
   renderCard();
   expect(
-    await screen.findByText("Checking this device’s Buzz identity…"),
+    await screen.findByText("Checking this device’s fisleinn.mcm identity…"),
   ).toBeInTheDocument();
   expect(
     screen.getByRole("button", { name: "Create community" }),
@@ -673,7 +673,7 @@ it("keeps create and copy paused until this device's key is read and matches", a
   expect(
     await screen.findByRole("region", { name: "Identity mismatch" }),
   ).toHaveTextContent(
-    "Your Builderlab account is linked to another Buzz key. Creating communities and copying addresses are paused until the identities match.",
+    "Your Builderlab account is linked to another fisleinn.mcm key. Creating communities and copying addresses are paused until the identities match.",
   );
   expect(
     screen.getByRole("button", { name: "Create community" }),
@@ -686,7 +686,7 @@ it("pauses actions with a retry when this device's key cannot be read", async ()
   };
   renderCard();
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Could not read this device’s Buzz identity",
+    "Could not read this device’s fisleinn.mcm identity",
   );
   expect(
     screen.getByRole("button", { name: "Create community" }),
@@ -715,7 +715,7 @@ it("offers another email in place of Connect when another account holds this dev
   routes["/api/builderlab/sign-out"] = () => ({});
   renderCard();
   fireEvent.click(
-    await screen.findByRole("button", { name: "Connect Buzz identity" }),
+    await screen.findByRole("button", { name: "Connect fisleinn.mcm identity" }),
   );
   const taken = await screen.findByRole("alert", {
     name: "Identity linked to another account",
@@ -725,7 +725,7 @@ it("offers another email in place of Connect when another account holds this dev
   expect(taken).toHaveTextContent("Reference code for support: corr-taken");
   // Connecting again would get the same answer.
   expect(
-    screen.queryByRole("button", { name: "Connect Buzz identity" }),
+    screen.queryByRole("button", { name: "Connect fisleinn.mcm identity" }),
   ).toBeNull();
   const another = within(taken).getByRole("button", {
     name: "Sign in with a different email",
@@ -747,7 +747,7 @@ it("offers another email in place of Connect when another account holds this dev
   fireEvent.click(another);
   expect(await screen.findByText("Bea")).toBeInTheDocument();
   expect(
-    await screen.findByRole("img", { name: "Buzz identity connected" }),
+    await screen.findByRole("img", { name: "fisleinn.mcm identity connected" }),
   ).toBeInTheDocument();
   expect(screen.queryByRole("alert")).toBeNull();
   const urls = calls.map(([url]) => url);
@@ -769,7 +769,7 @@ it("shows the account's identity, not a refusal, when Connect finds the account 
   };
   renderCard();
   fireEvent.click(
-    await screen.findByRole("button", { name: "Connect Buzz identity" }),
+    await screen.findByRole("button", { name: "Connect fisleinn.mcm identity" }),
   );
   const region = await screen.findByRole("region", {
     name: "Identity mismatch",
@@ -803,7 +803,7 @@ it("leaves a shared sign-in's account change to its owner", async () => {
     />,
   );
   fireEvent.click(
-    await screen.findByRole("button", { name: "Connect Buzz identity" }),
+    await screen.findByRole("button", { name: "Connect fisleinn.mcm identity" }),
   );
   fireEvent.click(
     await screen.findByRole("button", {
@@ -827,7 +827,7 @@ it("ignores an older load that finishes after a newer identity change", async ()
   routes["/api/builderlab/bind"] = () => ({ identity: { pubkey_hex: local } });
   renderCard();
   fireEvent.click(
-    await screen.findByRole("button", { name: "Connect Buzz identity" }),
+    await screen.findByRole("button", { name: "Connect fisleinn.mcm identity" }),
   );
   expect(await screen.findByText(npubEncode(local))).toBeInTheDocument();
   // The initial read, begun before Connect, reports an older binding.
@@ -864,7 +864,7 @@ it("does not bind after the card is deactivated during Switch", async () => {
   await act(async () => unbind.release({}));
   expect(calls.map(([url]) => url)).not.toContain("/api/builderlab/bind");
   expect(
-    screen.getByRole("button", { name: "Connect Buzz identity" }),
+    screen.getByRole("button", { name: "Connect fisleinn.mcm identity" }),
   ).toBeInTheDocument();
 });
 
@@ -888,7 +888,7 @@ it("never unlinks again after Switch unlinks but its bind fails", async () => {
     }),
   );
   const connect = await screen.findByRole("button", {
-    name: "Connect Buzz identity",
+    name: "Connect fisleinn.mcm identity",
   });
   expect(screen.queryByRole("alertdialog")).toBeNull();
   routes["/api/builderlab/bind"] = () => ({ identity: { pubkey_hex: local } });
@@ -896,7 +896,7 @@ it("never unlinks again after Switch unlinks but its bind fails", async () => {
     identity: { pubkey_hex: local },
   });
   fireEvent.click(connect);
-  await screen.findByText("Buzz identity connected");
+  await screen.findByText("fisleinn.mcm identity connected");
   const unlinks = calls.filter(([url]) => url === "/api/builderlab/unbind");
   expect(unlinks).toHaveLength(1);
 });
@@ -1028,7 +1028,7 @@ it.each([
     );
     renderCard();
     expect(
-      await screen.findByText(/need the Buzz development broker/),
+      await screen.findByText(/need the fisleinn\.mcm development broker/),
     ).toBeInTheDocument();
     expect(screen.queryByText("Checking sign-in…")).not.toBeInTheDocument();
     expect(
@@ -1302,7 +1302,7 @@ it.each([
       await screen.findByRole("button", {
         name:
           identity === unbound
-            ? "Connect Buzz identity"
+            ? "Connect fisleinn.mcm identity"
             : "Switch to this device’s identity",
       }),
     ).toBeInTheDocument();
@@ -1510,10 +1510,10 @@ it("does not offer Connect or stale owner actions on an initial unauthorized loa
   routes["/api/builderlab/list"] = () => ({ error: { code: "unauthorized" } });
   renderCard();
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "This Builderlab account can't manage Buzz identities right now. Try signing in again.",
+    "This Builderlab account can't manage fisleinn.mcm identities right now. Try signing in again.",
   );
   expect(
-    screen.queryByRole("button", { name: "Connect Buzz identity" }),
+    screen.queryByRole("button", { name: "Connect fisleinn.mcm identity" }),
   ).not.toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: /^More actions for / }),

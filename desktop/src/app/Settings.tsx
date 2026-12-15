@@ -280,7 +280,7 @@ function PluginProvenance({
   className?: string | undefined;
 }) {
   const label = [
-    source === "bundled" ? "Buzz" : publisher,
+    source === "bundled" ? "fisleinn.mcm" : publisher,
     managedBy && `Managed by ${managedBy}`,
   ]
     .filter(Boolean)
@@ -404,7 +404,7 @@ function PluginDetails({
             {plugin.source === "bundled" ? (
               <span className={styles.pluginInstallBadge}>
                 <CheckCircleIcon size={14} aria-hidden="true" />
-                Made by Buzz
+                Made by fisleinn.mcm
               </span>
             ) : (
               <PluginProvenance

@@ -80,7 +80,7 @@ it("asks before resuming the agents the app stopped, and goes once answered", as
   await screen.findByRole("dialog", { name: "Resume interrupted agents?" });
   expect(
     screen.getByText(
-      "Echo and Claude were working when Buzz closed or reloaded.",
+      "Echo and Claude were working when fisleinn.mcm closed or reloaded.",
     ),
   ).toBeVisible();
   expect(
@@ -98,7 +98,7 @@ it("forgets them when the owner does not resume", async () => {
   const agents = fake(["Echo"]);
   await screen.findByRole("dialog", { name: "Resume interrupted agent?" });
   expect(
-    screen.getByText("Echo was working when Buzz closed or reloaded."),
+    screen.getByText("Echo was working when fisleinn.mcm closed or reloaded."),
   ).toBeVisible();
   act(() =>
     fireEvent.click(screen.getByRole("button", { name: "Don’t resume" })),
@@ -307,11 +307,11 @@ it("says which agents resumed without asking, and still asks about the rest", as
   const agents = fake(["Claude"], {}, async () => [], [], ["Echo"]);
   await screen.findByRole("dialog", { name: "Resume interrupted agent?" });
   expect(
-    screen.getByText("Claude was working when Buzz closed or reloaded."),
+    screen.getByText("Claude was working when fisleinn.mcm closed or reloaded."),
   ).toBeVisible();
   expect(await screen.findByText("Resumed interrupted agent")).toBeVisible();
   expect(
-    screen.getByText("Echo was working when Buzz closed or reloaded."),
+    screen.getByText("Echo was working when fisleinn.mcm closed or reloaded."),
   ).toBeVisible();
   act(() =>
     fireEvent.click(

@@ -232,7 +232,7 @@ export function ComposerLinkMenu({
             // The destination records the editor as its return-focus target.
             input.focus({ preventScroll: true });
             if (!onOpenLink?.(target.url))
-              notify("Couldn’t open the link in Buzz.", "error");
+              notify("Couldn’t open the link in fisleinn.mcm.", "error");
           }}
         >
           <MenuPopup

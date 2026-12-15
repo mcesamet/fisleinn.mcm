@@ -531,7 +531,7 @@ export function AgentShareDialog({
               <>
                 <MenuNote>
                   An agent card is an image that holds the agent’s setup, so
-                  anyone can add it to Buzz.
+                  anyone can add it to fisleinn.mcm.
                 </MenuNote>
                 <MenuRadioGroup
                   value={format}

@@ -490,7 +490,7 @@ export class PiRuntime {
   private folder(agent: AgentKey, key: string | undefined) {
     if (!key) return undefined;
     const scope = this.scope(agent);
-    if (!scope) throw new Error("Buzz is not connected");
+    if (!scope) throw new Error("fisleinn.mcm is not connected");
     return conversationFolder(this.storage, scope, agent, key);
   }
   /** `folder`, for a starting turn, which records that a conversation
@@ -498,7 +498,7 @@ export class PiRuntime {
   private startFolder(agent: AgentKey, key: string | undefined) {
     if (!key) return undefined;
     const scope = this.scope(agent);
-    if (!scope) throw new Error("Buzz is not connected");
+    if (!scope) throw new Error("fisleinn.mcm is not connected");
     return startingFolder(this.storage, scope, agent, key);
   }
 
@@ -2141,7 +2141,7 @@ export class PiRuntime {
    * it. */
   private memories(agent: AgentKey, slug?: string, strong?: boolean) {
     const reads = this.reads(agent);
-    if (!reads) return Promise.reject(new Error("Buzz is not connected"));
+    if (!reads) return Promise.reject(new Error("fisleinn.mcm is not connected"));
     return this.memoryReads.read(
       reads,
       pubkeyOf(agent),

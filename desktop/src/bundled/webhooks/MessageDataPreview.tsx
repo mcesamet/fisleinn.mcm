@@ -140,7 +140,7 @@ export function MessageDataPreview({
         {editing && (
           <Field
             label="Sample payload (JSON)"
-            description="Used only for this preview. Buzz won’t save or send it."
+            description="Used only for this preview. fisleinn.mcm won’t save or send it."
           >
             <Textarea
               variant="code"

@@ -64,7 +64,7 @@ afterEach(() => localStorage.removeItem(TEMPLATES_KEY));
 
 it("applies a template by name, with its teams' available members, in the named section", async () => {
   const { id } = channelTemplates.save({
-    name: "Buzz Team",
+    name: "fisleinn.mcm Team",
     teams: ["t1"],
     agents: [own],
     canvas: "Hi",

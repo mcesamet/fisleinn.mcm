@@ -1,4 +1,6 @@
-# Fisleinn.mcm
+<p align="center"><img src="desktop/public/fisleinn.svg" width="112" alt="fisleinn.mcm logo"></p>
+
+# fisleinn.mcm
 
 An experimental fork of Buzz for people who want to choose their community server and use encrypted desktop conversations.
 

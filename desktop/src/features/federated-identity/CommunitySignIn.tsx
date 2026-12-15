@@ -21,12 +21,12 @@ export const SIGN_IN_TIMED_OUT = "Sign-in timed out. Try again.";
 export function recoveryMessage(code: string) {
   if (code === "sign-in-timed-out") return SIGN_IN_TIMED_OUT;
   if (code === "storage-busy")
-    return "Secure storage is busy. Close another Buzz instance and try again.";
+    return "Secure storage is busy. Close another fisleinn.mcm instance and try again.";
   // A record native can't decode, or (on Linux) duplicate keyring items: no
   // sign-in can compare and replace it. Sign out of Buzz deletes a damaged
   // record without reading it, but not duplicates, so it isn't offered here.
   if (code === "storage-corrupt")
-    return "Buzz can’t read its saved sign-in for this server, and signing in again may not replace it. If this keeps happening, contact support.";
+    return "fisleinn.mcm can’t read its saved sign-in for this server, and signing in again may not replace it. If this keeps happening, contact support.";
   if (code.startsWith("storage-"))
     return "Sign-in could not access secure storage. Check your system’s credential permissions and try again.";
   if (code === "sign-in-canceled")
@@ -37,7 +37,7 @@ export function recoveryMessage(code: string) {
     return "Your sign-in has expired. Sign in again to continue.";
   // Device-bound sign-in: the key on this computer, not the network.
   if (code === "device-key-temporarily-unavailable")
-    return "Buzz can’t use this computer’s secure key right now. Try again in a moment.";
+    return "fisleinn.mcm can’t use this computer’s secure key right now. Try again in a moment.";
   if (code === "device-key-unavailable")
     return "This computer’s secure key for your sign-in is missing or can’t be used. Sign in again.";
   if (code === "credential-mode-changed")
@@ -54,7 +54,7 @@ export function recoveryMessage(code: string) {
 function savedSignInTrouble(state: SessionSnapshot | undefined) {
   if (state?.status !== "unavailable" || state.cleanup) return undefined;
   if (state.failure === "clock-unavailable")
-    return "Buzz can’t read this computer’s clock. Check its date and time settings.";
+    return "fisleinn.mcm can’t read this computer’s clock. Check its date and time settings.";
   if (
     state.failure === "storage-busy" ||
     state.failure === "storage-unavailable" ||
@@ -285,7 +285,7 @@ function Explanation({
       return (
         <p role="alert" className="text-body-sm text-danger">
           {mismatch
-            ? "This account is linked to a different Buzz identity. Keep this key until you have reviewed the identity link."
+            ? "This account is linked to a different fisleinn.mcm identity. Keep this key until you have reviewed the identity link."
             : "Your account does not have access to this community. Contact its administrator."}
         </p>
       );
@@ -320,8 +320,8 @@ function Explanation({
   if (ISSUER_REFUSALS.has(refusal))
     return (
       <p role="alert" className="text-body-sm text-danger">
-        Buzz couldn’t confirm your organization sign-in for this community.{" "}
-        {asksAgain ? "Try again." : "Restart Buzz to try again."} If it keeps
+        fisleinn.mcm couldn’t confirm your organization sign-in for this community.{" "}
+        {asksAgain ? "Try again." : "Restart fisleinn.mcm to try again."} If it keeps
         happening, contact your administrator.
       </p>
     );
@@ -438,7 +438,7 @@ function SwitchAccount({
     <>
       <p role="alert" className="text-body-sm text-danger">
         {mismatch
-          ? `Your ${server} account (signed in as ${account}) is linked to a different Buzz identity. Keep this key until you have reviewed the link at ${new URL(authority.identityOrigin).host}, or switch to another ${server} account.`
+          ? `Your ${server} account (signed in as ${account}) is linked to a different fisleinn.mcm identity. Keep this key until you have reviewed the link at ${new URL(authority.identityOrigin).host}, or switch to another ${server} account.`
           : `This community didn’t accept your ${server} account (signed in as ${account}).`}
       </p>
       {affects}
@@ -662,8 +662,8 @@ export function CommunityRefusalNotice({
   if (!identity || !state || !authority)
     return refusal === "sign-in" ? (
       <ToastNotice
-        title="This community needs a sign-in Buzz doesn’t support yet"
-        description="Ask the community’s admin which Buzz version or server to use."
+        title="This community needs a sign-in fisleinn.mcm doesn’t support yet"
+        description="Ask the community’s admin which fisleinn.mcm version or server to use."
       />
     ) : (
       <ToastNotice

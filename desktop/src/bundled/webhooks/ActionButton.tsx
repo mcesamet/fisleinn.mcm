@@ -73,7 +73,7 @@ export function ActionButton({
   const status = preview
     ? undefined
     : !run
-      ? "Needs Buzz desktop."
+      ? "Needs fisleinn.mcm desktop."
       : state === "pending"
         ? "Applying action…"
         : state === "done"

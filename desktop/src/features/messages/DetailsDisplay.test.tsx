@@ -444,7 +444,7 @@ it("opens a details row when any policy says to, and warns once for a policy tha
   expect(shown()).toBe("Show less");
 });
 
-it("shows a row as Buzz does when it can't be copied for policies", () => {
+it("shows a row as fisleinn.mcm does when it can't be copied for policies", () => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   const always = vi.fn(() => true as const);
   render(

@@ -152,7 +152,7 @@ describe("composeBase", () => {
       "intro",
       "turn-contract | Incoming Turn Contract",
       "trust | Trust",
-      "tools | Buzz Tools",
+      "tools | fisleinn.mcm Tools",
       "mentions | Mentions",
       "callbacks | Callback Mentions | plugin",
       "threading | Threading",

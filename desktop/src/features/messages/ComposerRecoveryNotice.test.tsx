@@ -10,7 +10,7 @@ import {
 } from "../relay/recovery";
 import { ComposerRecoveryNotice } from "./ComposerRecoveryNotice";
 
-const LINE = "Buzz is having trouble connecting. Retrying automatically.";
+const LINE = "fisleinn.mcm is having trouble connecting. Retrying automatically.";
 
 afterEach(() => {
   cleanup();

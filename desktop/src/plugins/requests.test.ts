@@ -490,7 +490,7 @@ describe("update, enable and remove requests", () => {
     ],
     [
       { action: "update", id: "buzz.channels" },
-      "Bundled plugins update with Buzz",
+      "Bundled plugins update with fisleinn.mcm",
     ],
     [
       { action: "update", id: "example.missing" },

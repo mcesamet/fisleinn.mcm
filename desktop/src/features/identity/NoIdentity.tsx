@@ -26,11 +26,11 @@ export function NoIdentity({
           tabIndex={-1}
           className="text-heading text-standard"
         >
-          No Buzz identity on this account yet
+          No fisleinn.mcm identity on this account yet
         </h1>
         <p className="mt-2 text-body text-subtle">
-          This Builderlab account doesn’t have a Buzz identity yet. If you’ve
-          used Buzz before, your identity may be on another device or under a
+          This Builderlab account doesn’t have a fisleinn.mcm identity yet. If you’ve
+          used fisleinn.mcm before, your identity may be on another device or under a
           different email.
         </p>
         {email && (

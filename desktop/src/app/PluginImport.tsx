@@ -64,7 +64,7 @@ const gitReferenceDescription =
 const gitSizeRecoveryHints = new Map([
   [
     "Git output exceeds the import size limit",
-    "Try another branch or tag. If the same output limit persists, ask the publisher for a ref or repository that Buzz can read.",
+    "Try another branch or tag. If the same output limit persists, ask the publisher for a ref or repository that fisleinn.mcm can read.",
   ],
   [
     "Repository exceeds the 256 MiB import limit",
@@ -1335,7 +1335,7 @@ export function PluginImport({
                       ? "Select one or more plugins to review before installing."
                       : "Select a plugin to review before installing."
                     : "Try another folder or repository."
-                : "Load built plugins containing manifest.json and plugin.js. Buzz doesn’t build source code or run install scripts."
+                : "Load built plugins containing manifest.json and plugin.js. fisleinn.mcm doesn’t build source code or run install scripts."
         }
         size={
           error || (reviewing && (updating || batchAllExisting))
@@ -1420,7 +1420,7 @@ export function PluginImport({
                     if (await close()) onOpenInstalled(id);
                   }}
                 >
-                  Open in Buzz
+                  Open in fisleinn.mcm
                 </Button>
               )}
               {reviewing &&
@@ -1656,7 +1656,7 @@ export function PluginImport({
                     <p className="m-0 text-caption text-muted">
                       HTTPS or SSH; GitHub owner/repository also works. SSH uses
                       your agent and known hosts. Password prompts and
-                      credential helpers are not used. Buzz git repositories in
+                      credential helpers are not used. fisleinn.mcm git repositories in
                       this community sign in with your account.
                     </p>
                     <div className="justify-self-start">
@@ -1789,7 +1789,7 @@ export function PluginImport({
                                     · {item.manifest.id}
                                     {installed &&
                                       (installed.source === "bundled"
-                                        ? " · Included with Buzz"
+                                        ? " · Included with fisleinn.mcm"
                                         : " · Already installed")}
                                   </span>
                                 }
@@ -1939,7 +1939,7 @@ export function PluginImport({
                   )}
                 {reviewing && existing?.source === "bundled" && !loading && (
                   <p className="m-0 text-body-sm">
-                    This plugin is included with Buzz. Update Buzz to get its
+                    This plugin is included with fisleinn.mcm. Update fisleinn.mcm to get its
                     latest version.
                   </p>
                 )}

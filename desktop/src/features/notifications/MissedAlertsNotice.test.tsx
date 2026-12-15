@@ -67,12 +67,12 @@ it("sends a denied alert's owner to System Settings", async () => {
   expect(openSettings).toHaveBeenCalledOnce();
   await waitFor(() =>
     expect(
-      screen.queryByText("Notifications are off for Buzz"),
+      screen.queryByText("Notifications are off for fisleinn.mcm"),
     ).not.toBeInTheDocument(),
   );
 });
 
-it("sends a browser owner to Buzz's notification settings", async () => {
+it("sends a browser owner to fisleinn.mcm's notification settings", async () => {
   const { onOpenSettings } = await deniedAlert({ system: false });
   await userEvent
     .setup()
@@ -82,7 +82,7 @@ it("sends a browser owner to Buzz's notification settings", async () => {
   expect(onOpenSettings).toHaveBeenCalledOnce();
   await waitFor(() =>
     expect(
-      screen.queryByText("Notifications are off for Buzz"),
+      screen.queryByText("Notifications are off for fisleinn.mcm"),
     ).not.toBeInTheDocument(),
   );
 });
@@ -94,7 +94,7 @@ it("stays closed for the week once closed", async () => {
     .click(await screen.findByRole("button", { name: "Dismiss notification" }));
   await waitFor(() =>
     expect(
-      screen.queryByText("Notifications are off for Buzz"),
+      screen.queryByText("Notifications are off for fisleinn.mcm"),
     ).not.toBeInTheDocument(),
   );
   expect(

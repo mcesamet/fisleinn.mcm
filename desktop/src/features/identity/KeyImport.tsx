@@ -159,12 +159,12 @@ export function KeyImport({
                 Enter your private key
               </h1>
               <p className="text-body text-subtle">
-                Paste your private key to sign in to Buzz. You can also select
+                Paste your private key to sign in to fisleinn.mcm. You can also select
                 or drop a text file with your key.
               </p>
               {automaticBackup && (
                 <p className="text-body-sm text-subtle">
-                  Buzz will automatically sync this key with your Builderlab
+                  fisleinn.mcm will automatically sync this key with your Builderlab
                   account
                   {automaticBackup === "kept" &&
                     " unless you chose to manage it yourself"}
@@ -246,7 +246,7 @@ export function KeyImport({
                       : "Don’t have it? Find it on this Mac"}
                   </Button>
                   <p className="m-0 text-body-sm text-subtle">
-                    Buzz can check for your old identity and use it to sign you
+                    fisleinn.mcm can check for your old identity and use it to sign you
                     in. Your Mac may ask you to allow access.
                   </p>
                   {legacyFailure && (

@@ -257,7 +257,7 @@ impl CredentialService {
             return Ok(None);
         }
         if self.0.agents.caller_closed() {
-            return Err("Buzz has signed out for good".into());
+            return Err("fisleinn.mcm has signed out for good".into());
         }
         let url = self
             .0
@@ -897,7 +897,7 @@ async fn respond(
         if !version.is_some_and(|version| VERSIONS.contains(&version)) {
             return Err(Failure::new(
                 "unsupported_version",
-                "Use a version this Buzz supports",
+                "Use a version this fisleinn.mcm supports",
             ));
         }
         let message = message.map_err(|_| Failure::new("invalid_request", "Invalid request"))?;

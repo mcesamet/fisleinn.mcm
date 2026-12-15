@@ -17,8 +17,7 @@ const INK = "#121214";
 const MUTED = "#6e6e76";
 /** `public/buzz-mark.svg`, traced here since an SVG image may not draw on a
  * canvas everywhere. */
-const MARK =
-  "M18 9a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v3h4a12 12 0 1 1 0 24h-4v3a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8v-3h-4a12 12 0 1 1 0-24h4V9Z";
+const MARK = "M118 403c30-9 49-34 56-73l26-145C212 117 251 80 321 80h66c-7 44-36 71-80 72-20 0-32 11-36 34l-26 145c-10 57-54 96-127 96z M102 286c7-44 33-69 81-69h159c-7 44-33 69-81 69z";
 const FONT = `"Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif`;
 
 const word = (text: string) => (text[0]?.toUpperCase() ?? "") + text.slice(1);
@@ -212,18 +211,13 @@ function picture(
 
 function mark(context: CanvasRenderingContext2D) {
   const shape = new Path2D(MARK);
-  // Its eyes and mouth, cut out by the even-odd fill.
-  for (const x of [25, 39]) {
-    shape.moveTo(x + 4, 14);
-    shape.arc(x, 14, 4, 0, Math.PI * 2);
-  }
-  shape.rect(23, 24, 18, 5);
-  shape.rect(23, 35, 18, 5);
+  shape.moveTo(388,361);
+  shape.arc(349,361,39,0,Math.PI*2);
   context.save();
   context.translate(EDGE, EDGE);
-  context.scale(52 / 64, 52 / 64);
+  context.scale(52 / 512, 52 / 512);
   context.fillStyle = INK;
-  context.fill(shape, "evenodd");
+  context.fill(shape);
   context.restore();
 }
 
@@ -319,7 +313,7 @@ export async function drawShareCard(card: {
   spaced(context, "1.5px");
   context.textAlign = "right";
   context.textBaseline = "middle";
-  context.fillText("BUZZ AGENT", CARD_WIDTH - EDGE, EDGE + 20);
+  context.fillText("fisleinn.mcm AGENT", CARD_WIDTH - EDGE, EDGE + 20);
   picture(context, card.name, card.picture);
   context.fillStyle = INK;
   context.font = `600 60px ${FONT}`;

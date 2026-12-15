@@ -187,7 +187,7 @@ export function LinkLabel({
     else if (kind === "thread") label = "Thread";
     else if (kind === "plugin") label = "Plugin";
     else if (kind === "doc") label = "Docs";
-    else if (kind === "buzz") label = "Buzz";
+    else if (kind === "buzz") label = "fisleinn.mcm";
   }
   // The channel icon already supplies the visual hash.
   if (kind === "channel" && label.startsWith("#")) label = label.slice(1);

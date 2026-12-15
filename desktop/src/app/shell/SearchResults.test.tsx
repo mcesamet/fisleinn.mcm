@@ -291,7 +291,7 @@ it("leads an empty search with other unmuted unread channels and DMs, selecting 
     const first = render(<SearchResults {...props} query="" />);
     await waitFor(() => expect(rowsOf("Recents")).toHaveLength(4));
     // Nothing unread: the suggestions are unchanged and Enter opens nothing.
-    const idle = screen.getByRole("combobox", { name: "Search Buzz" });
+    const idle = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(screen.queryByRole("group", { name: "Unread" })).toBeNull();
     expect(idle).not.toHaveAttribute("aria-activedescendant");
     fireEvent.keyDown(idle, { key: "Enter" });
@@ -300,7 +300,7 @@ it("leads an empty search with other unmuted unread channels and DMs, selecting 
     // The conversation already open is not somewhere to jump to.
     for (const id of ["other", "muted", "dm", "read"]) await markUnread(id);
     const mounted = render(<SearchResults {...props} query="" />);
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     await waitFor(() => expect(rowsOf("Unread")).toHaveLength(2));
     const rows = rowsOf("Unread");
     expect(rows.map((row) => row.textContent)).toEqual([
@@ -405,7 +405,7 @@ it("opens on every unread conversation, with recents a Tab away", async () => {
     await waitFor(() => expect(rowsOf("Unread")).toHaveLength(8));
     const rows = rowsOf("Unread");
     expect(rows[0]).toHaveTextContent(/^unread-0/);
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(field).toHaveAttribute("aria-activedescendant", rows[0]?.id);
     expect(
       screen
@@ -1005,7 +1005,7 @@ it("ranks typed channel names and selects the best one for Enter", async () => {
         name: "This conversation",
       }),
     ).toBeNull();
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(input).toHaveAttribute(
       "aria-activedescendant",
       within(channels).getAllByRole("option")[0]?.id,
@@ -1076,7 +1076,7 @@ it("matches channel names by substring, then word-start letter runs, then letter
       ].map((mark) => mark.textContent);
     expect(marks("ops-bgp")).toEqual(["bgp"]);
     expect(marks("buzz-github-prs")).toEqual(["b", "g", "p"]);
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(open).toHaveBeenCalledExactlyOnceWith("ops-bgp");
   } finally {
@@ -1158,7 +1158,7 @@ it("leads with the group holding the best match and ranks archived channels afte
         .getAllByRole("option")
         .map((option) => option.textContent),
     ).toEqual(["Work", "Workflows"]);
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(work).toHaveBeenCalledOnce();
@@ -1241,7 +1241,7 @@ it("shows the real read failure, retains conversation choices, and retries to an
     });
     const hit = message(viewer, "crew", "wes-crew exact message", 1700000001);
     await act(async () => wire.next().respond([hit]));
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     // Typed text selects the first result; the late message sits below it.
     expect(
       screen.getByRole("option", { name: /^wes-crew(?! exact)/ }),
@@ -1508,7 +1508,7 @@ it("reranks message hits once the decision provider can answer, holding them onc
     await search("deploy");
     expect(limits).toEqual([20, 60]);
     expect(order()).toEqual(["one", "two", "runbook"]);
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "ArrowDown",
     });
     await answer();
@@ -3103,7 +3103,7 @@ it("keeps a selected person and the delayed notice when channel results stream i
     );
     await act(async () => vi.advanceTimersByTimeAsync(0));
     await act(async () => vi.advanceTimersByTimeAsync(1000));
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     const personRow = within(
       screen.getByRole("group", { name: "People" }),
     ).getByRole("option");
@@ -3334,7 +3334,7 @@ it("opens the open channel that lands after an early Enter, without first saying
     expect(
       screen.queryByText("No matching messages in accessible conversations."),
     ).toBeNull();
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(openConversation).not.toHaveBeenCalled();
@@ -3389,7 +3389,7 @@ it("holds an early Enter for an open channel over a message that lands first, an
     };
     const mounted = render(<SearchResults {...props} query="crew" />);
     await act(async () => vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     await act(async () =>
@@ -3403,7 +3403,7 @@ it("holds an early Enter for an open channel over a message that lands first, an
     expect(openConversation).toHaveBeenCalledExactlyOnceWith("lobby");
     // With no channel to wait for, Enter waits for message search instead.
     mounted.rerender(<SearchResults {...props} query="news" />);
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     await act(async () => vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
@@ -3469,7 +3469,7 @@ it("opens an open channel from the first directory page after an early Enter, wh
         openConversation={openConversation}
       />,
     );
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     await act(async () => vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
@@ -3540,7 +3540,7 @@ it("holds an early Enter for an open channel over Show more messages", async () 
     expect(
       screen.getByRole("option", { name: "Show more messages" }),
     ).toBeVisible();
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(wire.pending).toHaveLength(0);
@@ -3599,7 +3599,7 @@ it("drops a held Enter when search narrows to this conversation", async () => {
   try {
     const { rerender } = render(<SearchResults {...props} />);
     await act(async () => vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     // Enter waits for the lobby lookup, then ⌘F narrows the same text.
     fireEvent.keyDown(field, { key: "Enter" });
     rerender(<SearchResults {...props} scopedChannelId="general" />);
@@ -3670,7 +3670,7 @@ it("returns keyboard focus to search when channel lookup retries, through repeat
         openConversation={openConversation}
       />,
     );
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     for (let attempt = 0; attempt < 2; attempt++) {
       const retry = await screen.findByRole("button", {
         name: "Retry channels",
@@ -3757,7 +3757,7 @@ it("puts the earlier choice for typed text first, unless another name is exact",
         "workshop",
       ]),
     );
-    const combobox = screen.getByRole("combobox", { name: "Search Buzz" });
+    const combobox = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.keyDown(combobox, { key: "Enter" });
     expect(open).toHaveBeenLastCalledWith("team-work");
     // Typing a channel's whole name opens that channel.
@@ -3878,7 +3878,7 @@ it("keeps the remembered choice selected when a better match arrives late", asyn
     expect(page).toHaveAttribute("aria-selected", "true");
     // Until the highlight is moved it follows the first row, so the person
     // confirms the remembered choice, here by moving onto it.
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.keyDown(field, { key: "ArrowDown" });
     expect(page).toHaveAttribute("aria-selected", "true");
     // The relay's exact public match arrives later, after the groups shown.
@@ -6419,7 +6419,7 @@ it.each([
           { name: /Alice/ },
         ),
       );
-      const input = screen.getByRole("combobox", { name: "Search Buzz" });
+      const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
       expect(
         screen.getByRole("button", { name: "Remove author Alice" }),
       ).toBeVisible();
@@ -6499,7 +6499,7 @@ it("renders from:<author chip> without exposing the signed operand in the input"
     const chip = screen.getByRole("button", { name: "Remove author Wes" });
     expect(chip).toHaveTextContent("from:@Wes");
     await expectHint(chip, npubEncode(human.pubkey));
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(input).toHaveValue("");
     expect(input).toHaveFocus();
     expect(chip.closest(".search-field")).toContainElement(input);
@@ -7009,7 +7009,7 @@ it("opens a filter guide from Filters or ?, adds a filter for its picker, and cl
   }
   try {
     render(<Harness />);
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     const filters = screen.getByRole("button", { name: "Filters" });
     expect(filters).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(filters);
@@ -7136,7 +7136,7 @@ it("suggests a filter for its typed name: Tab adds it for its picker, and Enter 
   }
   try {
     render(<Harness />);
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.change(field, { target: { value: "deploy fr" } });
     expect(
       within(screen.getByRole("group", { name: "Filters" }))
@@ -7262,7 +7262,7 @@ it("offers People only first in the filter guide when the relay advertises buzz-
       await Promise.resolve();
     });
     const view = render(<Harness />);
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.click(screen.getByRole("button", { name: "Filters" }));
     const guide = within(screen.getByRole("group", { name: "Filters" }));
     const options = guide.getAllByRole("option");
@@ -7340,7 +7340,7 @@ it("offers People only first in the filter guide when the relay advertises buzz-
     expect(
       screen.getByRole("button", { name: "Remove agents-only filter" }),
     ).toHaveTextContent("from:agents");
-    expect(screen.getByRole("combobox", { name: "Search Buzz" })).toHaveValue(
+    expect(screen.getByRole("combobox", { name: "Search fisleinn.mcm" })).toHaveValue(
       "deploy",
     );
   } finally {
@@ -7411,7 +7411,7 @@ it("keeps the filter guide to itself: a waiting Enter, Settings rows and a resto
     // the guide drops that wait rather than running the guide's first row.
     render(<Harness initial="deploy" />);
     await act(async () => vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.keyDown(field, { key: "Enter" });
     fireEvent.click(screen.getByRole("button", { name: "Filters" }));
     await act(async () => vi.advanceTimersByTimeAsync(0));
@@ -7440,7 +7440,7 @@ it("keeps the filter guide to itself: a waiting Enter, Settings rows and a resto
     expect(screen.getByRole("option", { name: /Appearance/ })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Filters" }));
     expect(screen.queryByRole("option", { name: /Appearance/ })).toBeNull();
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(openSetting).not.toHaveBeenCalled();
@@ -7452,7 +7452,7 @@ it("keeps the filter guide to itself: a waiting Enter, Settings rows and a resto
       await act(async () => vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_MS));
       fireEvent.click(screen.getByRole("button", { name: "Filters" }));
       const tabbed = fireEvent.keyDown(
-        screen.getByRole("combobox", { name: "Search Buzz" }),
+        screen.getByRole("combobox", { name: "Search fisleinn.mcm" }),
         { key: "Tab" },
       );
       expect(tabbed).toBe(true);
@@ -7465,7 +7465,7 @@ it("keeps the filter guide to itself: a waiting Enter, Settings rows and a resto
     expect(
       screen.getByRole("button", { name: "Remove author me" }),
     ).toHaveTextContent("from:me");
-    expect(screen.getByRole("combobox", { name: "Search Buzz" })).toHaveValue(
+    expect(screen.getByRole("combobox", { name: "Search fisleinn.mcm" })).toHaveValue(
       "deploy",
     );
   } finally {
@@ -7753,14 +7753,14 @@ it("shows a from:me chip as the viewer by name, keeping from:me", async () => {
     });
     expect(chip).toHaveTextContent("from:@Morgan Reyes (me)");
     // Backspace before the text gives back `from:me` as typed.
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     (field as HTMLInputElement).setSelectionRange(0, 0);
     fireEvent.keyDown(field, { key: "Backspace" });
     expect(changes.at(-1)).toBe("deploy from:me");
     cleanup();
     // Typed, it chips the same way and the query keeps `from:me`.
     render(<Search initial="" />);
-    fireEvent.change(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.change(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       target: { value: "from:me deploy" },
     });
     await screen.findByRole("button", {
@@ -7914,7 +7914,7 @@ it("waits for a space typed after a filter ahead of other text", async () => {
   }
   try {
     render(<Search />);
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     field.focus();
     // `from:me` may be on its way to `from:megan`.
     fireEvent.change(field, {
@@ -7981,7 +7981,7 @@ it("chips a finished from: once its lookup lands, unless the name was edited fir
   }
   try {
     render(<Search />);
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.change(field, { target: { value: "from:Baxen " } });
     await waitFor(() => expect(lookups).not.toHaveLength(0));
     fireEvent.change(field, { target: { value: "from:Baxenn deploy" } });
@@ -8099,7 +8099,7 @@ it.each([
     try {
       render(<Search />);
       await pick(firstName);
-      const input = screen.getByRole("combobox", { name: "Search Buzz" });
+      const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
       fireEvent.change(input, { target: { value: second } });
       await pick(secondName);
       expect(changes.at(-1)).toBe(
@@ -8165,7 +8165,7 @@ it.each([
       await waitFor(() =>
         expect(option).toHaveAttribute("aria-selected", "true"),
       );
-      const input = screen.getByRole("combobox", { name: "Search Buzz" });
+      const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
       // Shift+Tab still leaves the field.
       expect(fireEvent.keyDown(input, { key: "Tab", shiftKey: true })).toBe(
         true,
@@ -8209,7 +8209,7 @@ it("keeps Tab in the field while a filter's people are still loading", async () 
       />,
     );
     expect(await screen.findByText("Searching people…")).toBeVisible();
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(fireEvent.keyDown(input, { key: "Tab" })).toBe(false);
     expect(change).not.toHaveBeenCalled();
     release();
@@ -8245,7 +8245,7 @@ it("moves focus on Tab when a filter has no suggestion to complete", async () =>
     expect(
       await screen.findByText("Type at least 2 characters to search people."),
     ).toBeVisible();
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(fireEvent.keyDown(input, { key: "Tab" })).toBe(true);
     expect(change).not.toHaveBeenCalled();
   } finally {
@@ -8285,7 +8285,7 @@ it("turns date and channel picks into chips that Backspace edits", async () => {
         await screen.findByRole("group", { name: "Channels" }),
       ).findByRole("option", { name: /crew/ }),
     );
-    const input = screen.getByRole("combobox", { name: "Search Buzz" });
+    const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     expect(input).toHaveValue("deploy ");
     fireEvent.change(input, { target: { value: "deploy on:" } });
     fireEvent.click(screen.getByRole("button", { name: /October 14th, 2026/ }));
@@ -8817,7 +8817,7 @@ it("holds an early Enter while an in: channel is still being found", async () =>
       />,
     );
     await listStarted;
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     await act(async () => releaseList());
@@ -8873,7 +8873,7 @@ it("holds an early Enter while the joined list is still loading", async () => {
       />,
     );
     await listStarted;
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     // Message search and the people lookup settle empty before the list.
@@ -9147,7 +9147,7 @@ it("leads a message hit's conversation name with its type in words", async () =>
     const { rerender } = render(palette());
     await screen.findByRole("group", { name: "Messages" });
     // Top results shows five hits; Tab shows the whole Messages group.
-    const field = screen.getByRole("combobox", { name: "Search Buzz" });
+    const field = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
     fireEvent.keyDown(field, { key: "Tab" });
     // An option is named from its content: the message, then the detail led
     // by its icon's hidden words (jsdom joins the two block lines unspaced).
@@ -9386,7 +9386,7 @@ it("finds a person by username and opens a draft to them", async () => {
     expect(row).toHaveTextContent("Alice Chen");
     expect(row).toHaveTextContent("@achen · Start a direct message");
     expect(row).toHaveAttribute("aria-selected", "true");
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     await waitFor(() =>
@@ -11566,7 +11566,7 @@ it("preserves remembered page ranking when inline settings match", async () => {
       "aria-selected",
       "true",
     );
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(open).toHaveBeenCalledOnce();
@@ -11678,7 +11678,7 @@ it.each([
         .getAllByRole("group")
         .map((element) => element.getAttribute("aria-label"));
       expect(groups.indexOf(group)).toBeLessThan(groups.indexOf("Settings"));
-      const input = screen.getByRole("combobox", { name: "Search Buzz" });
+      const input = screen.getByRole("combobox", { name: "Search fisleinn.mcm" });
       // The group label still finds its sections, after the name match. Top
       // results shows three of them; the heading shows the rest.
       const seeAll = screen.queryByRole("button", {
@@ -11780,7 +11780,7 @@ it("holds an early Enter for a person still being found over a section holding t
   try {
     render(<Palette />);
     await waitFor(() => expect(t.people).toHaveBeenCalled());
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(openSection).not.toHaveBeenCalled();
@@ -13219,7 +13219,7 @@ it("holds an early Enter while only Ask is offered, until message search answers
     );
     await screen.findByRole("option", { name: /Aria/ });
     await waitFor(() => expect(answer).toBeDefined());
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(openAsk).not.toHaveBeenCalled();
@@ -13357,7 +13357,7 @@ it("ranks a plugin's search group by its best name, exact names first, and opens
       .getAllByRole("group")
       .map((group) => group.getAttribute("aria-label"));
     expect(groups.indexOf("Docs")).toBeLessThan(groups.indexOf("Pages"));
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(open).toHaveBeenCalledExactlyOnceWith(
@@ -13541,7 +13541,7 @@ it.each([
       expect(groupNames().slice(0, 2)).toEqual(["Chats", "Channels"]);
       // Enter with the chat showing, before the plugin answers: it waits
       // only where the plugin could still take Enter.
-      fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+      fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
         key: "Enter",
       });
       expect(openConversation).toHaveBeenCalledTimes(opens === "chat" ? 1 : 0);
@@ -13651,7 +13651,7 @@ it("lets Enter on a lone exact chat go once a plugin that never answers runs out
     screen.getByRole("group", { name: "Channels" });
     expect(asked).toHaveLength(1);
     const deadline = (asked[0] ?? 0) + SUPPLEMENT_WAIT;
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     // The plugin might still lead, so Enter waits for it, but not for good:
@@ -13750,7 +13750,7 @@ it("opens a row of a chosen group at once while a plugin still answers a same-na
     rerender(results("release"));
     await screen.findByRole("option", { name: /^release notes/ });
     expect(screen.queryByRole("group", { name: "Chats" })).toBeNull();
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(openConversation).toHaveBeenCalledOnce();
@@ -13945,7 +13945,7 @@ it("opens no plugin row kept from before search left a conversation's scope", as
     );
     rerender(results());
     await waitFor(() => expect(calls).toBe(2));
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(screen.queryByRole("group", { name: "Docs" })).toBeNull();
@@ -14015,7 +14015,7 @@ it("opens a plugin row chosen while its data refreshes only once the next answer
     />
   );
   const enter = () =>
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
   try {
@@ -14135,7 +14135,7 @@ it("leads a plugin group with the row that ranks it, and gives a failed group no
       expect.stringMatching(/^Zebra notes/),
       expect.stringMatching(/^Ship zebra/),
     ]);
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(open).toHaveBeenCalledExactlyOnceWith(
@@ -14219,7 +14219,7 @@ it("holds Enter and offers no Ask while a plugin still answers, then opens its r
       ),
     );
     expect(screen.queryByRole("option", { name: /Ask/ })).toBeNull();
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     expect(openAsk).not.toHaveBeenCalled();
@@ -14385,7 +14385,7 @@ it("drops a plugin row chosen while it refreshes once the Filters guide opens", 
       changed();
     });
     await waitFor(() => expect(calls).toBe(2));
-    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search Buzz" }), {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Search fisleinn.mcm" }), {
       key: "Enter",
     });
     fireEvent.click(screen.getByRole("button", { name: "Filters" }));

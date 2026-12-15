@@ -4575,14 +4575,14 @@ it("Enter on import entry keeps the draft without importing or sending", async (
   expect(h.messages.send).not.toHaveBeenCalled();
 });
 
-it("imports a mentioned agent an earlier Buzz runs before sending to it", async () => {
+it("imports a mentioned agent an earlier fisleinn.mcm runs before sending to it", async () => {
   const { agents, port } = oldBuzzAgents();
   const h = mount({}, undefined, undefined, agents);
   fireEvent.click(screen.getByRole("button", { name: "First Honey" }));
   h.submit();
   const dialog = await screen.findByRole("dialog", { name: "Import Honey?" });
   expect(dialog).toHaveTextContent(
-    "Honey is set up in the preview version of Buzz. Are you ready to import it to Buzz 1.0?",
+    "Honey is set up in the preview version of fisleinn.mcm. Are you ready to import it to Buzz 1.0?",
   );
   expect(h.messages.send).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Import and send" }));
@@ -8563,7 +8563,7 @@ it("shows the recovery line above a read-only connection's footer", () => {
   );
   const line = () =>
     screen.queryByText(
-      "Buzz is having trouble connecting. Retrying automatically.",
+      "fisleinn.mcm is having trouble connecting. Retrying automatically.",
     );
   expect(line()).not.toBeInTheDocument();
   act(() => showNotice());

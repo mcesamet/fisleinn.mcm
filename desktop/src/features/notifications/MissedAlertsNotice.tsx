@@ -21,7 +21,7 @@ export function MissedAlertsNotice({
   if (!state.reminder || state.permission !== "denied") return null;
   return (
     <ToastNotice
-      title="Notifications are off for Buzz"
+      title="Notifications are off for fisleinn.mcm"
       description="Turn them on so you don’t miss mentions and DMs."
       tone="warning"
       onDismiss={notifications.dismissReminder}

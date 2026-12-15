@@ -163,7 +163,7 @@ it.each([
   ["Replace's sign-out, which restarts", true],
   ["a step that doesn't restart", false],
 ])(
-  "says whether Try again restarts Buzz, running and failed alike: %s",
+  "says whether Try again restarts fisleinn.mcm, running and failed alike: %s",
   async (_label, restarts) => {
     let fail!: (error: Error) => void;
     const setup = createSetup();
@@ -429,13 +429,13 @@ it("creating or importing a key refuses while another key is on this device, bef
     importLegacy: importNsec,
   } as unknown as Identity;
   await expect(createKey(identity).run()).rejects.toThrow(
-    "already has a different Buzz key",
+    "already has a different fisleinn.mcm key",
   );
   await expect(importKey(identity, "nsec1")).rejects.toThrow(
-    "already has a different Buzz key",
+    "already has a different fisleinn.mcm key",
   );
   await expect(importLegacyKey(identity)).rejects.toThrow(
-    "already has a different Buzz key",
+    "already has a different fisleinn.mcm key",
   );
   expect(create).not.toHaveBeenCalled();
   expect(importNsec).not.toHaveBeenCalled();

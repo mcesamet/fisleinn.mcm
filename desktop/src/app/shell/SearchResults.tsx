@@ -2506,7 +2506,7 @@ export function SearchResults({
       ? (text: string): SearchDestination => ({
           key: "ask",
           label: askAgent.name,
-          detail: `Search Buzz to answer: ${text}`,
+          detail: `Search fisleinn.mcm to answer: ${text}`,
           icon: RobotIcon,
           trailing: (
             <span className="search-peek-start text-body-sm text-subtle">
@@ -2626,7 +2626,7 @@ export function SearchResults({
         <XIcon size={12} aria-hidden="true" />
       </Button>
       <span className="text-body-sm text-subtle">
-        {askAgent?.name ?? "Your agent"} searches Buzz for you in a new chat
+        {askAgent?.name ?? "Your agent"} searches fisleinn.mcm for you in a new chat
       </span>
     </div>
   ) : undefined;
@@ -3250,7 +3250,7 @@ export function SearchResults({
         displayQuery={displayQuery}
         onDisplayQueryChange={updateDisplayQuery}
         input={input}
-        label={scopedChannelId ? "Search this conversation" : "Search Buzz"}
+        label={scopedChannelId ? "Search this conversation" : "Search fisleinn.mcm"}
         onBack={guideOpen ? () => setGuideQuery(undefined) : undefined}
         fieldAction={
           <>

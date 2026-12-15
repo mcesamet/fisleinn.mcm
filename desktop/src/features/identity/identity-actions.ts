@@ -187,7 +187,7 @@ export function identityActions(
   async function fresh(actionId: string) {
     const before = ensure();
     if (!federated.signIn)
-      throw new Error("This action requires Buzz desktop sign-in.");
+      throw new Error("This action requires fisleinn.mcm desktop sign-in.");
     const session = await federated
       .signIn({
         forceLogin: true,

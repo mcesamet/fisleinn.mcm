@@ -208,7 +208,7 @@ describe("Mesh agent runtime", () => {
       }
     },
   );
-  it("reports an empty model answer when no Buzz tool answered", async () => {
+  it("reports an empty model answer when no fisleinn.mcm tool answered", async () => {
     const { delivery, publish, inline, runtime } = setup();
     inline.run.mockResolvedValueOnce({ text: "" });
     await runtime.run(delivery());
@@ -503,7 +503,7 @@ describe("Mesh agent runtime", () => {
     expect(conversationKey("chan", reply, true, "thread")).toBe("chan");
   });
 
-  it("defaults to an agent with Buzz access, thread sessions and a ~/.buzz workspace", () => {
+  it("defaults to an agent with fisleinn.mcm access, thread sessions and a ~/.buzz workspace", () => {
     expect(meshAgentConfig({})).toMatchObject({
       mode: "agent",
       scope: "thread",
@@ -517,7 +517,7 @@ describe("Mesh agent runtime", () => {
     expect(meshAgentConfig({ preset: "nope" }).preset).toBeUndefined();
   });
 
-  it("gives Buzz access automatic response delivery guidance", () => {
+  it("gives fisleinn.mcm access automatic response delivery guidance", () => {
     const tools = instructions(meshAgentConfig({ prompt: "be brief" }));
     expect(tools).not.toContain("## Audience");
     expect(tools).toContain("final prose response is automatically delivered");

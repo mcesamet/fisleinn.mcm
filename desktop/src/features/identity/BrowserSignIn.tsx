@@ -40,8 +40,8 @@ export function BrowserSignIn({
         </h1>
         <p role="status" className="mt-2 text-body text-subtle">
           {timedOut
-            ? "Buzz stopped waiting. Finish signing in there, then come back and choose Continue."
-            : "Create your account or sign in there. Buzz is waiting, and carries on here when you’re done."}
+            ? "fisleinn.mcm stopped waiting. Finish signing in there, then come back and choose Continue."
+            : "Create your account or sign in there. fisleinn.mcm is waiting, and carries on here when you’re done."}
         </p>
       </div>
       {next}

@@ -1264,7 +1264,7 @@ export class AgentRunners {
   wakeIn(key: AgentKey, trigger: PluginTrigger) {
     const runner = this.runners.get(key);
     if (!runner || !this.runs(key) || !this.host.ready(key))
-      throw new Error("This copy of Buzz does not run that agent");
+      throw new Error("This copy of fisleinn.mcm does not run that agent");
     if (!this.enqueue(runner, { trigger, channelId: trigger.channel }))
       throw new Error("The agent is busy and could not take this wake");
   }
@@ -1355,7 +1355,7 @@ export class AgentRunners {
   ) {
     const runner = this.runners.get(key);
     if (!runner || !this.runs(key) || !this.host.ready(key))
-      throw new Error("This copy of Buzz does not run that agent");
+      throw new Error("This copy of fisleinn.mcm does not run that agent");
     const job = {
       trigger,
       matched: {
@@ -1546,7 +1546,7 @@ export class AgentRunners {
       !this.host.ready(key)
     )
       throw new Error(
-        "Use session controls in the Buzz app that runs this agent.",
+        "Use session controls in the fisleinn.mcm app that runs this agent.",
       );
     return change();
   }
@@ -1565,10 +1565,10 @@ export class AgentRunners {
       busy: () => `${name} is answering; change its type when it finishes`,
       interrupts,
       absent:
-        "This agent is not running in this copy of Buzz. Change its provider in the Buzz app that runs it.",
+        "This agent is not running in this copy of fisleinn.mcm. Change its provider in the fisleinn.mcm app that runs it.",
       changing: `${name}'s provider is already changing`,
       elsewhere:
-        "Another copy of Buzz is running this agent. Change its provider there, or quit that copy of Buzz and try again.",
+        "Another copy of fisleinn.mcm is running this agent. Change its provider there, or quit that copy of fisleinn.mcm and try again.",
     });
   }
   /** Runs `change`, which stops the agent's processes, as `retype` holds it,
@@ -1580,10 +1580,10 @@ export class AgentRunners {
           ? `${name} is in a call; restart it when the call ends`
           : `${name} is answering; restart it when it finishes`,
       absent:
-        "This agent is not running in this copy of Buzz. Restart it in the Buzz app that runs it.",
+        "This agent is not running in this copy of fisleinn.mcm. Restart it in the fisleinn.mcm app that runs it.",
       changing: `${name} is already restarting or changing provider`,
       elsewhere:
-        "Another copy of Buzz is running this agent. Restart it there, or quit that copy of Buzz and try again.",
+        "Another copy of fisleinn.mcm is running this agent. Restart it there, or quit that copy of fisleinn.mcm and try again.",
       call: true,
     });
   }

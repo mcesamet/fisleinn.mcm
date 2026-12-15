@@ -49,7 +49,7 @@ export type UpdateHandle = {
 type BlockedUpdate = { blocked: true; version: string };
 
 export function blockedUpdateMessage(version: string) {
-  return `Buzz can’t confirm that version ${version} will keep your Attention history. Check again for a compatible release.`;
+  return `fisleinn.mcm can’t confirm that version ${version} will keep your Attention history. Check again for a compatible release.`;
 }
 
 export type UpdatePlatform = {
@@ -140,7 +140,7 @@ const isUpdaterUnavailable = (message: string) =>
   message.includes("not initialized");
 
 export const MOVE_TO_APPLICATIONS =
-  "Buzz can't update itself where it's running. Quit Buzz, move it to your Applications folder, and open it from there.";
+  "fisleinn.mcm can't update itself where it's running. Quit fisleinn.mcm, move it to your Applications folder, and open it from there.";
 
 /** App-wide update lifecycle: background checks, download, install and relaunch. */
 export function createUpdates(

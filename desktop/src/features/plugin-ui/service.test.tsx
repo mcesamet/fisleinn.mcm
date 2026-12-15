@@ -886,7 +886,7 @@ it("lets a plugin build a page with search, options and a confirmation", async (
   expect(screen.queryByRole("alertdialog")).toBeNull();
 });
 
-it("lets a plugin list messages with Buzz's own rows, marking the current one itself", async () => {
+it("lets a plugin list messages with fisleinn.mcm's own rows, marking the current one itself", async () => {
   const need = <T,>(control: T | undefined, name: string): T =>
     control ?? fail(`${name} was not provided`);
   const NavigationItem = need(pluginUi.NavigationItem, "NavigationItem");

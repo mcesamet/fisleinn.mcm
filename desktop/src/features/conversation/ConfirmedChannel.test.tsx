@@ -57,7 +57,7 @@ it("reveals a quick sheet once the recovery line shows under the placeholders", 
   expect(ready).toHaveBeenCalled();
   expect(
     screen.getByText(
-      "Buzz is having trouble connecting. Retrying automatically.",
+      "fisleinn.mcm is having trouble connecting. Retrying automatically.",
     ),
   ).toBeVisible();
   recovery.dispose();

@@ -110,7 +110,7 @@ export function IdentityBadge({
   const tilt = useIdentityTilt();
   const { x: pointerX, y: pointerY, reducedMotion } = tilt;
   return (
-    <Panel aria-label="Your Buzz ID">
+    <Panel aria-label="Your fisleinn.mcm ID">
       <div className={styles.badge}>
         <div className={styles.actions}>
           <Tooltip content={back ? "Back" : "More options"}>
@@ -199,7 +199,7 @@ export function IdentityBadge({
                       </span>
                     </Tooltip>
                     <strong className="dark text-heading font-bold text-standard break-normal">
-                      Buzz ID
+                      fisleinn.mcm ID
                     </strong>
                   </div>
                   {backup && (
@@ -269,7 +269,7 @@ export function IdentityBadge({
                   <span
                     className={`${styles.keyLabel} text-caption text-subtle`}
                   >
-                    Buzz ID
+                    fisleinn.mcm ID
                   </span>
                   {/* Code 128-B: fixed public word BUZZBUZZ, checksum 51; no key data. */}
                   <div className={`dark ${styles.barcodeSticker}`}>
@@ -295,9 +295,9 @@ export function IdentityBadge({
                       {abbreviatedPublicKey(viewer)}
                     </code>
                     <span className={styles.copyAction}>
-                      <Tooltip content="Copy full Buzz ID" hint="familiar">
+                      <Tooltip content="Copy full fisleinn.mcm ID" hint="familiar">
                         <IconButton
-                          aria-label="Copy Buzz ID"
+                          aria-label="Copy fisleinn.mcm ID"
                           size="xs"
                           icon={
                             copied ? (

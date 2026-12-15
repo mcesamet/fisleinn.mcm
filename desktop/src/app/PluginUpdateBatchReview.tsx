@@ -22,7 +22,7 @@ function Access({ row }: { row: ReadyRow }) {
   return (
     <>
       <p className="mt-0 mb-4 text-body-sm break-all">
-        Download: <code>{row.offer.url}</code>. Buzz verified the package hash,
+        Download: <code>{row.offer.url}</code>. fisleinn.mcm verified the package hash,
         but the package has no publisher signature.
       </p>
       <PluginAccessReview

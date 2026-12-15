@@ -1161,7 +1161,7 @@ console.log(JSON.stringify(result));
 `;
 
 it.skipIf(!deps)(
-  "routes gateway mode requests with their run's Buzz context",
+  "routes gateway mode requests with their run's fisleinn.mcm context",
   async () => {
     const folder = await mkdtemp(join(tmpdir(), "buzz-pi-gateway-"));
     try {

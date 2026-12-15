@@ -115,7 +115,7 @@ function saved(identity: Identity) {
 function vacant(identity: Identity) {
   if (identity.snapshot().status === "ready")
     throw new Error(
-      "This computer already has a different Buzz key. Sign out of Buzz on this computer first, or use a different account.",
+      "This computer already has a different fisleinn.mcm key. Sign out of fisleinn.mcm on this computer first, or use a different account.",
     );
 }
 
@@ -249,18 +249,18 @@ export async function importLegacyKey(identity: Identity, expected?: string) {
   if (after.status === "ready" && (!expected || after.viewer === expected))
     return;
   if (after.status === "missing") {
-    if (after.error === "No identity from the earlier Buzz app was found")
-      throw new Error("There’s no Buzz identity saved on this Mac.");
+    if (after.error === "No identity from the earlier fisleinn.mcm app was found")
+      throw new Error("There’s no fisleinn.mcm identity saved on this Mac.");
     if (
       after.error ===
       "Secure storage access was denied; allow access explicitly and retry"
     )
       throw new Error(
-        "Buzz couldn’t check because access wasn’t allowed. Try again and choose Allow.",
+        "fisleinn.mcm couldn’t check because access wasn’t allowed. Try again and choose Allow.",
       );
     if (!after.error && expected)
       throw new Error(
-        "Buzz found a different identity on this Mac. Nothing was changed. Try another email or use the key linked to this account.",
+        "fisleinn.mcm found a different identity on this Mac. Nothing was changed. Try another email or use the key linked to this account.",
       );
   }
   saved(identity);

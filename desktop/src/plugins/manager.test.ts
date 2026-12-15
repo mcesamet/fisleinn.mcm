@@ -254,7 +254,7 @@ it("deletes a plugin only once what it protects has been released", async () => 
   await vi.advanceTimersByTimeAsync(0);
   await expect(plugins.protects("example")).resolves.toEqual([]);
   const release = vi.fn(async (_id: string): Promise<void> => {
-    throw new Error("Quit the other copy of Buzz");
+    throw new Error("Quit the other copy of fisleinn.mcm");
   });
   const stop = plugins.protectRemoval({
     protects: async () => ["Worker"],
@@ -264,7 +264,7 @@ it("deletes a plugin only once what it protects has been released", async () => 
   await expect(plugins.change("remove", "example")).resolves.toBe(false);
   expect(release).toHaveBeenCalledWith("example");
   expect(plugins.snapshot().error).toBe(
-    "Plugin not deleted: Quit the other copy of Buzz",
+    "Plugin not deleted: Quit the other copy of fisleinn.mcm",
   );
   expect(installation.changePlugin).not.toHaveBeenCalled();
   // Other changes never release.
