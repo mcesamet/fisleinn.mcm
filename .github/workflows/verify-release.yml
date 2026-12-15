@@ -1,0 +1,62 @@
+name: Verify public installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-release.yml', 'checksums/*.txt']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            suffix: x64-setup.exe
+          - os: ubuntu-24.04
+            suffix: amd64.deb
+          - os: ubuntu-24.04
+            suffix: amd64.AppImage
+          - os: macos-latest
+            suffix: aarch64.dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Verify public download before running any code
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="fisleinn.mcm_1.0.1_${{ matrix.suffix }}"
+          curl -fLsS --retry 3 -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.1-preview.1/$file"
+          expected=$(awk -v file="$file" '$2 == file {print $1}' checksums/v1.0.1-preview.1.txt)
+          actual=$(node -e 'const h=require("crypto").createHash("sha256");require("fs").createReadStream(process.argv[1]).on("data",c=>h.update(c)).on("end",()=>console.log(h.digest("hex")))' "$file")
+          test "$actual" = "$expected"
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $path = "$env:RUNNER_TEMP\app"
+          $p = Start-Process -FilePath (Resolve-Path *.exe).Path -ArgumentList "/S /D=$path" -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode -ne 0) { throw 'Installer failed' }
+          if (!(Test-Path "$path\fisleinn-mcm.exe")) { throw 'Missing application' }
+          node desktop/smoke-private.mjs "$path\fisleinn"
+      - if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/package"
+          mkdir "$dir"
+          case "${{ matrix.suffix }}" in
+            *.deb) dpkg-deb -x ./*.deb "$dir" ;;
+            *.AppImage) chmod +x ./*.AppImage; ./*.AppImage --appimage-extract >/dev/null; dir="$PWD/squashfs-root" ;;
+            *.dmg) hdiutil attach ./*.dmg -readonly -nobrowse -mountpoint "$dir" ;;
+          esac
+          helper=$(find "$dir" -path '*/fisleinn/bridge.mjs' -print -quit)
+          test -n "$helper"
+          node desktop/smoke-private.mjs "$(dirname "$helper")"

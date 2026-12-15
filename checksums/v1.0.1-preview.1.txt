@@ -1,0 +1,4 @@
+3bef37a8f75a6f946d8e8242f64d6b62c8a7c97ace3d2a43bafdf5d608e4fef4  fisleinn.mcm_1.0.1_x64-setup.exe
+1659c357a31b684cb607ab4957c00dc08a3a54bf7e1c5f4c19a491c997cca87a  fisleinn.mcm_1.0.1_amd64.deb
+15fe1aa3dce13b51664d4d0fa917d7d79ccc3f5b035764266bcdcf23f1256370  fisleinn.mcm_1.0.1_amd64.AppImage
+8ae86f8aa6c3216d991b91ad5c22b4c03e69a75b0c6390b22aa8a5fb7446ce7f  fisleinn.mcm_1.0.1_aarch64.dmg
