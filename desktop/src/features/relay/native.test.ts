@@ -46,7 +46,17 @@ vi.mock("@tauri-apps/api/core", () => ({
 }));
 const viewer = keypair(),
   relay = keypair();
+import { setRoom,seal,forgetRooms } from "./sealed";
 const community = "https://packaged.test";
+function encryptedFixture(content:string,created_at:number){
+  const scope=community+":"+viewer.pubkey;
+  setRoom(scope,"channel",{key:crypto.getRandomValues(new Uint8Array(32)),access:"",tor:false});
+  return seal(scope,{kind:9,pubkey:viewer.pubkey,tags:[["h","channel"]],content,created_at}).content;
+}
+it("refuses to sign a legacy plaintext message",async()=>{
+  const transport=await connectNativeTransport(community);
+  await expect(transport.writer!.sign({kind:9,content:"private",tags:[["h","channel"]],created_at:1700000001},new AbortController().signal)).rejects.toThrow(/Unencrypted/);
+});
 type Request = {
   community: string;
   path: string;
@@ -223,7 +233,7 @@ it("sends combined search operators through packaged native signed HTTP without 
 it("reads back expired delivery with strong consistency without re-signing or publishing it", async () => {
   const transport = await connectNativeTransport(community);
   assert.exists(transport.writer);
-  const event = message(viewer, "channel", "old delivery", 1699999000);
+  const event = message(viewer, "channel", encryptedFixture("old delivery",1699999000), 1699999000);
   respond = () => ({ body: [event] });
   await transport.writer.publish(event, new AbortController().signal);
   expect(JSON.parse(requests.at(-1)?.body ?? "null")).toEqual([
@@ -373,6 +383,7 @@ it("publishes config artifacts straight to the relay, re-sending identical bytes
   ).rejects.toThrow("Not this viewer's artifact");
 });
 afterEach(() => {
+  forgetRooms();
   for (const owner of owners.splice(0)) owner.dispose();
   vi.useRealTimers();
   vi.unstubAllGlobals();
@@ -401,7 +412,7 @@ it("discovers the relay, verifies reads and publishes through the same native id
   const event = await transport.writer.sign(
     {
       kind: 9,
-      content: "native send",
+      content: encryptedFixture("native send",1700000001),
       tags: [["h", "channel"]],
       created_at: 1700000001,
     },
@@ -489,7 +500,7 @@ it.each([true, false])(
 
 it("rejects tampered reads and keeps refusals distinct from uncertain receipts", async () => {
   const transport = await connectNativeTransport(community);
-  const event = message(viewer, "channel", "original", 1700000000);
+  const event = message(viewer, "channel", encryptedFixture("original",1700000000), 1700000000);
   respond = () => ({ body: [{ ...event, content: "tampered" }] });
   await expect(transport.query([{ kinds: [9], limit: 10 }])).rejects.toThrow();
   respond = () => ({ body: [event, { ...event, sig: "0".repeat(128) }] });
@@ -639,6 +650,7 @@ it("restores uncertain native delivery and retries the exact signed event withou
   const one = createOutbox(viewer.pubkey, first.writer, storage);
   owners.push(one);
   await one.outbox.ready();
+  setRoom(first.writer.encryptedScope!,"channel",{key:crypto.getRandomValues(new Uint8Array(32)),access:"",tor:false});
   const id = one.outbox.send({
     kind: 9,
     content: "recover me",
@@ -674,7 +686,7 @@ it("restores uncertain native delivery and retries the exact signed event withou
 it.each(["missing", "offline"])(
   "keeps expired delivery unknown after %s readback",
   async (failure) => {
-    const event = message(viewer, "channel", "expired intent", 1699999000);
+    const event = message(viewer, "channel", encryptedFixture("expired intent",1699999000), 1699999000);
     let records: readonly OutgoingEvent[] = [
       { event, signed: event, delivery: "unknown" },
     ];

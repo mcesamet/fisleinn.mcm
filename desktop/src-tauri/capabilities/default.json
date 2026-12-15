@@ -121,6 +121,7 @@
     "allow-install-ffmpeg",
     "allow-media-download-status",
     "allow-media-download-open",
+    "allow-save-sealed-file",
     "allow-file-download",
     "allow-media-copy-image",
     "allow-media-lift-subject",

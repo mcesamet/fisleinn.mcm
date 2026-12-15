@@ -10,6 +10,7 @@ import { pluginRequestId } from "./plugin-request";
 import { emojiTags } from "./emoji";
 import { objectBody } from "./body";
 import { huddleRoom } from "../huddle/lifecycle";
+import { prefix as sealedPrefix } from "./sealed";
 import { newer } from "./events";
 import type { EventData } from "./events";
 import {
@@ -610,7 +611,9 @@ export function foldMessages(
         workflowOwnerId: workflowOwner(event, signingAuthority),
         createdAt: event.created_at,
         createdAtMs: eventMs(event),
-        content: projected.content,
+        ...(content.startsWith(sealedPrefix) ? {sealed:edits[0]??event} : {}),
+        ...(edits[0] && event.content.startsWith(sealedPrefix)?{sealedOriginal:event}:{}),
+        content: content.startsWith(sealedPrefix)?"Encrypted message":projected.content,
         ...(forward ? { forward } : {}),
         ...(projected.content !== content ? { sourceContent: content } : {}),
         ...(event.kind === 40002 ? { agentEnvelope: true as const } : {}),

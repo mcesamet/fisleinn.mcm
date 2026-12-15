@@ -1,14 +1,51 @@
 import {readFileSync} from 'node:fs'
-import {createHash} from 'node:crypto'
+import {createHash,randomBytes} from 'node:crypto'
 import {vault} from './vault.mjs'
 import {packet} from './transport.mjs'
 import {send,receive} from './signal.mjs'
 
 const hash=card=>createHash('sha256').update(JSON.stringify(card)).digest('hex')
-async function request({action,password,access,tor,peer,fingerprint,message,id,profile,email}){
+async function request({action,password,access,tor,peer,fingerprint,message,id,profile,email,body,context,viewer,key}){
+ process.env.FISLEINN_TOR=tor===true?'1':''
+ if(action==='file'){
+   if(body)return packet({type:3,body},access)
+   return (await packet(id,access)).body
+ }
  if(!/^[a-z0-9-]{1,40}$/.test(profile))throw Error()
  const run=fn=>vault(profile+'.vault',password,fn)
  process.env.FISLEINN_TOR=tor===true?'1':''
+ if(['createRoom','unlockRoom','shareRoom','acceptRoom'].includes(action)){
+   if(!/^[a-f0-9]{64}$/.test(viewer)||typeof context!=='string'||context.length>4096||!context.startsWith('["fisleinn-room-1",'))throw Error()
+   const index=hash([context,viewer])
+   const marker='\u0000fisleinn-room-1\u0000'
+   const valid=k=>typeof k==='string'&&Buffer.from(k,'base64').length===32
+   const incoming=action==='acceptRoom'?await packet(id,access):null
+   const reply=await run(async s=>{
+     s.rooms??={}
+     const current=s.rooms[index]
+     if(action==='createRoom'){
+       if(current)throw Error()
+       s.rooms[index]=randomBytes(32).toString('base64')
+     }
+     if(action==='acceptRoom'){
+       if(!s.peer||current)throw Error()
+       const plain=await receive(s,s.peer,incoming)
+       if(!plain.startsWith(marker))throw Error()
+       const invitation=JSON.parse(plain.slice(marker.length))
+       if(invitation.context!==context||!valid(invitation.key))throw Error()
+       s.rooms[index]=invitation.key
+     }
+     if(action==='shareRoom'){
+       if(!s.peer||!valid(key)||(current&&current!==key)||!access||access.length<40)throw Error()
+       s.rooms[index]=key
+       s.last=await send(s,s.peer,marker+JSON.stringify({context,key}))
+       return {packet:s.last}
+     }
+     if(!valid(s.rooms[index]))throw Error()
+     return {key:s.rooms[index]}
+   })
+   return reply.packet?{id:await packet(reply.packet,access)}:reply
+ }
  if(action==='email')return run(s=>{
    const value=email.trim()
    if(value.length>254||(value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)))throw Error()
@@ -29,6 +66,7 @@ async function request({action,password,access,tor,peer,fingerprint,message,id,p
    const m=await packet(id,access)
    return run(async s=>{
      const text=await receive(s,s.peer,m)
+     if(text.startsWith('\u0000fisleinn-room-1\u0000'))throw Error()
      s.inbox={id,text}
      return s.inbox
    })

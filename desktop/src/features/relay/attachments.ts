@@ -17,6 +17,7 @@ import {
 } from "./attachment-limits.ts";
 export { UPLOAD_MAX_BYTES, UPLOAD_TIMEOUT_MS };
 export type UploadedAttachment = Readonly<{
+  sealed?: import("./sealed").SealedFile;
   name: string;
   url: string;
   type: string;
@@ -366,6 +367,10 @@ export function attachmentMessage(
 ) {
   const tags: string[][] = [];
   const links = attachments.map((item) => {
+    if(item.sealed){
+      tags.push(["fisleinn-file",JSON.stringify(item.sealed)]);
+      return "";
+    }
     if (!origin || typeof item.name !== "string")
       throw new UploadError("invalid");
     const result = validateUploadResult(item, origin, item.size, item.name);
@@ -385,7 +390,7 @@ export function attachmentMessage(
     return attachmentMarkdown(name, result);
   });
   return {
-    content: [content.trim(), ...links].filter(Boolean).join("\n\n"),
+    content: [content.trim(), ...links].filter(Boolean).join("\n\n") || (attachments.length ? "📎" : ""),
     tags,
   };
 }

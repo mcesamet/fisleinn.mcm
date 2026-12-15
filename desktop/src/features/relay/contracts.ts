@@ -130,6 +130,9 @@ export type MembershipChange = Readonly<{
   target: string;
 }>;
 export type ChannelMessage = Readonly<{
+  sealed?: import("./sealed").Wire;
+  sealedOriginal?: import("./sealed").Wire;
+  sealedFiles?: readonly import("./sealed").SealedFile[];
   id: string;
   channelId: string;
   delivery?: Delivery | undefined;

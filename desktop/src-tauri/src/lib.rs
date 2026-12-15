@@ -882,6 +882,7 @@ fn commands<R: tauri::Runtime>() -> impl Fn(tauri::ipc::Invoke<R>) -> bool + Sen
         relay_upload_chunk,
         relay_upload,
         relay_upload_cancel,
+        relay::save_sealed_file,
         file_download,
         media_download,
         relay::media_cache_clear,

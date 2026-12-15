@@ -1,5 +1,6 @@
 import { isWorkflowOperation } from "../workflows/protocol";
 import { yieldToHost } from "./yield";
+import { seal, chatKind, requireSealed } from "./sealed";
 import { getEventHash, type EventTemplate } from "nostr-tools";
 import { eventDto, type EventData, type RelayEvent } from "./events";
 import type { RelayWriter } from "./transport";
@@ -925,6 +926,7 @@ export function createOutbox(
           }
         }
       };
+      if(writer.encryptedScope)requireSealed(initial.event);
       const signedResult =
         initial.signed ??
         (await answered(() =>
@@ -1270,6 +1272,11 @@ export function createOutbox(
         ...(channelId ? [["ms", String(ms % 1000)]] : []),
       ],
     };
+    if (writer.encryptedScope && chatKind(template.kind)) {
+      if (savedRecovery) throw new Error("Plaintext recovery is disabled for encrypted messages.");
+      Object.assign(template,seal(writer.encryptedScope,template));
+      if(byteSize(template)>OUTBOX_INPUT_MAX_BYTES)throw Error("Encrypted message is too large.");
+    }
     const id = getEventHash(template);
     if (artifactDelete && kept.some((item) => item.event.id === id))
       throw new Error("This artifact deletion is already in the outbox");

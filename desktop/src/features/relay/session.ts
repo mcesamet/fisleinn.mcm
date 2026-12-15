@@ -166,6 +166,8 @@ import {
   type OutboxStorage,
   type OutgoingEvent,
 } from "./outbox";
+import { uploadSealed } from "./sealed-files";
+import { checkRoster,chatKind,openRoom,forgetRooms } from "./sealed";
 import { relayPartition, transportPartition } from "./partition";
 import { communityGifs } from "./gifs";
 import { createThreadFollowSync } from "./follow-manager";
@@ -520,6 +522,11 @@ export function createRelaySession(
                 validateChannelWrite(event);
                 workflows.validate(event);
                 validateCanvasWrite(event);
+                if(writer.encryptedScope && chatKind(event.kind)){
+                  const id=event.tags.find(t=>t[0]==="h")?.[1]??"";
+                  checkRoster(writer.encryptedScope,id,channels.queries.get?.(id)?.members);
+                  openRoom(writer.encryptedScope,event);
+                }
                 checkMentions?.();
               };
             },
@@ -3701,7 +3708,10 @@ export function createRelaySession(
               combined.throwIfAborted();
               if (!channelId || closed || !channels.canWrite(channelId))
                 throw new UploadError("denied");
-              const result = await uploadAttachment(file, combined, progress);
+              if(writer?.encryptedScope)checkRoster(writer.encryptedScope,channelId,channels.queries.get?.(channelId)?.members);
+              const result = writer?.encryptedScope
+                ? await uploadSealed(writer.encryptedScope,channelId,file,combined,progress)
+                : await uploadAttachment(file, combined, progress);
               combined.throwIfAborted();
               if (!channels.canWrite(channelId))
                 throw new UploadError("denied");
@@ -3723,6 +3733,7 @@ export function createRelaySession(
                     ]);
                     combined.throwIfAborted();
                     if (closed) throw new UploadError("denied");
+                    if(writer?.encryptedScope)throw Error("Open the conversation and unlock encryption before adding files.");
                     const result = await uploadAttachment(
                       file,
                       combined,
@@ -5359,6 +5370,7 @@ export function createRelaySession(
       closed = true;
       resumes.clear();
       stopLiveRecovery();
+      if(writer?.encryptedScope)forgetRooms(writer.encryptedScope);
       recovery?.dispose();
       repositories.clearHomes();
       typing.dispose();

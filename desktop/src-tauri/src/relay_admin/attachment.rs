@@ -196,7 +196,7 @@ pub(crate) async fn relay_admin_save_attachment<R: tauri::Runtime>(
 }
 
 /// `None` is a cancelled dialog.
-pub(super) fn save_to(chosen: Option<Result<std::path::PathBuf, String>>, bytes: &[u8]) -> Value {
+pub(crate) fn save_to(chosen: Option<Result<std::path::PathBuf, String>>, bytes: &[u8]) -> Value {
     let Some(path) = chosen else {
         return json!({ "state": "cancelled" });
     };

@@ -227,6 +227,8 @@ import { ComposerAnnotators } from "../conversation/ComposerAnnotators";
 import { AnnotationMenu } from "./AnnotationMenu";
 import type { AnnotationMenuRequest } from "./composer-dom";
 import { formatMediaTime, mediaTimeReply } from "./media-timecode";
+import { RoomEncryption } from "./RoomEncryption";
+import { isTauri as fisleinnNative } from "@tauri-apps/api/core";
 import { RichComposerInput } from "./RichComposerInput";
 import type { MessageLinkOrigin } from "./MessageRow";
 import { composerMarkdown } from "./composer-markdown";
@@ -838,6 +840,7 @@ function Composer({
     channelId,
     (channel) => channel?.channelType,
   );
+  const encryptionMembers = useListedChannel(listed,channelId,channel=>channel?.members);
   const dmMembers = useListedChannel(listed, channelId, (channel) =>
     channel?.channelType === "dm" ? channel.members : undefined,
   );
@@ -4826,7 +4829,7 @@ function Composer({
   const [settledLinks, settleLinks] = useSettledLinks(
     editing.target ? undefined : draft,
   );
-  const linked = !!extensions?.linkPreviews && !!settledLinks;
+  const linked = !fisleinnNative() && !!extensions?.linkPreviews && !!settledLinks;
   const [linksDrawn, setLinksDrawn] = useState(false);
   // The attachments section animates out over 150 ms; the form's gap and
   // padding (data-attachments) collapse when it has, not when the list empties.
@@ -5426,6 +5429,7 @@ function Composer({
                   : onOpenLink
               }
             >
+              <RoomEncryption key={scope+channelId} scope={scope} channel={channelId} members={encryptionMembers}/>
               <RichComposerInput
                 isEmptyForShortcuts={isEmptyForShortcuts}
                 ref={input}

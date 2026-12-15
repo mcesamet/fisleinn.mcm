@@ -108,6 +108,7 @@ import {
 
 /** Relay connection. Implementations verify signatures; callers never see raw JSON. */
 export interface RelayWriter {
+  readonly encryptedScope?: string;
   readonly kinds?: readonly number[];
   /** True only when the host proves that publication did not deliver the event. */
   isNotSent?(error: unknown): boolean;

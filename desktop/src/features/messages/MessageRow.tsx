@@ -354,6 +354,7 @@ function useCompletedMessageWork(
   return useSyncExternalStore(subscribe, read, read);
 }
 
+import { useClearRow, EncryptedFile } from "./RoomEncryption";
 const FullMessageRow = memo(function MessageRow(props: MessageContentProps) {
   return props.session && props.scope && props.extensions?.accessories ? (
     <TypingPresentation
@@ -1050,7 +1051,7 @@ function MessageRowContent({
     [row.forward, row.attachments, timedNote],
   );
   const previewed = useMemo(() => {
-    if (!linkPreviewRegistry || !markdownBody || row.agentEnvelope) return [];
+    if (row.sealed || !linkPreviewRegistry || !markdownBody || row.agentEnvelope) return [];
     const attachmentUrls = row.attachments.map(({ url }) => url);
     if (!forwardProjection)
       return previewCards(displayRow.content, attachmentUrls, communityOrigin);
@@ -2074,6 +2075,7 @@ function MessageRowContent({
                   {reactionsInBubble && !withoutReactions && reactionContent}
                 </div>
               )}
+              {row.sealedFiles?.map(file=><EncryptedFile key={file.root} file={file} scope={scope??session?.scope??""} channel={row.channelId}/>)}
               {attachmentContent()}
               {(previewed.length > 0 || cards.length > 0) && (
                 <LinkDismissalScope row={shown} session={session}>
@@ -2177,6 +2179,8 @@ function useNumericMediaSeek({
 export const MessageRow = memo(function AudienceMessageRow(
   inputs: InternalMessageRowProps,
 ) {
+  const visible = useClearRow(inputs.row, inputs.scope ?? inputs.session?.scope);
+  if(visible!==inputs.row)inputs={...inputs,row:visible};
   const numericSeek = useNumericMediaSeek(inputs);
   const props = numericSeek
     ? { ...inputs, mediaSeek: inputs.mediaSeek ?? numericSeek }

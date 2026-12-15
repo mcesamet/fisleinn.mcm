@@ -353,6 +353,10 @@ pub(crate) async fn relay_sign(
     event: EventTemplate,
 ) -> Result<serde_json::Value> {
     validate_event(&community, &event)?;
+    if matches!(event.kind, 9 | 40003) && (!event.content.starts_with("fisleinn.v1.") ||
+        event.tags.iter().any(|tag| !matches!(tag.first().map(String::as_str), Some("h" | "e" | "broadcast" | "client-id" | "ms")))) {
+        return Err("Unencrypted chat event refused".into());
+    }
     if event.kind == 9007 && !channel_creation_supported(&community).await? {
         return Err("Channel creation is unavailable".into());
     }
@@ -2300,6 +2304,36 @@ pub(crate) async fn save_media(
     tauri::async_runtime::spawn_blocking(move || save_download(&directory, &filename, &body))
         .await
         .map_err(|_| "Media download interrupted".to_owned())?
+}
+
+/// Decrypted attachment bytes may only be saved at a location the user chooses.
+#[tauri::command]
+pub(crate) async fn save_sealed_file<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+    request: tauri::ipc::Request<'_>,
+) -> Result<bool> {
+    use tauri_plugin_dialog::DialogExt;
+    let name = request.headers().get("x-buzz-file-name")
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| percent_encoding::percent_decode_str(value).decode_utf8().ok())
+        .filter(|name| safe_download_name(name))
+        .ok_or("Invalid file name")?.into_owned();
+    let tauri::ipc::InvokeBody::Raw(body) = request.body() else {
+        return Err("Expected raw bytes".into());
+    };
+    if body.is_empty() || body.len() > 8 * 1024 * 1024 {
+        return Err("Invalid attachment size".into());
+    }
+    let bytes = body.clone();
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    app.dialog().file().set_file_name(&name).save_file(move |path| {
+        let _ = sender.send(path);
+    });
+    let Some(chosen) = receiver.await.ok().flatten() else { return Ok(false) };
+    let path = chosen.into_path().map_err(|_| "Invalid location".to_owned());
+    let saved = crate::relay_admin::attachment::save_to(Some(path), &bytes);
+    if saved["state"] != "saved" { return Err("Save failed".into()) }
+    Ok(true)
 }
 
 /// Saves an agent snapshot the app built to Downloads as media is saved, and

@@ -17,6 +17,7 @@ import {
   verifiedProfileDiscovery,
 } from "./verified-profile";
 import { nativeSocket } from "./native-socket";
+import { requireSealed } from "./sealed";
 import { nativeIdentityEnabled } from "../identity/service";
 import { Channel, convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -406,6 +407,7 @@ export function nativeRelaySigner(community: string): Signer {
       return viewer;
     },
     async signEvent(event: EventTemplate) {
+      requireSealed(event);
       const { kind, created_at, tags, content } = event;
       return eventDto(
         await invoke(kind === 30078 ? "relay_kit_sign" : "relay_sign", {
@@ -543,7 +545,7 @@ export async function connectNativeTransport(
     | undefined;
   const artifactSync = artifacts?.sync?.version === 1;
   const artifactFrameBytes = artifactFrameLimit(info);
-  const scheduledSendLimits = readScheduledSendLimits(info);
+  const scheduledSendLimits = info && !nativeIdentityEnabled() ? readScheduledSendLimits(info) : undefined;
   const transport = await connectSignedTransport(
     nativeRelaySigner(origin),
     origin,
@@ -1208,6 +1210,7 @@ export async function connectNativeTransport(
     },
     writer: {
       ...writer,
+      encryptedScope: transport.scope + ":" + transport.viewer,
       kinds: [...nativeWriteKinds, ...(creation ? [9007] : [])],
       async sign(event, signal) {
         if (isAdminAddition(event, transport.viewer ?? ""))
@@ -1215,6 +1218,7 @@ export async function connectNativeTransport(
         return writer.sign(event, signal);
       },
       async publish(event, signal) {
+        requireSealed(event);
         // The relay rejects old events before deduplication. An explicit retry
         // can confirm the original ID, but must never silently re-date it.
         if (event.created_at < Math.floor(Date.now() / 1000) - 15 * 60) {
