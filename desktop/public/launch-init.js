@@ -17,10 +17,10 @@ if (launch && mark) {
   }
 }
 
-// What shows when Buzz can't go on. "Buzz needs a newer version of macOS" (or
+// What shows when fisleinn.mcm can't go on. "fisleinn.mcm needs a newer version of macOS" (or
 // browser): the web engine lacks an API the bundle needs, so the bundle never
-// starts. "Buzz couldn’t open": the app bundle never loaded, threw before React
-// took over, or React unmounted the app before its launch ended. "Buzz stopped
+// starts. "fisleinn.mcm couldn’t open": the app bundle never loaded, threw before React
+// took over, or React unmounted the app before its launch ended. "fisleinn.mcm stopped
 // working": React unmounted it, after an error no boundary caught, once the
 // launch had ended. None of it may use the bundle, which is what failed. The
 // bundle reaches it as `window.__buzzStartup`; see src/app/launch.ts.
@@ -128,17 +128,17 @@ if (launch && mark) {
     const mac = /Macintosh|Mac OS X/.test(navigator.userAgent);
     const [heading, body] = !native
       ? [
-          "Buzz needs a newer browser",
-          "Update your browser to its latest version, then reopen Buzz.",
+          "fisleinn.mcm needs a newer browser",
+          "Update your browser to its latest version, then reopen fisleinn.mcm.",
         ]
       : mac
         ? [
-            "Buzz needs a newer version of macOS",
-            "Open Software Update in System Settings or System Preferences, install the latest update, then reopen Buzz.",
+            "fisleinn.mcm needs a newer version of macOS",
+            "Open Software Update in System Settings or System Preferences, install the latest update, then reopen fisleinn.mcm.",
           ]
         : [
-            "Buzz needs a newer system",
-            "Install the latest system updates, then reopen Buzz.",
+            "fisleinn.mcm needs a newer system",
+            "Install the latest system updates, then reopen fisleinn.mcm.",
           ];
     show(heading, body, []).textContent = [
       `Missing: ${missing.join(", ")}`,
@@ -157,17 +157,17 @@ if (launch && mark) {
         failure.textContent = `${shown}\n\n${details}`.slice(0, 8000);
       return;
     }
-    // React had the app and the launch had ended: the user was using Buzz.
+    // React had the app and the launch had ended: the user was using fisleinn.mcm.
     const running = started && !document.getElementById("buzz-launch");
     const actions = [button("Reload", reload, true)];
     if (native)
       actions.push(
-        button("Restart Buzz", () => {
+        button("Restart fisleinn.mcm", () => {
           void native.invoke("update_restart").catch(reload);
         }),
       );
     failure = show(
-      running ? "Buzz stopped working" : "Buzz couldn’t open",
+      running ? "fisleinn.mcm stopped working" : "fisleinn.mcm couldn’t open",
       running
         ? "Something went wrong. Your messages and settings are safe."
         : "Something went wrong while starting. Your messages and settings are safe.",
