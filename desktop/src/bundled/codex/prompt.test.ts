@@ -125,7 +125,7 @@ it("sends every part of a split turn context again when any part changes", () =>
     expect(after[key]?.value).not.toBe(before[key]?.value);
   expect(after[keys.at(-1) ?? ""]?.value).toContain("Changed last rule.");
   // A context that fits one value has no part header.
-  expect(context("Short.")["buzz.instructions"]?.value).toMatch(/^\[Buzz/);
+  expect(context("Short.")["buzz.instructions"]?.value).toMatch(/^\[fisleinn\.mcm turn context /);
   expect(
     turnContext(agent, { instructions: "Short." } as Parameters<
       typeof turnContext

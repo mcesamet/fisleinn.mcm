@@ -42,8 +42,8 @@ export function developerInstructions(
   /** The base prompt, composed for the thread. */
   base: string,
 ) {
-  return `You are ${agent.name} (pubkey ${agent.pubkey}), a coding agent in Buzz.
-The buzz namespace provides the shared Buzz tools, including messages, reactions, reads, uploads, canvas, and encrypted memory. Prefer these tools for Buzz operations. You may use the buzz CLI through the agent-specific BUZZ_CREDENTIAL_PROVIDER supplied by the runtime to this thread's shell commands. The host handles access and signing as this agent without exposing private keys. If that provider is unavailable or refuses an operation, use the available Buzz tools or report the blocker. Do not look for credentials, read private keys, change the provider, or pair the CLI as your owner. Use Codex's native coding tools in the workspace.
+  return `You are ${agent.name} (pubkey ${agent.pubkey}), a coding agent in fisleinn.mcm.
+The buzz namespace provides the shared fisleinn.mcm tools, including messages, reactions, reads, uploads, canvas, and encrypted memory. Prefer these tools for fisleinn.mcm operations. You may use the buzz CLI through the agent-specific BUZZ_CREDENTIAL_PROVIDER supplied by the runtime to this thread's shell commands. The host handles access and signing as this agent without exposing private keys. If that provider is unavailable or refuses an operation, use the available fisleinn.mcm tools or report the blocker. Do not look for credentials, read private keys, change the provider, or pair the CLI as your owner. Use Codex's native coding tools in the workspace.
 
 ${base}`;
 }
@@ -144,7 +144,7 @@ export function turnContext(...args: Parameters<typeof contextText>) {
 
 /** The first line of each part of a turn context that is split. */
 const partHeader = (revision: string, index: number, count: number) =>
-  `[Buzz turn context ${revision}, part ${index + 1} of ${count}]\n`;
+  `[fisleinn.mcm turn context ${revision}, part ${index + 1} of ${count}]\n`;
 
 export function turnInput(
   /** The membership the turn is for, which its usage is read by. */

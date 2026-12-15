@@ -194,6 +194,14 @@ mod tests {
     }
 
     #[test]
+    fn registered_links_reach_the_internal_router() {
+        let links = DeepLinks::default();
+        links.push("fisleinn://channel/general").unwrap();
+        assert_eq!(links.drain().unwrap(), vec![channel_url("general")]);
+        assert!(links.push("fisleinn-other://channel/general").is_err());
+    }
+
+    #[test]
     fn buzz_links_reach_the_webview_unchanged() {
         let links = DeepLinks::default();
         for raw in [
