@@ -1,8 +1,8 @@
 # Fisleinn.mcm
 
-An experimental fork of Buzz for people who want to choose their community server and try private one-to-one messaging.
+An experimental fork of Buzz for people who want to choose their community server and use encrypted desktop conversations.
 
-**Development build. Ordinary Buzz chat is server-readable. Keep sensitive conversations and real money out of this build.** Use Private chat in a packaged build or the standalone terminal client. No signed installers have been released.
+**Experimental desktop build. Pair contacts and unlock each conversation before sending.** No independent security audit has been performed. Use test data and keep real funds out of this build. No signed installers have been released.
 
 [Buy me a coffee ☕](https://www.buymeacoffee.com/mcmx) · [Report a bug](https://github.com/mcesamet/fisleinn.mcm/issues)
 
@@ -11,7 +11,7 @@ An experimental fork of Buzz for people who want to choose their community serve
 | Directory | Purpose | Current boundary |
 | --- | --- | --- |
 | [relay](relay/README.md) | Downloaded Rust Buzz server, web client, migrations and administration tools | Requires its own host and data services |
-| [desktop](desktop/README.md) | Apache-licensed [Buzz desktop](https://github.com/block/buzz-app/tree/5765bac92f8c360d24c485c3c72bfb193b1d68d4) with original React/Tauri interface | Normal Buzz chat, attachments, calls and search retain upstream behavior |
+| [desktop](desktop/README.md) | Apache-licensed [Buzz desktop](https://github.com/block/buzz-app/tree/5765bac92f8c360d24c485c3c72bfb193b1d68d4) with original React/Tauri interface | Default encryption on the native chat outbox. Calls, web clients and upstream services have separate privacy boundaries |
 | [private](private/) | Node 24 client with libsignal, encrypted local state and a Worker transport | Experimental, one device and one peer per vault, dedicated desktop panel and CLI |
 | [claims.mjs](private/claims.mjs) | Server-side hold and claim model | Stagenet-only RPC adapter under test. No mainnet payments or public custody service |
 
@@ -28,6 +28,24 @@ npm test
 These tests run offline after installation. They check signed post-quantum prekeys, first contact, a reply, identity changes, modified packets, replay, encrypted vault rollback, deposit checks and concurrent claims. Run `node live.mjs` with FISLEINN_ACCESS set for a network test against the project Worker. It uploads a synthetic message.
 
 ## 3. Try a private exchange
+
+### Default encryption in the native composer
+
+This revision requires encryption for new desktop kind 9 messages and kind 40003 edits. That covers native direct chats, channels, and thread replies sent through the standard outbox. Open a saved conversation before attaching a file. The ordinary web client, agents and older builds can still publish plaintext. Existing history is unchanged.
+
+1. Have each participant install the same updated desktop build. Join the same community and open the same chat. Pair with each intended recipient in **Private chat** as described below, using a separate vault name for each person.
+2. Choose one person to create the conversation key. In the normal composer select **Unlock chat**, enter a vault name and passphrase, then select **Create key**. Enter the Worker key now if you plan to send or receive attachments. Without the Worker key you can still use an existing text conversation key.
+3. Select the lock beside the composer, enter the vault paired with the first recipient, its passphrase and the Worker key. Select **Invite paired contact**. Send the resulting packet ID to that contact. Repeat with each participant's paired vault. Only invite people whose fingerprints and membership you have independently verified. A paired contact is not automatically bound to a Buzz account.
+4. Each recipient opens **Unlock chat**, enters their paired vault name, passphrase, service key and invitation ID and selects **Accept invitation**. Use this control for key invitations. The standalone message reader rejects key packets.
+5. Type, reply and attach files in the original composer. Select an encrypted file to decrypt it locally and choose a save location. This writes an ordinary readable file to disk. To end access select **Lock conversation**. The separate Private chat panel's idle timer does not lock an open room. After restarting, select **Unlock** with the same vault. A locked room does not fall back to plaintext.
+
+**When membership changes** the client checks the known roster before dispatch. If it differs, create and distribute a new key for the new roster. The client cannot detect a change that the server has not reported. An unavailable roster is treated as unknown. Previously distributed keys cannot be revoked. Keep older vaults safe. History encrypted under other keys can remain unreadable, and reusing a previous roster can select its previous key. Use a fresh conversation and fresh keys after a compromise.
+
+**Cryptography and scope.** Verified pairwise Signal sessions carry the random 256-bit conversation key. XChaCha20-Poly1305 protects the message body, private tags and attachment chunks. Each message authenticates the origin, channel, sender, event kind, timestamp and visible routing tags. Encryption precedes outbox persistence, Nostr ID calculation and signing. Signed ciphertext is retained for retries. The group key is shared across messages. This design does not provide a separate Signal ratchet per room message, automatic multi-device enrollment, or forward secrecy after a room key leaks.
+
+**Limits.** The relay still observes addresses, authors, channel IDs, timestamps, public reply references, approximate lengths and traffic patterns. Reactions, moderation reports, channel metadata, calls, search, local drafts, extensions and notifications are outside this guarantee. Search and server previews cannot reconstruct encrypted content. Some app surfaces show a placeholder. Automatic link previews and scheduled sending are restricted. Legacy media must be reattached. Do not paste private content into an agent or report.
+
+Encrypted files are capped at **8 MiB each** after preparation. The private Worker stores authenticated chunks for **24 hours**. A missing chunk prevents the file from opening. The native panel currently uses the project Worker for invitations and attachments even on a custom Buzz community. The service credential is separate from all encryption keys. For Tor routing, enable the checkbox both when unlocking for files and when exchanging invitations. Normal signed event transport still uses the community connection.
 
 ### Desktop panel
 
