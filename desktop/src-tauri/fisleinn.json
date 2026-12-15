@@ -1,0 +1,5 @@
+{
+  "productName": "Fisleinn",
+  "identifier": "com.mcesamet.fisleinn",
+  "plugins": {"deep-link":{"desktop":{"schemes":["fisleinn"]}}}
+}
