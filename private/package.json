@@ -14,5 +14,9 @@
     "@signalapp/libsignal-client": "0.109.3",
     "socks-proxy-agent": "10.1.0"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "uuid": "13.0.2",
+    "zod": "4.6.7"
+  }
 }
