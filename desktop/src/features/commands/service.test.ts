@@ -95,7 +95,7 @@ describe("CommandsService", () => {
     const commands = ctx.commands as unknown as CommandsService;
     expect(() =>
       commands.registerHost({ id: "new.chat", title: "Claimed", run: vi.fn() }),
-    ).toThrow(/Only Buzz/);
+    ).toThrow(/Only fisleinn\.mcm/);
     // The host can still claim the id itself.
     expect(() =>
       service.registerHost({ id: "new.chat", title: "New chat", run: vi.fn() }),

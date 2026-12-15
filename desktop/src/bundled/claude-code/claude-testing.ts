@@ -2,6 +2,7 @@ import { type Mock, vi } from "vitest";
 // A stand-in for the `claude` binary's stream-json protocol, and the
 // plugin's native steps run for real, for tests.
 import {
+  chmodSync,
   closeSync,
   existsSync,
   fstatSync,
@@ -406,6 +407,20 @@ export const flush = async (times = 5) => {
 
 /** The host's file commands, for real on Node's file system, `~` being
  * `home`; the workspace resolves to /Users/me/.buzz. */
+const blockedReads = new Set<string>();
+// Windows chmod changes the read-only attribute, not read permission.
+// Model access denial in the test host, leaving directory listings intact.
+export function setTestReadMode(path: string, mode: number) {
+  if (process.platform !== "win32") return chmodSync(path, mode);
+  const key = resolve(path);
+  if (mode === 0) blockedReads.add(key);
+  else blockedReads.delete(key);
+}
+function checkAccess(path: string) {
+  if (blockedReads.has(resolve(path))) {
+    throw Object.assign(new Error(`EACCES: permission denied, open ${path}`), { code: "EACCES" });
+  }
+}
 export function fsHost(home: string): NativeHost {
   const expand = (path: string) => path.replace(/^~(?=$|\/)/, home);
   const host: NativeHost = {
@@ -418,9 +433,13 @@ export function fsHost(home: string): NativeHost {
     platform: async () => ({ os: "macos", arch: "aarch64" }),
     privateFolder: async (name) => join(home, name),
     envPresent: async () => false,
-    readFile: async (path, { cwd } = {}) =>
-      new Uint8Array(readFileSync(resolve(expand(cwd ?? "~"), expand(path)))),
+    readFile: async (path, { cwd } = {}) => {
+      const file = resolve(expand(cwd ?? "~"), expand(path));
+      checkAccess(file);
+      return new Uint8Array(readFileSync(file));
+    },
     readFilePage: async (path, start, end) => {
+      checkAccess(path);
       const fd = openSync(path, "r");
       try {
         const bytes = Buffer.alloc(end - start);
@@ -442,10 +461,10 @@ export function fsHost(home: string): NativeHost {
         .filter((entry) => entry.isFile() && entry.name.endsWith(suffix))
         .map((entry) => {
           const path = join(entry.parentPath, entry.name);
-          return { path, mtimeMs: statSync(path).mtimeMs };
+          return { path: path.replaceAll("\\", "/"), mtimeMs: statSync(path).mtimeMs };
         }),
     resolveDirectory: async (path, options) => {
-      const full = expand(path);
+      const full = resolve(expand(path));
       // Only the agent's workspace lies outside Claude's own folders.
       if (!full.startsWith(join(home, ".claude"))) return "/Users/me/.buzz";
       // As the app's host does, a missing directory is created unless the
@@ -453,7 +472,7 @@ export function fsHost(home: string): NativeHost {
       if (options?.create === false) {
         if (!existsSync(full)) throw new Error(`Could not find ${path}`);
       } else mkdirSync(full, { recursive: true });
-      return full;
+      return full.replaceAll("\\", "/");
     },
   };
   return host;

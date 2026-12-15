@@ -49,7 +49,9 @@ it("declares file reads through the bundled helper with a positional path", () =
   });
 });
 
-it("starts the host once, with the install script, and pairs each answer with its request", async () => {
+it("starts the host once, with the install script, and pairs each answer with its request", async ({ onTestFinished }) => {
+  vi.stubGlobal("navigator", { platform: "Linux" });
+  onTestFinished(() => { vi.unstubAllGlobals(); });
   const slow = deferred<object>();
   const host = fakeHost({
     first: () => slow.promise,

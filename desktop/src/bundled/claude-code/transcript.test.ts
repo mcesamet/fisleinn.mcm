@@ -1,6 +1,6 @@
+import { setTestReadMode } from "./claude-testing";
 import {
   appendFileSync,
-  chmodSync,
   mkdirSync,
   mkdtempSync,
   rmSync,
@@ -1096,7 +1096,7 @@ it("keeps the sessions it could search when another file cannot be read", async 
     home,
     ".claude/projects/-Users-me--buzz/unreadable.jsonl",
   );
-  chmodSync(unreadable, 0);
+  setTestReadMode(unreadable, 0);
   const signal = new AbortController().signal;
   const place = { agent, channelId: "channel", root };
   const saved = await readTranscript(
@@ -1122,7 +1122,7 @@ it("keeps the sessions it could search when another file cannot be read", async 
   expect(found?.incomplete).toMatch(/unreadable\.jsonl/);
   // The next read searched again the file it could not read, and only that.
   expect(searched().slice(first)).toEqual(["unreadable.jsonl"]);
-  chmodSync(unreadable, 0o644);
+  setTestReadMode(unreadable, 0o644);
   const retried = await readTranscript(native, "~/.buzz", place, false, signal);
   expect(retried?.turns.map((turn) => turn.sessionId)).toEqual([
     "unreadable",
@@ -1136,7 +1136,7 @@ it("fails, not reports no transcript, when it found none and could not search ev
   const { native, home } = host({
     "./-Users-me--buzz/unreadable.jsonl": file(),
   });
-  chmodSync(join(home, ".claude/projects/-Users-me--buzz/unreadable.jsonl"), 0);
+  setTestReadMode(join(home, ".claude/projects/-Users-me--buzz/unreadable.jsonl"), 0);
   await expect(
     readTranscript(
       native,

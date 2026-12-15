@@ -28168,7 +28168,7 @@ it("registers Buzz-owned command sources with saved provider keys", async () => 
     pluginOwner: { id: "attention", revision: "old" },
   });
   expect(() => registerAttention({ agents: external.agents })).toThrow(
-    /built into Buzz/,
+    /built into fisleinn\.mcm/,
   );
 });
 

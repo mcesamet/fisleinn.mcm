@@ -1,7 +1,7 @@
+import { setTestReadMode } from "./claude-testing";
 import "../../../tests/sonner-dom";
 import {
   appendFileSync,
-  chmodSync,
   mkdirSync,
   mkdtempSync,
   rmSync,
@@ -728,7 +728,7 @@ it("keeps an untouched tail on working changes until earlier activity is request
   expect(screen.getByText("Earlier activity is not loaded.")).toBeVisible();
   expect(fileReads().slice(before)).toEqual(["read-page", "read-page"]);
   const load = screen.getByRole("button", { name: /load earlier activity/i });
-  chmodSync(path, 0);
+  setTestReadMode(path, 0);
   load.focus();
   await user.keyboard("{Enter}");
   expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -736,7 +736,7 @@ it("keeps an untouched tail on working changes until earlier activity is request
   );
   expect(screen.getByText("while working", summary)).toBeVisible();
   expect(document.activeElement).toBe(load);
-  chmodSync(path, 0o600);
+  setTestReadMode(path, 0o600);
   await user.keyboard("{Enter}");
   expect(await screen.findByText("earlier", summary)).toBeVisible();
   expect(load).not.toBeInTheDocument();
@@ -760,14 +760,14 @@ it("loads the missing history when a working session grows past the held tail", 
       screen.getByText("while working", { selector: "summary span" }),
     );
     const before = fileReads().length;
-    chmodSync(path, 0);
+    setTestReadMode(path, 0);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(LIVE_READ_MS);
     });
     await vi.waitFor(() => expect(screen.getByRole("alert")).toBeVisible());
     expect(screen.getByText(partialHistory)).toBeVisible();
     expect(fileReads().slice(before)).not.toContain("read");
-    chmodSync(path, 0o600);
+    setTestReadMode(path, 0o600);
     appendFileSync(path, `\n${gap}\n${sessionPrompt("after the gap")}`);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(LIVE_READ_MS);
@@ -1242,7 +1242,7 @@ it("retries each focused opening once after Load earlier fails", async () => {
   const load = await screen.findByRole("button", {
     name: /load earlier activity/i,
   });
-  chmodSync(path, 0);
+  setTestReadMode(path, 0);
   await userEvent.click(load);
   await screen.findByRole("alert");
   const before = fileReads().length;
@@ -1251,7 +1251,7 @@ it("retries each focused opening once after Load earlier fails", async () => {
   await waitFor(() => expect(screen.getByRole("alert")).toBeVisible());
   rerender(page(focus));
   expect(fileReads().length).toBe(before + 1);
-  chmodSync(path, 0o600);
+  setTestReadMode(path, 0o600);
   Element.prototype.scrollIntoView = () => {};
   try {
     rerender(page({ ...focus }));
@@ -1562,7 +1562,7 @@ it("shows the transcript and that sessions may be missing when some history cann
       "./-Users-me--buzz/unreadable.jsonl": transcript,
     },
   });
-  chmodSync(join(home, ".claude/projects/-Users-me--buzz/unreadable.jsonl"), 0);
+  setTestReadMode(join(home, ".claude/projects/-Users-me--buzz/unreadable.jsonl"), 0);
   const Activity = tab(type, 1);
   render(<Activity agent={agent()} save={vi.fn()} />);
   const user = userEvent.setup();

@@ -73,7 +73,7 @@ it("applies a template by name, with its teams' available members, in the named 
   expect(
     await namedSetup(session, local, {
       section: "review",
-      template: " buzz team ",
+      template: " fisleinn.mcm team ",
     }),
   ).toEqual({
     groupId: "s1",

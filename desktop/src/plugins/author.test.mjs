@@ -1,7 +1,7 @@
 import { test, expect } from "vitest";
 import { mkdtemp, writeFile, symlink, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
@@ -10,7 +10,7 @@ test("generated author package exposes shared messages, captured-read Undo, host
   const dir = await mkdtemp(join(tmpdir(), "buzz-author-consumer-"));
   const env = {
     ...process.env,
-    PATH: `${resolve(root, "bin")}:${process.env.PATH}`,
+    PATH: `${resolve(root, "bin")}${delimiter}${process.env.PATH}`,
   };
   const run = (command, args) => {
     const result = spawnSync(command, args, {
@@ -26,7 +26,7 @@ test("generated author package exposes shared messages, captured-read Undo, host
     await symlink(
       resolve(root, "node_modules"),
       join(dir, "node_modules"),
-      "dir",
+      process.platform === "win32" ? "junction" : "dir",
     );
     run("node", ["scripts/build-author.mjs", join(dir, "author package")]);
     await writeFile(
@@ -726,7 +726,7 @@ export function observePlugin(ctx: Context) {
       }),
     );
     // Only generated declarations and the external consumer, never host source.
-    run("pnpm", ["exec", "tsc", "-p", join(dir, "tsconfig.json")]);
+    run(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", join(dir, "tsconfig.json")]);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

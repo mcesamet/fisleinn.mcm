@@ -596,11 +596,11 @@ it("keeps host shortcut methods to fisleinn.mcm", async () => {
   const assertBlocked = () => {
     expect(() =>
       kept?.registerHost({ ...shortcut(), protectFromScopes: true }),
-    ).toThrow(/Only Buzz/);
-    expect(() => kept?.runHost("app-restart")).toThrow(/Only Buzz/);
-    expect(() => kept?.hostSnapshot()).toThrow(/Only Buzz/);
-    expect(() => kept?.hostSubscribe(hostListener)).toThrow(/Only Buzz/);
-    expect(() => kept?.notifyReload()).toThrow(/Only Buzz/);
+    ).toThrow(/Only fisleinn\.mcm/);
+    expect(() => kept?.runHost("app-restart")).toThrow(/Only fisleinn\.mcm/);
+    expect(() => kept?.hostSnapshot()).toThrow(/Only fisleinn\.mcm/);
+    expect(() => kept?.hostSubscribe(hostListener)).toThrow(/Only fisleinn\.mcm/);
+    expect(() => kept?.notifyReload()).toThrow(/Only fisleinn\.mcm/);
   };
   try {
     runtime.reconcile([plugin("vim"), plugin("observer")]);

@@ -640,8 +640,8 @@ describe("AcpRuntime", () => {
       (opened?.systemPrompt as { content: { text: string }[] } | undefined)
         ?.content[0]?.text ?? "";
     const scope = `https://acp.example:${alice}`;
-    const folder = "/repos/app";
-    const workspace = "/home/opal";
+    const folder = process.platform === "win32" ? "C:\\repos\\app" : "/repos/app";
+    const workspace = process.platform === "win32" ? "C:\\home\\opal" : "/home/opal";
     const a = message("1", "@Opal A");
     const b = message("3", "@Opal B");
     const assign = (agentStore: AgentStore, root: string) =>

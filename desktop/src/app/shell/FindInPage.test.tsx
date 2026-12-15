@@ -79,9 +79,9 @@ const field = () => screen.getByRole("searchbox", { name: "Find on screen" });
 it("finds as you type, steps with Enter and Shift+Enter, and Escape restores focus", async () => {
   const { user, shortcuts } = setup(
     <main>
-      <p id="one">buzz and fisleinn.mcm</p>
-      <p id="two">more buzz</p>
-      <textarea aria-label="Message" defaultValue="buzz draft" />
+      <p id="one">echo and Echo</p>
+      <p id="two">more echo</p>
+      <textarea aria-label="Message" defaultValue="echo draft" />
     </main>,
   );
   expect(
@@ -93,25 +93,25 @@ it("finds as you type, steps with Enter and Shift+Enter, and Escape restores foc
   expect(field()).toHaveFocus();
 
   // One input event: no intermediate search to race the assertions.
-  await user.paste("BUZZ");
+  await user.paste("ECHO");
   // The composer's draft is not on-screen text to find.
   expect(await screen.findByText("1 of 3")).toBeInTheDocument();
-  expect(painted("buzz-find-active")).toEqual([{ text: "buzz", in: "one" }]);
+  expect(painted("buzz-find-active")).toEqual([{ text: "echo", in: "one" }]);
   expect(painted("buzz-find")).toEqual([
-    { text: "fisleinn.mcm", in: "one" },
-    { text: "buzz", in: "two" },
+    { text: "Echo", in: "one" },
+    { text: "echo", in: "two" },
   ]);
   // The highlight styles apply only under this attribute.
   expect(document.documentElement).toHaveAttribute("data-find-on-screen");
 
   await user.keyboard("{Enter}");
   expect(screen.getByText("2 of 3")).toBeInTheDocument();
-  expect(painted("buzz-find-active")).toEqual([{ text: "fisleinn.mcm", in: "one" }]);
+  expect(painted("buzz-find-active")).toEqual([{ text: "Echo", in: "one" }]);
   await user.keyboard("{Enter}{Enter}");
   expect(screen.getByText("1 of 3")).toBeInTheDocument();
   await user.keyboard("{Shift>}{Enter}{/Shift}");
   expect(screen.getByText("3 of 3")).toBeInTheDocument();
-  expect(painted("buzz-find-active")).toEqual([{ text: "buzz", in: "two" }]);
+  expect(painted("buzz-find-active")).toEqual([{ text: "echo", in: "two" }]);
   expect(scrolled).toHaveBeenLastCalledWith({
     block: "center",
     inline: "nearest",

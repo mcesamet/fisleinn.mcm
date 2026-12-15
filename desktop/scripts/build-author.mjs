@@ -9,10 +9,9 @@ const out = process.argv[2]
   : new URL("dist-author/", root);
 await rm(out, { recursive: true, force: true });
 const result = spawnSync(
-  "pnpm",
+  process.execPath,
   [
-    "exec",
-    "tsc",
+    fileURLToPath(new URL("node_modules/typescript/bin/tsc", root)),
     "-p",
     "tsconfig.author.json",
     "--outDir",
