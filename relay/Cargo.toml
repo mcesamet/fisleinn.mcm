@@ -1,0 +1,198 @@
+[workspace]
+members = [
+    "crates/buzz-relay",
+    "crates/buzz-core",
+    "crates/buzz-git-gate",
+    "crates/ifc-core",
+    "crates/buzz-conformance",
+    "crates/buzz-push-gateway",
+    "crates/buzz-webhook-gateway",
+    "crates/buzz-db",
+    "crates/buzz-migration-lint",
+    "crates/buzz-outbox",
+    "crates/buzz-pubsub",
+    "crates/buzz-auth",
+    "crates/buzz-search",
+    "crates/buzz-audit",
+    "crates/buzz-test-client",
+    "crates/buzz-ws-client",
+    "crates/buzz-admin",
+    "crates/buzz-deletion",
+    "crates/buzz-workflow",
+    "crates/buzz-media",
+    "crates/buzz-cli",
+    "crates/buzz-pairing-cli",
+    "crates/buzz-sdk",
+    "crates/buzz-persona",
+    "crates/git-credential-nostr",
+    "crates/git-sign-nostr",
+    "crates/buzz-pair-relay",
+    "crates/buzz-relay-mesh",
+    "crates/buzz-mesh-smoke",
+    "crates/buzz-voice",
+    "crates/buzz-audio-client",
+    "crates/buzz-datastore-tracing",
+    "crates/buzz-scope-lint",
+    "examples/countdown-bot",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88.0"
+license = "Apache-2.0"
+repository = "https://github.com/block/sprout"
+
+[workspace.dependencies]
+# Runtime
+tokio       = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "signal", "process"] }
+tokio-util  = { version = "0.7", features = ["rt", "codec"] }
+
+# HTTP + WebSocket
+axum        = { version = "0.8", features = ["ws", "macros"] }
+tower       = { version = "0.5", features = ["timeout", "util", "limit"] }
+tower-http  = { version = "0.6", features = ["trace", "cors", "compression-gzip", "limit", "timeout", "fs"] }
+
+# Database
+sqlx = { version = "=0.9.0", features = [
+    "runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json"
+] }
+
+# Redis
+redis        = { version = "1.0", features = ["tokio-comp", "tokio-rustls-comp"] }
+
+# Nostr
+nostr = { version = "0.44", features = ["nip44", "nip98"] }
+
+# Serialization
+serde       = { version = "1", features = ["derive"] }
+postcard    = { version = "1", default-features = false, features = ["use-std"] }
+
+# Inter-relay mesh transport (buzz-relay-mesh)
+iroh = { version = "1.0.0-rc.0", default-features = false, features = ["tls-ring"] }
+serde_json  = { version = "1", features = ["raw_value"] }
+serde_yaml  = "0.9"
+cron        = "0.16"
+# Observability
+tracing                     = "0.1"
+tracing-subscriber          = { version = "0.3", features = ["env-filter", "json"] }
+tracing-opentelemetry       = { version = "0.33" }
+opentelemetry               = { version = "0.32", features = ["trace"] }
+opentelemetry_sdk           = { version = "0.32", features = ["trace", "rt-tokio"] }
+opentelemetry-otlp          = { version = "0.32", default-features = false, features = ["trace", "grpc-tonic", "tls-ring"] }
+metrics             = "0.24"
+metrics-exporter-prometheus = "0.18"
+metrics-util        = "0.20"
+
+# Error handling
+thiserror = "2"
+anyhow    = "1"
+
+# Utilities
+uuid    = { version = "1", features = ["v4", "v7", "serde"] }
+chrono  = { version = "0.4", features = ["serde"] }
+httpdate = "1"
+
+# JWT / JWS verification (NIP-FI federated identity assertions)
+jsonwebtoken = { version = "10.4.0", default-features = false, features = ["aws_lc_rs"] }
+
+# HTTP client (webhook delivery)
+reqwest = { version = "0.13", features = ["json", "rustls", "stream"], default-features = false }
+opensearch = { version = "2.4", default-features = false, features = ["rustls-tls", "aws-auth"] }
+# AWS credential chain, for SigV4-signed OpenSearch requests
+aws-config = "1"
+aws-credential-types = "1"
+
+# Cryptography
+sha2      = "0.11"
+hex       = "0.4"
+hmac      = "0.13"
+base64    = "0.22"
+
+# Randomness
+rand = "0.10"
+subtle = "2.6"
+zeroize = "1.8"
+
+# Concurrent data structures
+dashmap = "6"
+moka    = { version = "0.12", features = ["sync"] }
+arc-swap = "1"
+lru     = "0.16"
+
+# Async stream utilities
+futures-util = "0.3"
+
+# WebSocket client (test client)
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
+url = "2"
+
+# Property-based testing (dev-only)
+proptest = "1"
+
+# Internal crates
+buzz-core = { path = "crates/buzz-core" }
+buzz-conformance = { path = "crates/buzz-conformance" }
+buzz-db = { path = "crates/buzz-db" }
+buzz-migration-lint = { path = "crates/buzz-migration-lint" }
+buzz-deletion = { path = "crates/buzz-deletion" }
+buzz-auth = { path = "crates/buzz-auth" }
+buzz-pubsub = { path = "crates/buzz-pubsub" }
+buzz-search = { path = "crates/buzz-search" }
+buzz-outbox = { path = "crates/buzz-outbox" }
+buzz-audit = { path = "crates/buzz-audit" }
+buzz-workflow = { path = "crates/buzz-workflow" }
+buzz-media = { path = "crates/buzz-media" }
+buzz-sdk = { path = "crates/buzz-sdk" }
+buzz-ws-client = { path = "crates/buzz-ws-client" }
+buzz-relay-mesh = { path = "crates/buzz-relay-mesh" }
+buzz-datastore-tracing = { path = "crates/buzz-datastore-tracing" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+
+# CI profile for the relay test binaries and nextest archives. Dependencies
+# keep full release optimization (warm from main's cache; they carry the
+# runtime hot path: tokio/sqlx/axum). Workspace crates build unoptimized: they
+# change on nearly every push, so their codegen is the critical path, and the
+# test timeouts tolerate it. Debug assertions stay off (inherited from
+# release). Incremental stays disabled: rust-cache exports CARGO_INCREMENTAL=0,
+# and the CI compiler cache requires non-incremental units.
+[profile.ci]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 0
+
+[profile.ci.package."*"]
+opt-level = 3
+
+[patch.crates-io]
+# SQLx: pin every crate together; these crates share types. This unreleased
+# revision includes the whole-return deadline from the open upstream PR #4407
+# and retains the fixes below. Return to a released version once it includes
+# all three fixes:
+# - https://github.com/transact-rs/sqlx/pull/4407: bound the entire return to
+#   the pool, including the release hook and SQLx ping, to five seconds. Silent
+#   sockets must release their pool permits so new connections can replace them.
+# - https://github.com/transact-rs/sqlx/pull/4394: a `BEGIN` whose future is
+#   dropped before Postgres answers no longer returns its pooled connection
+#   still inside the transaction. 0.9.0 queues no `ROLLBACK` for it, so the
+#   next borrower runs inside the leftover transaction (`25001`, then `25P02`
+#   once a statement in it fails).
+# - https://github.com/transact-rs/sqlx/pull/4402: MeshLLM 0.76 uses
+#   libsqlite3-sys 0.38, which 0.9.0's optional SQLite driver rejects; Cargo
+#   resolves it even though Buzz only enables PostgreSQL.
+# The exact version prevents lockfile updates from selecting a newer unpatched
+# release. Renovate updates are disabled for these crates; CI checks this pin
+# with scripts/check-sqlx-pin.py. Update that policy only after verifying all
+# three fixes in the replacement release.
+sqlx = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-core = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-macros = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-macros-core = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-mysql = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-postgres = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-sqlite = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
