@@ -1140,6 +1140,19 @@ pub fn run() {
         .manage(federated_identity::access::Registrations::default())
         .manage(federated_identity::socket::Sockets::default())
         .setup(move |app| {
+            // Public installation identifier only. Never accepted as a login secret.
+            let install_dir = app.path().app_local_data_dir()?;
+            std::fs::create_dir_all(&install_dir)?;
+            let token_path = install_dir.join("fisleinn-install-id");
+            match std::fs::OpenOptions::new().write(true).create_new(true).open(token_path) {
+                Ok(mut file) => {
+                    use std::io::Write;
+                    file.write_all(uuid::Uuid::new_v4().to_string().as_bytes())?;
+                    file.sync_all()?;
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
+                Err(e) => return Err(e.into()),
+            }
             #[cfg(target_os = "linux")]
             {
                 use gtk::prelude::GtkSettingsExt;
