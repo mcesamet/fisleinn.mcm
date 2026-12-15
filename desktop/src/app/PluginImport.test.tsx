@@ -901,7 +901,7 @@ it("marks already-installed plugins, skips them on Select all, and handles mixed
   ).toHaveAccessibleDescription(/Already installed/);
   expect(
     screen.getByRole("checkbox", { name: "Plugin Two" }),
-  ).toHaveAccessibleDescription(/Included with Buzz/);
+  ).toHaveAccessibleDescription(/Included with fisleinn\.mcm/);
 
   // Select all only checks the not-already-installed plugin
   await user.click(screen.getByRole("button", { name: "Select all" }));

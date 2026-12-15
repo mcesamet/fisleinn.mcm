@@ -3815,7 +3815,7 @@ it("a fresh search for a refuted name searches again, and non-word text refutes 
       ...(published && query.startsWith("Zed")
         ? [{ pubkey: "9".repeat(64), name: "Zed" }]
         : []),
-      ...(query.startsWith("🐝 B")
+      ...(query.startsWith("🐝 f")
         ? [{ pubkey: "8".repeat(64), name: "🐝 fisleinn.mcm Bot" }]
         : []),
     ],
@@ -3836,7 +3836,7 @@ it("a fresh search for a refuted name searches again, and non-word text refutes 
     expect(people).toHaveBeenLastCalledWith("🐝", 1, expect.any(AbortSignal)),
   );
   await waitFor(() => expect(last()?.items).toEqual([]));
-  fresh.rerender(complete("🐝 B"));
+  fresh.rerender(complete("🐝 f"));
   await waitFor(() =>
     expect(last()?.items.map((item) => item.label)).toEqual(["🐝 fisleinn.mcm Bot"]),
   );
