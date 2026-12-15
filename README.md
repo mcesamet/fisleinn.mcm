@@ -8,6 +8,42 @@ An experimental fork of Buzz for people who want to choose their community serve
 
 [Buy me a coffee ☕](https://www.buymeacoffee.com/mcmx) · [Report a bug](https://github.com/mcesamet/fisleinn.mcm/issues)
 
+## Download fisleinn.mcm
+
+**[Preview 1 · release notes](https://github.com/mcesamet/fisleinn.mcm/releases/tag/v1.0.1-preview.1)** · [All releases](https://github.com/mcesamet/fisleinn.mcm/releases) · [Installer checks](https://github.com/mcesamet/fisleinn.mcm/actions/workflows/verify-release.yml)
+
+These unsigned test builds come from commit [00e2e49](https://github.com/mcesamet/fisleinn.mcm/commit/00e2e492c42ce2796f4699f4262a4c1314d4d11d8ccff0f7f0689a12bab871a0). Later source changes on main are excluded. Keep sensitive conversations and real funds out of this preview.
+
+| System | Direct download | Getting started |
+| --- | --- | --- |
+| Windows x64 | [Windows installer (.exe)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_x64-setup.exe) | Verify the file, then run the installer. |
+| Debian / Ubuntu x64 | [Debian package (.deb)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_amd64.deb) | Open with your package manager to review dependencies. |
+| Linux x64 | [Portable AppImage](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_amd64.AppImage) | Allow execution in file properties and open the file. |
+| Mac with Apple silicon | [macOS disk image (.dmg)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_aarch64.dmg) | Open the disk image and drag the app into Applications. |
+
+If your OS blocks an unsigned file, leave its security settings enabled. Wait for signed builds. Intel Macs and Windows on ARM have no native package here.
+
+<details>
+<summary>Check your download before opening it</summary>
+
+Compare the complete hash with the [versioned SHA-256 list](checksums/v1.0.1-preview.1.txt). In the download folder run the command for your file.
+
+~~~powershell
+Get-FileHash .\fisleinn.mcm_1.0.1_x64-setup.exe -Algorithm SHA256
+~~~
+
+~~~sh
+sha256sum fisleinn.mcm_1.0.1_amd64.deb
+sha256sum fisleinn.mcm_1.0.1_amd64.AppImage
+shasum -a 256 fisleinn.mcm_1.0.1_aarch64.dmg
+~~~
+
+Discard the download if the hash differs. Matching checksums detect changed bytes. Publisher authentication still requires signing.
+
+</details>
+
+**First launch** · For community chat you need a compatible server. For the separate Private chat panel, pair a trusted contact and arrange service access with your operator. See [Desktop panel](#desktop-panel) before exchanging test messages.
+
 ## 1. What runs where
 
 | Directory | Purpose | Current boundary |
