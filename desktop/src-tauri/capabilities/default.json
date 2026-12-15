@@ -26,6 +26,7 @@
     "allow-identity-import",
     "allow-identity-legacy-available",
     "allow-identity-import-legacy",
+    "allow-private-chat",
     "allow-identity-create",
     "allow-onboarding-preserve-window",
     "allow-identity-export",

@@ -1,0 +1,66 @@
+import { useRef, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import "./private-chat.css";
+
+type Reply = {card?: string; fingerprint?: string; paired?: string; id?: string; text?: string};
+
+export function PrivateChat() {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [reply, setReply] = useState<Reply>({});
+  const [error, setError] = useState(false);
+  const [epoch, reset] = useState(0);
+  const active = useRef(0);
+  return <>
+    <button className="private-launch" onClick={() => modal.current?.showModal()}>Private chat</button>
+    <dialog ref={modal} className="private-chat" onClose={()=>{
+      active.current++; reset(active.current); setReply({}); setBusy(false); setError(false);
+    }}>
+      <form key={epoch} autoComplete="off" onSubmit={async e=>{
+        e.preventDefault();
+        if (busy) return;
+        const form=e.currentTarget;
+        const action=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+        if(!action)return;
+        const data=Object.fromEntries(new FormData(form));
+        const request=JSON.stringify({...data,action,tor:data.tor==="on"});
+        setBusy(true); setError(false); setReply({});
+        try {
+          const result=await invoke<Reply>("private_chat",{request});
+          if(active.current!==epoch)return;
+          setReply(result);
+          if(action==="send") (form.elements.namedItem("message") as HTMLTextAreaElement).value="";
+        } catch {if(active.current===epoch)setError(true)}
+        finally {if(active.current===epoch)setBusy(false)}
+      }}>
+        <header><strong>Private chat · Experimental</strong><button type="button" onClick={()=>modal.current?.close()}>Lock</button></header>
+        <p>One verified contact per vault. Ordinary Buzz messages stay separate. Closing clears this panel.</p>
+        <fieldset disabled={busy}>
+          <label>Vault name<input name="profile" defaultValue="personal" pattern="[a-z0-9\-]{1,40}" required /></label>
+          <label>Vault passphrase<input type="password" name="password" minLength={16} required autoComplete="new-password" /></label>
+          <details>
+            <summary>Pair a contact</summary>
+            <button value="card">Show my card and fingerprint</button>
+            <label>Contact’s public card<textarea name="peer" spellCheck={false}/></label>
+            <label>Fingerprint verified by voice or in person<input name="fingerprint" spellCheck={false}/></label>
+            <button value="pair">Pair once</button>
+          </details>
+          <label>Worker access key<input type="password" name="access" autoComplete="off" /></label>
+          <label><input type="checkbox" name="tor"/> Use local Tor on port 9050</label>
+          <textarea name="message" placeholder="Private message" aria-label="Private message" spellCheck={false}/>
+          <button value="send">Encrypt and send</button> <button value="retry">Retry last upload</button>
+          <label>Incoming packet ID<input name="id" spellCheck={false}/></label>
+          <button value="read">Receive</button> <button value="last">Last received</button>
+        </fieldset>
+        <output aria-live="polite">
+          {busy && "Working…"}
+          {error && "Operation failed. Check vault, credentials, pairing and network. Use retry after an upload failure."}
+          {reply.card && <><textarea readOnly aria-label="Public card" value={reply.card}/>Fingerprint · {reply.fingerprint}</>}
+          {reply.paired && <p>Paired · {reply.paired}</p>}
+          {reply.id && !reply.text && <p>Share this packet ID with your contact · {reply.id}</p>}
+          {reply.text && <p>{reply.text}</p>}
+        </output>
+      </form>
+    </dialog>
+  </>;
+}

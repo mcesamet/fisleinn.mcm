@@ -55,6 +55,7 @@ mod mesh_compute;
 mod private_folder;
 use mesh_compute::MeshHost;
 mod identity;
+mod private_chat;
 mod native_mcp;
 mod nsec_backup;
 mod nsec_backup_choice;
@@ -808,6 +809,7 @@ fn commands<R: tauri::Runtime>() -> impl Fn(tauri::ipc::Invoke<R>) -> bool + Sen
         identity_import,
         identity_legacy_available,
         identity_import_legacy,
+        private_chat::private_chat,
         identity_create,
         identity_export,
         nsec_backup_choice,

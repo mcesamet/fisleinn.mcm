@@ -1,3 +1,4 @@
+import './stage-private.mjs'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 const targets={win32:'nsis',darwin:'dmg',linux:'deb,appimage'}

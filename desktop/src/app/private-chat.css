@@ -1,0 +1,10 @@
+.private-launch,.private-chat button{border:1px solid color-mix(in srgb,currentColor 20%,transparent);padding:6px 12px;border-radius:8px;cursor:pointer;background:Canvas;color:CanvasText}
+.private-launch{position:fixed;bottom:12px;right:16px;z-index:50;font-size:12px}
+.private-chat{margin:auto;color:CanvasText;background:Canvas;border-radius:16px;width:min(470px,94vw);max-height:90vh;overflow:auto;padding:22px;font-size:14px}
+.private-chat::backdrop{background:#0007}
+.private-chat header{display:flex;align-items:center;justify-content:space-between}
+.private-chat fieldset{min-width:0;border:none}
+.private-chat :is(p,label,details,output){display:block;margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.private-chat :is(input:not([type=checkbox]),textarea){width:100%;display:block;background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:6px;padding:8px;margin:5px 0}
+.private-chat summary{cursor:pointer;margin-bottom:8px}
+.private-chat button:hover{background:Highlight;color:HighlightText}

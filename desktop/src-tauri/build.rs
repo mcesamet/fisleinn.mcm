@@ -117,6 +117,7 @@ fn main() {
             "identity_import",
             "identity_legacy_available",
             "identity_import_legacy",
+            "private_chat",
             "identity_create",
             "onboarding_preserve_window",
             "identity_export",
