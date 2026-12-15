@@ -3,7 +3,7 @@ use tauri::Manager;
 use tokio::{io::AsyncWriteExt, process::Command};
 
 #[tauri::command]
-pub async fn private_chat(window: tauri::WebviewWindow, request: String) -> Result<serde_json::Value, String> {
+pub async fn private_chat<R: tauri::Runtime>(window: tauri::WebviewWindow<R>, request: String) -> Result<serde_json::Value, String> {
     if window.label() != "main" || request.len() > 256 * 1024 {
         return Err("Invalid request".into());
     }
@@ -12,7 +12,7 @@ pub async fn private_chat(window: tauri::WebviewWindow, request: String) -> Resu
         .map_err(|_| "Private operation failed".to_string())
 }
 
-async fn run(window: tauri::WebviewWindow, request: String) -> Result<serde_json::Value, Box<dyn std::error::Error + Send + Sync>> {
+async fn run<R: tauri::Runtime>(window: tauri::WebviewWindow<R>, request: String) -> Result<serde_json::Value, Box<dyn std::error::Error + Send + Sync>> {
     let resources = window.path().resource_dir()?.join("fisleinn");
     let data = window.path().app_local_data_dir()?.join("sessions");
     tokio::fs::create_dir_all(&data).await?;
