@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-${{ github.ref }}
+  group: native-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   package:
@@ -32,6 +32,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm test
+          npm audit --omit=dev --audit-level=high
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
