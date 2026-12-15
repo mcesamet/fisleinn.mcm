@@ -6,7 +6,7 @@
 
 | Evidence | Scope | Boundary |
 | --- | --- | --- |
-| [Preview 1 startup checks](https://github.com/mcesamet/fisleinn.mcm/actions/runs/49516003372) | Downloaded all four public assets, compared SHA-256, and ran the packaged Signal helper. Created a vault, reopened it and rejected a wrong password. | A clean hosted runner cannot establish compatibility with every user's machine. |
+| [Preview 2 startup checks](https://github.com/mcesamet/fisleinn.mcm/actions/runs/49525000799) | Downloaded all four public assets, compared SHA-256, and ran the packaged Signal helper. Created a vault, reopened it and rejected a wrong password. | A clean hosted runner cannot establish compatibility with every user's machine. |
 | Desktop startup | Windows silent installation and WebView2 process, Debian extraction and AppImage extraction under Xvfb with a window and WebKit, macOS mounted image and process survival. | 20-second startup checks. No unattended bypass of Gatekeeper, SmartScreen or signing checks. No full UI journey. |
 | Private client | Nine local tests cover PQXDH, tampering, replay, identity changes, vault authentication and rollback on failed writes, packet bounds, proxy selection and stagenet claim checks. | Test coverage does not certify cryptographic correctness or malicious-server resistance. |
 | JavaScript production dependencies | npm audit in private and pnpm audit in desktop reported zero known production advisories at check time. | Excludes development packages, bundled runtimes, operating system libraries and native crates. |
