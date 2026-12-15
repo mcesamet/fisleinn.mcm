@@ -46,6 +46,16 @@ jobs:
           if ($p.ExitCode -ne 0) { throw 'Installer failed' }
           if (!(Test-Path "$path\fisleinn-mcm.exe")) { throw 'Missing application' }
           node desktop/smoke-private.mjs "$path\fisleinn"
+          if ($LASTEXITCODE) { throw 'Vault check failed' }
+          $app = Start-Process -FilePath "$path\fisleinn-mcm.exe" -PassThru -WindowStyle Hidden
+          try {
+            Start-Sleep -Seconds 20
+            if ($app.HasExited) { throw "Exited at startup ($($app.ExitCode))" }
+            $children = Get-CimInstance Win32_Process -Filter "ParentProcessId=$($app.Id)"
+            if (!($children | Where-Object Name -eq 'msedgewebview2.exe')) { throw 'Missing WebView2 process' }
+          } finally {
+            if (!$app.HasExited) { $app.Kill($true) }
+          }
       - if: runner.os != 'Windows'
         shell: bash
         run: |
@@ -60,3 +70,27 @@ jobs:
           helper=$(find "$dir" -path '*/fisleinn/bridge.mjs' -print -quit)
           test -n "$helper"
           node desktop/smoke-private.mjs "$(dirname "$helper")"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libwebkit2gtk-4.1-0 libayatana-appindicator3-1 libxdo3 libopus0 xvfb xauth
+            exe="$dir/usr/bin/fisleinn-mcm"
+            if [[ -x "$dir/AppRun" ]]; then exe="$dir/AppRun"; fi
+            test -x "$exe"
+            xvfb-run -a bash -ec '
+              "$1" &
+              pid=$!
+              trap "kill $pid 2>/dev/null || true" EXIT
+              sleep 20
+              kill -0 "$pid"
+              pgrep -f "[W]ebKitWebProcess" >/dev/null
+            ' bash "$exe"
+          else
+            bundle=$(find "$dir" -maxdepth 1 -name '*.app' -print -quit)
+            test -n "$bundle"
+            binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$bundle/Contents/Info.plist")
+            "$bundle/Contents/MacOS/$binary" &
+            pid=$!
+            trap 'kill "$pid" 2>/dev/null || true' EXIT
+            sleep 20
+            kill -0 "$pid"
+          fi
