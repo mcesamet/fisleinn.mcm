@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           file="fisleinn.mcm_1.0.1_${{ matrix.suffix }}"
-          curl -fLsS --retry 3 -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.1-preview.1/$file"
+          curl -fLsS --retry 3 --retry-all-errors -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.1-preview.1/$file"
           expected=$(awk -v file="$file" '$2 == file {print $1}' checksums/v1.0.1-preview.1.txt)
           actual=$(node -e 'const h=require("crypto").createHash("sha256");require("fs").createReadStream(process.argv[1]).on("data",c=>h.update(c)).on("end",()=>console.log(h.digest("hex")))' "$file")
           test "$actual" = "$expected"
@@ -72,7 +72,7 @@ jobs:
           node desktop/smoke-private.mjs "$(dirname "$helper")"
           if [[ "$RUNNER_OS" == Linux ]]; then
             sudo apt-get update -qq
-            sudo apt-get install -y libwebkit2gtk-4.1-0 libayatana-appindicator3-1 libxdo3 libopus0 xvfb xauth
+            sudo apt-get install -y libwebkit2gtk-4.1-0 libayatana-appindicator3-1 libxdo3 libopus0 xvfb xauth x11-utils
             exe="$dir/usr/bin/fisleinn-mcm"
             if [[ -x "$dir/AppRun" ]]; then exe="$dir/AppRun"; fi
             test -x "$exe"
@@ -82,7 +82,10 @@ jobs:
               trap "kill $pid 2>/dev/null || true" EXIT
               sleep 20
               kill -0 "$pid"
-              pgrep -f "[W]ebKitWebProcess" >/dev/null
+              ps -eo pid,ppid,comm | grep -Ei "fisleinn|webkit|webprocess" || true
+              xwininfo -root -tree
+              xwininfo -root -tree | grep -i "fisleinn"
+              pgrep -fi "[W]ebKitWebProcess|[W]ebKitWebProces|[W]ebKitWeb" || pgrep -i "WebKitWeb"
             ' bash "$exe"
           else
             bundle=$(find "$dir" -maxdepth 1 -name '*.app' -print -quit)
