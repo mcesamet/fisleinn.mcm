@@ -11578,7 +11578,7 @@ it("preserves remembered page ranking when inline settings match", async () => {
 });
 
 it.each([
-  ["buzz", "Channels", "buzz-dev", ["IdentityBuzz"]],
+  ["fisleinn", "Channels", "fisleinn-dev", ["Identityfisleinn.mcm"]],
   [
     "community",
     "People",
