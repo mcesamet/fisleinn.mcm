@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./private-chat.css";
 
@@ -11,6 +11,25 @@ export function PrivateChat() {
   const [error, setError] = useState(false);
   const [epoch, reset] = useState(0);
   const active = useRef(0);
+  useEffect(() => {
+    const dialog = modal.current;
+    if (!dialog) return;
+    let timer: number | undefined;
+    const lock = () => { if (dialog.open) dialog.close(); };
+    const refresh = () => {
+      window.clearTimeout(timer);
+      if (dialog.open) timer = window.setTimeout(lock, 120000);
+    };
+    const hide = () => { if (document.hidden) lock(); };
+    const events = ["focusin", "keydown", "pointerdown", "input"];
+    for (const event of events) dialog.addEventListener(event, refresh);
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      window.clearTimeout(timer);
+      for (const event of events) dialog.removeEventListener(event, refresh);
+      document.removeEventListener("visibilitychange", hide);
+    };
+  }, []);
   return <>
     <button className="private-launch" onClick={() => modal.current?.showModal()}>Private chat</button>
     <dialog ref={modal} className="private-chat" onClose={()=>{
@@ -23,7 +42,12 @@ export function PrivateChat() {
         const action=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
         if(!action)return;
         const data=Object.fromEntries(new FormData(form));
-        const request=JSON.stringify({...data,action,tor:data.tor==="on"});
+        const fields: Record<string,string[]> = {
+          card: [], pair: ["peer","fingerprint"], email: ["email"], send: ["message","access"],
+          retry: ["access"], read: ["id","access"], last: [],
+        };
+        const values = Object.fromEntries((fields[action] ?? []).map(key => [key,data[key]]));
+        const request=JSON.stringify({...values,profile:data.profile,password:data.password,action,tor:data.tor==="on"});
         setBusy(true); setError(false); setReply({});
         try {
           const result=await invoke<Reply>("private_chat",{request});
@@ -34,7 +58,7 @@ export function PrivateChat() {
         finally {if(active.current===epoch)setBusy(false)}
       }}>
         <header><strong>Private chat · Experimental</strong><button type="button" onClick={()=>modal.current?.close()}>Lock</button></header>
-        <p>One verified contact per vault. Ordinary Buzz messages stay separate. Closing clears this panel.</p>
+        <p>One verified contact per vault. Ordinary Buzz messages stay separate. Locks when hidden or idle for two minutes.</p>
         <fieldset disabled={busy}>
           <label>Vault name<input name="profile" defaultValue="personal" pattern="[a-z0-9\-]{1,40}" required /></label>
           <label>Vault passphrase<input type="password" name="password" minLength={16} required autoComplete="new-password" /></label>
