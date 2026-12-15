@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./private-chat.css";
 
-type Reply = {card?: string; fingerprint?: string; paired?: string; id?: string; text?: string};
+type Reply = {email?: string; card?: string; fingerprint?: string; paired?: string; id?: string; text?: string};
 
 export function PrivateChat() {
   const modal = useRef<HTMLDialogElement>(null);
@@ -45,6 +45,12 @@ export function PrivateChat() {
             <label>Fingerprint verified by voice or in person<input name="fingerprint" spellCheck={false}/></label>
             <button value="pair">Pair once</button>
           </details>
+          <details>
+            <summary>Optional email</summary>
+            <label>Local email label<input name="email" type="email" maxLength={254} /></label>
+            <p>Encrypted in this vault only. Leave blank to remove. No verification or recovery.</p>
+            <button value="email">Save email</button>
+          </details>
           <label>Worker access key<input type="password" name="access" autoComplete="off" /></label>
           <label><input type="checkbox" name="tor"/> Use local Tor on port 9050</label>
           <textarea name="message" placeholder="Private message" aria-label="Private message" spellCheck={false}/>
@@ -55,6 +61,7 @@ export function PrivateChat() {
         <output aria-live="polite">
           {busy && "Working…"}
           {error && "Operation failed. Check vault, credentials, pairing and network. Use retry after an upload failure."}
+          {reply.email!==undefined && <p>{reply.email || "Email removed"}</p>}
           {reply.card && <><textarea readOnly aria-label="Public card" value={reply.card}/>Fingerprint · {reply.fingerprint}</>}
           {reply.paired && <p>Paired · {reply.paired}</p>}
           {reply.id && !reply.text && <p>Share this packet ID with your contact · {reply.id}</p>}

@@ -15,6 +15,10 @@ function call(profile,action,data={}){
  return JSON.parse(r.stdout)
 }
 const a=call('a','card'),b=call('b','card')
+assert.equal(call('a','email',{email:'me@example.org'}).email,'me@example.org')
+assert.equal(call('a','card').email,'me@example.org')
+assert(!call('a','card').card.includes('me@example.org'))
+assert.equal(call('a','email',{email:''}).email,'')
 assert.throws(()=>call('../bad','card'))
 assert.throws(()=>call('a','pair',{peer:b.card,fingerprint:a.fingerprint}))
 call('a','pair',{peer:b.card,fingerprint:b.fingerprint})
