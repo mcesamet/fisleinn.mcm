@@ -2,7 +2,7 @@
 
 An experimental fork of Buzz for people who want to choose their community server and try private one-to-one messaging.
 
-**Development build. Ordinary Buzz chat is server-readable. Keep sensitive conversations and real money out of this build.** The private client runs separately in a terminal. No signed installers have been released.
+**Development build. Ordinary Buzz chat is server-readable. Keep sensitive conversations and real money out of this build.** Use Private chat in a packaged build or the standalone terminal client. No signed installers have been released.
 
 [Buy me a coffee ☕](https://www.buymeacoffee.com/mcmx) · [Report a bug](https://github.com/mcesamet/fisleinn.mcm/issues)
 
@@ -12,8 +12,8 @@ An experimental fork of Buzz for people who want to choose their community serve
 | --- | --- | --- |
 | [relay](relay/README.md) | Downloaded Rust Buzz server, web client, migrations and administration tools | Requires its own host and data services |
 | [desktop](desktop/README.md) | Apache-licensed [Buzz desktop](https://github.com/block/buzz-app/tree/5765bac92f8c360d24c485c3c72bfb193b1d68d4) with original React/Tauri interface | Normal Buzz chat, attachments, calls and search retain upstream behavior |
-| [private](private/) | Node 24 client with libsignal, encrypted local state and a Worker transport | Experimental, one device and one peer per vault, no desktop integration |
-| [claims.mjs](private/claims.mjs) | Server-side hold and claim model | Simulated wallet only. No deposit address, wallet RPC, authentication service or real payout |
+| [private](private/) | Node 24 client with libsignal, encrypted local state and a Worker transport | Experimental, one device and one peer per vault, dedicated desktop panel and CLI |
+| [claims.mjs](private/claims.mjs) | Server-side hold and claim model | Stagenet-only RPC adapter under test. No mainnet payments or public custody service |
 
 ## 2. Run the tests
 
@@ -29,6 +29,18 @@ These tests run offline after installation. They check signed post-quantum preke
 
 ## 3. Try a private exchange
 
+### Desktop panel
+
+In a packaged Fisleinn build select **Private chat**. This opens independently of Buzz sign-in. Pick a different vault name for each contact and a unique passphrase of at least 16 characters. Under **Pair a contact**, show your public card and fingerprint. Exchange public cards, verify the fingerprint through a separate trusted channel, then paste the peer card and fingerprint and select **Pair once**.
+
+Enter the packet service key, type a test message and select **Encrypt and send**. Share the displayed packet ID with the paired contact, who enters it under **Incoming packet ID** and selects **Receive**. **Last received** displays the last decrypted message from local encrypted storage. **Lock** clears the panel. It also closes when the document is hidden or after two idle minutes. Closing does not cancel a pending transfer. Neither pairing nor email labels create a Buzz account.
+
+**Optional email** stores a label inside the local encrypted vault. Saving a blank label removes it. This feature provides no proof of email ownership, cloud account or password reset. The Worker never receives that field from the private chat client.
+
+The helper receives per-operation input through stdin. The renderer, OS and native helper must be trusted. For a local smoke test run `node stage-private.mjs` inside desktop and `node bridge-live.mjs` inside private with the Worker access key loaded. This exercises two temporary vaults and a live encrypted round trip without launching Tauri.
+
+### Terminal client
+
 Each person uses a fresh vault for this conversation. Set FISLEINN_PASSWORD to a unique high-entropy passphrase through your secret manager. Set FISLEINN_ACCESS to the private Worker access key. Keep both out of terminal history, Git, screenshots and logs. Both participants require access to the same service. Never give an untrusted participant the operator's key. Use a dedicated Worker for each trust group.
 
 1. Run `node chat.mjs me.vault card > me.json` in a UTF-8 shell. The terminal prints the public card fingerprint. Exchange the JSON cards and independently verify each 64-character fingerprint in person or over a trusted call.
@@ -40,6 +52,13 @@ Each person uses a fresh vault for this conversation. Set FISLEINN_PASSWORD to a
 The client uses [Signal PQXDH](https://signal.org/docs/specifications/pqxdh/) through the official libsignal package. One signed Kyber prekey and one classical one-time prekey are generated per card. There is no prekey replenishment, automatic peer discovery, group protocol, multi-device support or interoperability claim with the Signal app. Never copy a live vault between devices or restore old ratchet state.
 
 ## 4. Money flow
+
+For **stagenet only**, [wallet.mjs](private/wallet.mjs) accepts one JSON request on standard input when FISLEINN_STAGENET=1. It expects an isolated, dedicated stagenet wallet RPC at 127.0.0.1 port 38083. The adapter does not implement RPC credentials. Keep it in a single-user, isolated test environment with no other processes able to access the wallet. Never expose wallet RPC publicly.
+
+- The issue action takes `{"action":"issue"}` and returns a new deposit subaddress and secret claim code. Only the intended recipient should hold the code.
+- The sender deposits test coins to the address and communicates the transaction hash. Wait for unlock and at least ten confirmations.
+- The recipient supplies `{"action":"confirm","claim":"…","tx":"…","address":"…"}` through the trusted local operator interface. This can broadcast a real **stagenet** transaction. Keep separate test funds for fees. Never retry a payout with an uncertain outcome.
+- The claim code is a bearer credential. The local database stores its digest. There is no desktop wallet, external authenticated payment endpoint or live-wallet validation yet. Use synthetic tests by default.
 
 The test ledger reserves one incoming transaction for a recipient and allows a single transition from held to sending. A timeout leaves the claim in sending for manual reconciliation. Amounts use integer atomic units. Payment metadata in the test ledger is unencrypted. Do not deploy it. A real service needs authenticated recipient binding, unique deposit attribution, fee handling, reorg and refund policies, isolated wallet keys, abuse controls, reconciliation and a custody review. See [Monero Wallet RPC](https://docs.getmonero.org/rpc-library/wallet-rpc/).
 
@@ -61,11 +80,11 @@ Install the [desktop prerequisites](desktop/CONTRIBUTING.md), pinned Rust toolch
 | Debian-compatible Linux | .deb and AppImage |
 | macOS | .dmg |
 
-Inspect desktop/target/release/bundle. Packaging is unverified. Verify installation, upgrades, signature handling and desktop protocol registration before distribution. Nested upstream workflows are references only.
+Inspect desktop/target/release/bundle. Check [native workflow runs](https://github.com/mcesamet/fisleinn.mcm/actions/workflows/native.yml) for current build status. The source ZIP contains no installers. Verify installation, upgrades, signature handling and desktop protocol registration before distribution. Nested upstream workflows are references only.
 
 ## 7. Local identity and privacy
 
-Desktop startup generates a local public UUID in fisleinn-install-id under the app's local data folder. It is independent of the Buzz signing key. The private CLI requires no email. Desktop enrollment still follows the selected community's rules. Email linking and account recovery are outstanding.
+Desktop startup generates a local public UUID in fisleinn-install-id under the app's local data folder. It is independent of the Buzz signing key. The private CLI requires no email. Desktop enrollment still follows the selected community's rules. Verified email linking and account recovery are outstanding.
 
 Vault contents use scrypt and AES-256-GCM. Use full-disk encryption, a locked OS account and current system patches. Terminal output, process memory, environment variables, swap, backups and compromised endpoints can reveal secrets. The desktop retains upstream networking and permissions. No GrapheneOS-equivalent protection or independent audit is claimed.
 
@@ -77,4 +96,4 @@ The original repository license is in [LICENSE](LICENSE). Preserve [desktop noti
 
 ## 8. Tor transport
 
-For the private CLI only, start a local Tor SOCKS proxy on 127.0.0.1 port 9050 and set FISLEINN_TOR=1. SOCKS5 hostname resolution goes through the proxy. A proxy error does not trigger direct retry. The default Worker remains a regular HTTPS endpoint reached via a Tor exit. For an onion service use a trusted HTTPS .onion origin implementing the same API with a valid certificate. No onion service is provisioned. Live Tor operation is unverified. The desktop, its plugins and normal Buzz traffic are outside this setting.
+For the private panel or CLI, start a local Tor SOCKS proxy on 127.0.0.1 port 9050 and select Use local Tor in the panel or set FISLEINN_TOR=1 in the CLI. SOCKS5 hostname resolution goes through the proxy. A proxy error does not trigger direct retry. The default Worker remains a regular HTTPS endpoint reached via a Tor exit. For an onion service use a trusted HTTPS .onion origin implementing the same API with a valid certificate. No onion service is provisioned. Live Tor operation is unverified. The desktop, its plugins and normal Buzz traffic are outside this setting.
