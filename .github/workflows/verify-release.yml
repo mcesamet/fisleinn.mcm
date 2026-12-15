@@ -34,8 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           file="fisleinn.mcm_1.0.1_${{ matrix.suffix }}"
-          curl -fLsS --retry 3 --retry-all-errors -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.1-preview.1/$file"
-          expected=$(awk -v file="$file" '$2 == file {print $1}' checksums/v1.0.1-preview.1.txt)
+          curl -fLsS --retry 3 --retry-all-errors -o "$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.1-preview.2/$file"
+          expected=$(awk -v file="$file" '$2 == file {print $1}' checksums/v1.0.1-preview.2.txt)
           actual=$(node -e 'const h=require("crypto").createHash("sha256");require("fs").createReadStream(process.argv[1]).on("data",c=>h.update(c)).on("end",()=>console.log(h.digest("hex")))' "$file")
           test "$actual" = "$expected"
       - if: runner.os == 'Windows'

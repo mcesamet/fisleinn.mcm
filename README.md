@@ -10,23 +10,25 @@ An experimental fork of Buzz for people who want to choose their community serve
 
 ## Download fisleinn.mcm
 
-**[Preview 1 · release notes](https://github.com/mcesamet/fisleinn.mcm/releases/tag/v1.0.1-preview.1)** · [All releases](https://github.com/mcesamet/fisleinn.mcm/releases) · [Installer checks](https://github.com/mcesamet/fisleinn.mcm/actions/workflows/verify-release.yml)
+[Production readiness and outstanding risks](PRODUCTION-READINESS.md)
 
-These unsigned test builds come from commit [00e2e49](https://github.com/mcesamet/fisleinn.mcm/commit/00e2e492c42ce2796f4699f4262a4c1314d4d11d8ccff0f7f0689a12bab871a0). Later source changes on main are excluded. Keep sensitive conversations and real funds out of this preview.
+**[Preview 2 · release notes](https://github.com/mcesamet/fisleinn.mcm/releases/tag/v1.0.1-preview.2)** · [All releases](https://github.com/mcesamet/fisleinn.mcm/releases) · [Installer checks](https://github.com/mcesamet/fisleinn.mcm/actions/workflows/verify-release.yml)
+
+These unsigned test builds come from commit [edd5ea7](https://github.com/mcesamet/fisleinn.mcm/commit/edd5ea743ca788f635f6d528a5612db037b478d06e0b2ed1e6c047914dbaea9c). Check the Preview 2 hash because both previews report version 1.0.1. Use a clean test profile. In-place upgrades are unverified. Keep sensitive conversations and real funds out of this preview.
 
 | System | Direct download | Getting started |
 | --- | --- | --- |
-| Windows x64 | [Windows installer (.exe)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_x64-setup.exe) | Verify the file, then run the installer. |
-| Debian / Ubuntu x64 | [Debian package (.deb)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_amd64.deb) | Open with your package manager to review dependencies. |
-| Linux x64 | [Portable AppImage](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_amd64.AppImage) | Allow execution in file properties and open the file. |
-| Mac with Apple silicon | [macOS disk image (.dmg)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.1/fisleinn.mcm_1.0.1_aarch64.dmg) | Open the disk image and drag the app into Applications. |
+| Windows x64 | [Windows installer (.exe)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.2/fisleinn.mcm_1.0.1_x64-setup.exe) | Verify the file, then run the installer. |
+| Debian / Ubuntu x64 | [Debian package (.deb)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.2/fisleinn.mcm_1.0.1_amd64.deb) | Open with your package manager to review dependencies. |
+| Linux x64 | [Portable AppImage](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.2/fisleinn.mcm_1.0.1_amd64.AppImage) | Allow execution in file properties and open the file. |
+| Mac with Apple silicon | [macOS disk image (.dmg)](https://github.com/mcesamet/fisleinn.mcm/releases/download/v1.0.1-preview.2/fisleinn.mcm_1.0.1_aarch64.dmg) | Open the disk image and drag the app into Applications. |
 
 If your OS blocks an unsigned file, leave its security settings enabled. Wait for signed builds. Intel Macs and Windows on ARM have no native package here.
 
 <details>
 <summary>Check your download before opening it</summary>
 
-Compare the complete hash with the [versioned SHA-256 list](checksums/v1.0.1-preview.1.txt). In the download folder run the command for your file.
+Compare the complete hash with the [versioned SHA-256 list](checksums/v1.0.1-preview.2.txt). In the download folder run the command for your file.
 
 ~~~powershell
 Get-FileHash .\fisleinn.mcm_1.0.1_x64-setup.exe -Algorithm SHA256
