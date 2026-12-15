@@ -74,3 +74,7 @@ Vault contents use scrypt and AES-256-GCM. Use full-disk encryption, a locked OS
 The original repository license is in [LICENSE](LICENSE). Preserve [desktop notices](desktop/NOTICE.md) and both Apache licenses. The private package is AGPL-3.0-only and depends on libsignal. Review distribution obligations before bundling. Report security issues privately to the maintainer, omitting keys, private messages, wallet data and credentials. For public issues include platform, version, reproduction steps and sanitized logs.
 
 [Support development on Buy Me a Coffee](https://buymeacoffee.com/mcmx)
+
+## 8. Tor transport
+
+For the private CLI only, start a local Tor SOCKS proxy on 127.0.0.1 port 9050 and set FISLEINN_TOR=1. SOCKS5 hostname resolution goes through the proxy. A proxy error does not trigger direct retry. The default Worker remains a regular HTTPS endpoint reached via a Tor exit. For an onion service use a trusted HTTPS .onion origin implementing the same API with a valid certificate. No onion service is provisioned. Live Tor operation is unverified. The desktop, its plugins and normal Buzz traffic are outside this setting.
