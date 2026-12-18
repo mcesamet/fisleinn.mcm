@@ -15,25 +15,20 @@ const read = (path) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 const rev = "7e6461242aa7d98f132919dd672f7cc5f4abbba6";
 
-test("the bundled buzz CLI builds from the revision of the block/buzz dependency", () => {
+test("the bundled buzz CLI builds from its independent upstream revision", () => {
   const { git, rev: pinned } = buzzPin(read("src-tauri/Cargo.toml"));
   assert.equal(git, "https://github.com/block/buzz.git");
-  assert.ok(
-    read("Cargo.lock").includes(
-      `source = "git+${git}?rev=${pinned}#${pinned}"`,
-    ),
-    "Cargo.lock locks a different block/buzz revision than Cargo.toml",
-  );
+  assert.equal(pinned, "1d7cca83ec9a47de980c213c23489cd999549769");
 });
 
 test("a manifest without a pinned revision is rejected", () => {
   for (const manifest of [
     "",
-    'buzz-audio-client = { git = "https://github.com/block/buzz.git" }',
-    `buzz-audio-client = { git = "https://example.com/buzz.git", rev = "${rev}" }`,
-    'buzz-audio-client = { git = "https://github.com/block/buzz.git", rev = "main" }',
+    'buzz-cli = { git = "https://github.com/block/buzz.git" }',
+    `buzz-cli = { git = "https://example.com/buzz.git", rev = "${rev}" }`,
+    'buzz-cli = { git = "https://github.com/block/buzz.git", rev = "main" }',
   ])
-    assert.throws(() => buzzPin(manifest), /no buzz-audio-client git revision/);
+    assert.throws(() => buzzPin(manifest), /no buzz-cli git revision/);
 });
 
 test("linked worktrees share the main checkout's buzz CLI build", (t) => {

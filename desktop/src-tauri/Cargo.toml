@@ -6,6 +6,9 @@ license = "Apache-2.0"
 edition = "2021"
 rust-version = "1.95"
 
+[package.metadata]
+buzz-cli = { git = "https://github.com/block/buzz.git", rev = "1d7cca83ec9a47de980c213c23489cd999549769" }
+
 [features]
 native-mcp = ["dep:tauri-plugin-mcp-bridge"]
 

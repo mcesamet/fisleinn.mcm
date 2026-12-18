@@ -1,4 +1,4 @@
-// Build the `buzz` CLI from the block/buzz revision this app already depends on
+// Build the `buzz` CLI from the dedicated block/buzz revision in package metadata
 // and stage it beside the other bundled helpers. Tauri ships src-tauri/resources/bin.
 import { spawnSync } from "node:child_process";
 import {
@@ -12,13 +12,13 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const pin =
-  /buzz-audio-client\s*=\s*\{[^}]*\bgit\s*=\s*"(https:\/\/github\.com\/block\/buzz\.git)"[^}]*\brev\s*=\s*"([0-9a-f]{40})"/;
+  /buzz-cli\s*=\s*\{[^}]*\bgit\s*=\s*"(https:\/\/github\.com\/block\/buzz\.git)"[^}]*\brev\s*=\s*"([0-9a-f]{40})"/;
 
 export function buzzPin(manifest) {
   const match = pin.exec(manifest);
   if (!match)
     throw new Error(
-      "src-tauri/Cargo.toml has no buzz-audio-client git revision to build buzz from",
+      "src-tauri/Cargo.toml has no buzz-cli git revision to build buzz from",
     );
   return { git: match[1], rev: match[2] };
 }
