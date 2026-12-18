@@ -17,7 +17,7 @@ const INK = "#121214";
 const MUTED = "#6e6e76";
 /** `public/buzz-mark.svg`, traced here since an SVG image may not draw on a
  * canvas everywhere. */
-const MARK = "M118 403c30-9 49-34 56-73l26-145C212 117 251 80 321 80h66c-7 44-36 71-80 72-20 0-32 11-36 34l-26 145c-10 57-54 96-127 96z M102 286c7-44 33-69 81-69h159c-7 44-33 69-81 69z";
+const MARK = "M54 330V238H38V206H54V195Q54 149 100 149H118V181H105Q89 181 89 198V206H111V238H89V330Z M153 330v-124h30v11q7-14 23-14 17 0 25 15 9-15 26-15 29 0 29 40v87h-32v-81q0-14-9-14-10 0-10 15v80h-31v-81q0-14-9-14-10 0-10 15v80Z M385 250H351Q350 234 339 234Q325 234 325 267Q325 301 339 301Q350 301 351 284H385Q382 333 338 333Q291 333 291 268Q291 203 339 203Q382 203 385 250Z M392 330v-124h30v11q7-14 23-14 17 0 25 15 9-15 26-15 29 0 29 40v87h-32v-81q0-14-9-14-10 0-10 15v80h-31v-81q0-14-9-14-10 0-10 15v80Z M145 312a19 19 0 1 1-38 0 19 19 0 1 1 38 0Z";
 const FONT = `"Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif`;
 
 const word = (text: string) => (text[0]?.toUpperCase() ?? "") + text.slice(1);
@@ -216,6 +216,8 @@ function mark(context: CanvasRenderingContext2D) {
   context.save();
   context.translate(EDGE, EDGE);
   context.scale(52 / 512, 52 / 512);
+  context.translate(22, 9);
+  context.scale(0.83, 1);
   context.fillStyle = INK;
   context.fill(shape);
   context.restore();
