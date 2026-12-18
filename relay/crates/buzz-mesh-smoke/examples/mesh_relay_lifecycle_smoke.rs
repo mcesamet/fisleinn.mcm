@@ -65,7 +65,9 @@ use std::time::{Duration, Instant};
 use buzz_test_client::BuzzTestClient;
 use ed25519_dalek::{Signature, Verifier, VerifyingKey};
 use mesh_llm_host_runtime::crypto::{load_keystore, save_keystore, OwnerKeypair};
-use mesh_llm_sdk::{client, serve, MeshDiscoveryMode, TrustPolicy};
+use mesh_llm_sdk::MeshNode;
+use mesh_llm_sdk::embedded_node::EmbeddedMeshDiscoveryMode as MeshDiscoveryMode;
+use mesh_llm_sdk::embedded_node::EmbeddedTrustPolicy as TrustPolicy;
 use nostr::{Alphabet, Event, EventBuilder, Filter, Keys, Kind, SingleLetterTag, Tag};
 use sha2::{Digest, Sha256};
 
@@ -442,7 +444,8 @@ async fn role_serve() -> anyhow::Result<()> {
     // download; an idle relay socket gets closed under it. Reconnect after.
     let _ = relay.disconnect().await;
 
-    let cfg = serve::EmbeddedServeConfig::builder()
+    let cfg = MeshNode::builder()
+        .serve()
         .model(&model)
         .api_port(SERVE_API_PORT)
         .console_port(SERVE_CONSOLE_PORT)
@@ -456,9 +459,8 @@ async fn role_serve() -> anyhow::Result<()> {
         .owner_key(env("MESH_OWNER_KEY")?)
         .owner_required(true)
         .trust_policy(TrustPolicy::Allowlist)
-        .trust_owners(allowlist)
-        .build();
-    let node = serve::start(cfg).await?;
+        .trust_owners(allowlist);
+    let node = cfg.start().await?;
     let endpoint = node
         .invite_token()
         .map(str::to_string)
@@ -534,7 +536,8 @@ async fn role_client() -> anyhow::Result<()> {
     };
     println!("TARGET_FOUND");
 
-    let cfg = client::EmbeddedClientConfig::builder()
+    let cfg = MeshNode::builder()
+        .client()
         .api_port(CLIENT_API_PORT)
         .console_port(CLIENT_CONSOLE_PORT)
         .publish(false)
@@ -545,9 +548,8 @@ async fn role_client() -> anyhow::Result<()> {
         .owner_key(env("MESH_OWNER_KEY")?)
         .owner_required(true)
         .trust_policy(TrustPolicy::Allowlist)
-        .trust_owners(allowlist)
-        .build();
-    let node = client::start(cfg).await?;
+        .trust_owners(allowlist);
+    let node = cfg.start().await?;
     // The relay-discovered endpoint is the dial target — the same
     // `dial_endpoint_addr` step the desktop's join watcher performs. The
     // desktop's watcher retries every 15s (a first QUIC dial can time out
@@ -645,7 +647,8 @@ async fn role_stranger() -> anyhow::Result<()> {
     // so the decisive probe is routed inference, cross-checked against the
     // trusted client's post-attack inference by the orchestrator.
     init_native_runtime().await?;
-    let cfg = client::EmbeddedClientConfig::builder()
+    let cfg = MeshNode::builder()
+        .client()
         .api_port(STRANGER_API_PORT)
         .console_port(STRANGER_CONSOLE_PORT)
         .publish(false)
@@ -654,9 +657,8 @@ async fn role_stranger() -> anyhow::Result<()> {
         .console_ui(true)
         .startup_timeout(Duration::from_secs(180))
         .owner_key(env("MESH_OWNER_KEY")?)
-        .owner_required(true)
-        .build();
-    let node = client::start(cfg).await?;
+        .owner_required(true);
+    let node = cfg.start().await?;
     let _ = node.join_token(&leaked_endpoint).await;
 
     let http = reqwest::Client::new();

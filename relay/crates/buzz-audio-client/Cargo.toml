@@ -14,8 +14,7 @@ webpki-roots = ["tokio-tungstenite/rustls-tls-webpki-roots"]
 
 [dependencies]
 futures-util = { version = "0.3", features = ["sink"] }
-# Keep the audited unused ringbuf dependency pinned until NetEQ removes it.
-neteq = { version = "=0.8.3", default-features = false }
+neteq = { path = "../../../vendor/neteq-0.8.3", default-features = false }
 opus = "0.4"
 serde_json = "1"
 tokio = { version = "1", features = ["net", "time"] }

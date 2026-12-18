@@ -3044,6 +3044,23 @@ async fn ingest_event_in_mode(
     let kind_u32 = event_kind_u32(&event);
     debug!(event_id = %event_id_hex, kind = kind_u32, "ingest_event");
 
+    // Guard the shared HTTP/WebSocket ingress. A relay can check envelope
+    // structure, never whether a sender actually encrypted its payload.
+    if matches!(kind_u32, 9 | 40003)
+        && std::env::var_os("FISLEINN_SEALED_ONLY").is_some()
+        && (!fisleinn_envelope(&event.content)
+            || event.tags.iter().any(|tag| {
+                !matches!(
+                    tag.as_slice().first().map(String::as_str),
+                    Some("h" | "e" | "broadcast" | "client-id" | "ms")
+                )
+            }))
+    {
+        return Err(IngestError::Rejected(
+            "invalid: this community requires sealed chat messages".into(),
+        ));
+    }
+
     // Durable community write fence: persistent ingest is a DB write the
     // deletion engine cannot exclude via serving-write leases (those cover
     // external side effects only), so the shared WS/HTTP seam must refuse
@@ -9702,5 +9719,24 @@ mod postgres_tests {
         let _ = sqlx::raw_sql(sqlx::AssertSqlSafe(format!("DROP SCHEMA {schema} CASCADE")))
             .execute(&admin)
             .await;
+    }
+}
+
+fn fisleinn_envelope(content: &str) -> bool {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    content
+        .strip_prefix("fisleinn.v1.")
+        .and_then(|encoded| STANDARD.decode(encoded).ok())
+        .is_some_and(|bytes| bytes.len() > 24 + 16)
+}
+
+#[test]
+fn fisleinn_rejects_cleartext_and_malformed_envelopes() {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    assert!(!fisleinn_envelope("hello"));
+    assert!(!fisleinn_envelope("fisleinn.v1.hello"));
+    for n in [40, 41, 128] {
+        let body = STANDARD.encode(vec![1u8; n]);
+        assert_eq!(fisleinn_envelope(&format!("fisleinn.v1.{body}")), n > 40);
     }
 }

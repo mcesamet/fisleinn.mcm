@@ -19,6 +19,8 @@ CRATES = [
 REVISION = "c3735abf034689bb1fab9d7bf9f040e492de28cf"
 REPOSITORY = "https://github.com/launchbadge/sqlx"
 VERSION = "0.9.0"
+SQLITE_REPOSITORY = "https://github.com/transact-rs/sqlx"
+SQLITE_REVISION = "10462fa4414c6c7f1ed1d39bb31678e3b726878c"
 
 
 def check(root: Path) -> None:
@@ -28,13 +30,19 @@ def check(root: Path) -> None:
         raise ValueError(f"SQLx must require exactly ={VERSION}; newer releases may omit the patch")
 
     patches = manifest.get("patch", {}).get("crates-io", {})
+    core = {"git": REPOSITORY, "rev": REVISION}
+    sqlite = {"git": SQLITE_REPOSITORY, "rev": SQLITE_REVISION}
+    if (manifest["patch"].get(REPOSITORY, {}).get("sqlx-sqlite") != sqlite or
+            manifest["patch"].get(SQLITE_REPOSITORY, {}).get("sqlx-core") != core):
+        raise ValueError("Preserve the SQLx core and SQLite Git patch pair")
     for name in CRATES:
-        if patches.get(name) != {"git": REPOSITORY, "rev": REVISION}:
+        if patches.get(name) != (sqlite if name == "sqlx-sqlite" else core):
             raise ValueError(f"{name}: preserve the reviewed SQLx Git patch")
 
     lock = tomllib.loads((root / "Cargo.lock").read_text())
-    source = f"git+{REPOSITORY}?rev={REVISION}#{REVISION}"
     for name in CRATES:
+        spec = patches[name]
+        source = f"git+{spec['git']}?rev={spec['rev']}#{spec['rev']}"
         packages = [p for p in lock["package"] if p["name"] == name]
         if (
             len(packages) != 1

@@ -47,6 +47,10 @@ class SqlxPinTests(unittest.TestCase):
     def test_dependency_updates_cannot_silently_remove_the_fix(self):
         cases = [
             (
+                "changed SQLite revision", "Cargo.toml",
+                lambda s: replace_once(s, "10462fa4414c6c7f1ed1d39bb31678e3b726878c", "0" * 40), "Git patch",
+            ),
+            (
                 "version range", "Cargo.toml",
                 lambda s: replace_once(s, 'version = "=0.9.0"', 'version = "0.9"'),
                 "exactly",

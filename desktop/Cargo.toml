@@ -19,6 +19,8 @@ opt-level = 3
 # workspace exclude, vendor/, that script and its CI line. The script fails once
 # Cargo.lock no longer uses the patch.
 [patch.crates-io]
+rusqlite = { path = "../vendor/rusqlite-0.40.2" }
+faster-hex = { path = "../vendor/faster-hex-0.10.1" }
 crypto_box = { path = "vendor/crypto_box" }
 
 # Line tables keep file:line in panic backtraces and crash symbolication, but

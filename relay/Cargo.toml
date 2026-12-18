@@ -119,7 +119,7 @@ zeroize = "1.8"
 dashmap = "6"
 moka    = { version = "0.12", features = ["sync"] }
 arc-swap = "1"
-lru     = "0.16"
+lru     = "0.18.5"
 
 # Async stream utilities
 futures-util = "0.3"
@@ -169,7 +169,19 @@ opt-level = 0
 [profile.ci.package."*"]
 opt-level = 3
 
+[patch."https://github.com/launchbadge/sqlx"]
+# Only the optional SQLite driver needs the newer libsqlite3-sys bound.
+sqlx-sqlite = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
+
+[patch."https://github.com/transact-rs/sqlx"]
+# Preserve the reviewed PostgreSQL pool timeout and cancellation fixes.
+sqlx-core = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+
 [patch.crates-io]
+rusqlite = { path = "../vendor/rusqlite-0.40.2" }
+faster-hex = { path = "../vendor/faster-hex-0.10.1" }
+# Share the desktop copy of crypto_box 0.9.1, which requires dalek >=5.1.
+crypto_box = { path = "../desktop/vendor/crypto_box" }
 # SQLx: pin every crate together; these crates share types. This unreleased
 # revision includes the whole-return deadline from the open upstream PR #4407
 # and retains the fixes below. Return to a released version once it includes
@@ -182,9 +194,9 @@ opt-level = 3
 #   still inside the transaction. 0.9.0 queues no `ROLLBACK` for it, so the
 #   next borrower runs inside the leftover transaction (`25001`, then `25P02`
 #   once a statement in it fails).
-# - https://github.com/transact-rs/sqlx/pull/4402: MeshLLM 0.76 uses
-#   libsqlite3-sys 0.38, which 0.9.0's optional SQLite driver rejects; Cargo
-#   resolves it even though Buzz only enables PostgreSQL.
+# - The optional SQLite driver is resolved even on PostgreSQL builds.
+#   PR 4502 permits patched libsqlite3-sys 0.39. Keep all other SQLx crates
+#   on the pool recovery revision, including sqlx-core used by that driver.
 # The exact version prevents lockfile updates from selecting a newer unpatched
 # release. Renovate updates are disabled for these crates; CI checks this pin
 # with scripts/check-sqlx-pin.py. Update that policy only after verifying all
@@ -195,4 +207,4 @@ sqlx-macros = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf0346
 sqlx-macros-core = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
 sqlx-mysql = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
 sqlx-postgres = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
-sqlx-sqlite = { git = "https://github.com/launchbadge/sqlx", rev = "c3735abf034689bb1fab9d7bf9f040e492de28cf" }
+sqlx-sqlite = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }

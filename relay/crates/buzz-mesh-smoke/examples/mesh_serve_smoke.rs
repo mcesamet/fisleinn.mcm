@@ -14,7 +14,8 @@
 
 use std::time::Duration;
 
-use mesh_llm_sdk::{serve, MeshDiscoveryMode};
+use mesh_llm_sdk::MeshNode;
+use mesh_llm_sdk::embedded_node::EmbeddedMeshDiscoveryMode as MeshDiscoveryMode;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -23,7 +24,8 @@ async fn main() -> anyhow::Result<()> {
         .ok_or_else(|| anyhow::anyhow!("usage: mesh_serve_smoke <path-to.gguf>"))?;
     eprintln!("[smoke] serving model: {model}");
 
-    let config = serve::EmbeddedServeConfig::builder()
+    let config = MeshNode::builder()
+        .serve()
         .model(&model)
         .api_port(19337)
         .console_port(13131)
@@ -37,10 +39,9 @@ async fn main() -> anyhow::Result<()> {
         // poll never succeeds and startup times out after 30s. Desktop's
         // Share-compute path sets console_ui(false) — likely hits the same
         // wall. Flagged to the team.
-        .console_ui(true)
-        .build();
+        .console_ui(true);
 
-    let node = serve::start(config).await?;
+    let node = config.start().await?;
     let base = node.api_base_url().to_string();
     eprintln!("[smoke] node up, api_base_url = {base}");
 
