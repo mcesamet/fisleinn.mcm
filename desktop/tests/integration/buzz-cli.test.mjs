@@ -32,7 +32,9 @@ test("a manifest without a pinned revision is rejected", () => {
 });
 
 test("linked worktrees share the main checkout's buzz CLI build", (t) => {
-  const scratch = realpathSync(mkdtempSync(join(tmpdir(), "buzz-cli-")));
+  // Git expands Windows 8.3 aliases (such as RUNNER~1) in the common dir.
+  // Ask the OS for that same absolute path before creating the worktrees.
+  const scratch = realpathSync.native(mkdtempSync(join(tmpdir(), "buzz-cli-")));
   t.after(() => rmSync(scratch, { recursive: true, force: true }));
   // Drop a calling hook's GIT_* and isolate user config while allowing ~/ includes.
   const env = { PATH: process.env.PATH, HOME: scratch };
