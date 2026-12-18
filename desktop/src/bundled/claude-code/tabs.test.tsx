@@ -1562,7 +1562,10 @@ it("shows the transcript and that sessions may be missing when some history cann
       "./-Users-me--buzz/unreadable.jsonl": transcript,
     },
   });
-  setTestReadMode(join(home, ".claude/projects/-Users-me--buzz/unreadable.jsonl"), 0);
+  setTestReadMode(
+    join(home, ".claude/projects/-Users-me--buzz/unreadable.jsonl"),
+    0,
+  );
   const Activity = tab(type, 1);
   render(<Activity agent={agent()} save={vi.fn()} />);
   const user = userEvent.setup();
@@ -2138,9 +2141,10 @@ it("signs in from the Settings row directly when the build has a sign-in", async
         attentionLabel: "Add Claude API key",
       }),
     );
-    const action = type.provider?.attentionAction;
-    if (!action) throw new Error("Missing attention action");
-    action();
+    await waitFor(() =>
+      expect(type.provider?.attentionAction).toBeTypeOf("function"),
+    );
+    type.provider?.attentionAction?.();
     await waitFor(() =>
       expect(type.provider?.snapshot()).toHaveProperty("readiness", "ready"),
     );

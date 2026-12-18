@@ -70,7 +70,10 @@ async function disk(npm = "mkdirSync(join(prefix, 'node_modules'))") {
   homes.push(home);
   const bin = join(home, "bin");
   await mkdir(bin);
-  await symlink(process.execPath, join(bin, "node"));
+  if (process.platform === "win32") {
+    // A symlink named node without .exe cannot relaunch itself on Windows.
+    await writeFile(join(bin, "node"), '#!/bin/sh\nexec "$TEST_NODE" "$@"\n');
+  } else await symlink(process.execPath, join(bin, "node"));
   // Notes each install, then does what the test says, in the folder it got.
   const fake = join(home, "npm.js");
   const fakeNpm = (body: string) =>
@@ -85,12 +88,22 @@ ${body}
 `,
     );
   await fakeNpm(npm);
-  const dir =
-    process.platform === "darwin"
+  const windows = process.platform === "win32";
+  const dir = windows
+    ? join(home, "Buzz", "pi")
+    : process.platform === "darwin"
       ? join(home, "Library/Application Support/Buzz/pi")
       : join(home, ".local/share/buzz/pi");
   const env = {
-    PATH: `${bin}:/usr/bin:/bin`,
+    ...(windows
+      ? {
+          TEST_NODE: process.execPath.replaceAll("\\", "/"),
+          LOCALAPPDATA: home,
+          USERPROFILE: home,
+          MSYS2_ARG_CONV_EXCL: "*",
+        }
+      : {}),
+    PATH: windows ? bin : `${bin}:/usr/bin:/bin`,
     HOME: home,
     SHELL: "/bin/false",
     BUZZ_PI_NPM: fake,
@@ -100,8 +113,23 @@ ${body}
   /** Starts the host through pi.sh, as on Mac and Linux. */
   const step = async (extra: Record<string, string> = {}, lock = LOCK) =>
     run(
-      "bash",
-      ["-c", script, "pi.sh", launch],
+      windows
+        ? join(
+            process.env.ProgramFiles ?? "C:\\Program Files",
+            "Git",
+            "bin",
+            "bash.exe",
+          )
+        : "bash",
+      [
+        "-c",
+        windows
+          ? 'export PATH="$(/usr/bin/cygpath -u "$HOME")/bin:/usr/bin:/bin"\n' +
+            script
+          : script,
+        "pi.sh",
+        launch,
+      ],
       { ...env, ...extra },
       payload(lock),
     );
@@ -134,7 +162,7 @@ it("installs the locked packages once, and runs the host in them", async () => {
   const [folder, ...others] = await pi.folders();
   expect(others).toEqual([]);
   expect(first).toEqual({
-    cwd: expect.stringMatching(new RegExp(`/deps/${folder}$`)),
+    cwd: expect.stringMatching(new RegExp(`[\\\\/]deps[\\\\/]${folder}$`)),
     data: pi.dir,
     host: "1",
     line: "hello",

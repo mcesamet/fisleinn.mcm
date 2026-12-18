@@ -1110,7 +1110,9 @@ it("hands over promptly and runs conversations independently on one server", asy
     approvalPolicy: "never",
   });
   expect(started.baseInstructions).toBeUndefined();
-  expect(started.developerInstructions).toContain("coding agent in fisleinn.mcm");
+  expect(started.developerInstructions).toContain(
+    "coding agent in fisleinn.mcm",
+  );
   expect(started.developerInstructions).toContain(
     "Never publish a bare acknowledgement.",
   );
@@ -2524,7 +2526,8 @@ it("shows the owner the protection reason only for the protected turn its refusa
     );
     expect(f.publish).toHaveBeenCalledOnce();
     expect(f.publish.mock.calls[0]?.[0]).toMatchObject({
-      content: "Codex could not finish: fisleinn.mcm denied this security review.",
+      content:
+        "Codex could not finish: fisleinn.mcm denied this security review.",
     });
     // A check started before the next turn, perhaps by an interrupted one,
     // does not explain that turn's own failure when it settles during it.
@@ -5784,7 +5787,8 @@ it("splits turn context into ordered values that Codex does not truncate", async
     ).toBeLessThanOrEqual(4_000);
   }
   // Each part names the whole's revision on its first line.
-  const header = /^\[fisleinn\.mcm turn context ([0-9a-f]{16}), part (\d+) of (\d+)\]\n/;
+  const header =
+    /^\[fisleinn\.mcm turn context ([0-9a-f]{16}), part (\d+) of (\d+)\]\n/;
   const revisions = new Set(
     keys.map((key, index) => {
       const [, revision, part, count] = context[key]?.value.match(header) ?? [];
@@ -9783,6 +9787,9 @@ it("gives each conversation a durable target key and rotates only its New sessio
     false,
   );
   await guests[1]?.complete();
+  // Let the interrupted turn finish its one-second background terminal
+  // cleanup before checking both sessions against the fake clock.
+  await vi.advanceTimersByTimeAsync(1_100);
   await vi.waitFor(() =>
     expect(
       f.runtime.sessionState(agent, { channelId: "channel", root: otherRoot }),
@@ -10436,7 +10443,9 @@ it("neither lists nor runs the retired owner-read tools, while its own reads wor
       contentItems: { text: string }[];
     };
     expect(reply.success).toBe(false);
-    expect(reply.contentItems[0]?.text).toContain("No active fisleinn.mcm tool");
+    expect(reply.contentItems[0]?.text).toContain(
+      "No active fisleinn.mcm tool",
+    );
   }
   expect(ownerRead).not.toHaveBeenCalled();
   expect(JSON.stringify((await f.tool("read", {}))?.result)).toContain(
@@ -15186,7 +15195,9 @@ describe("gateway turns", () => {
       });
       await compacted;
       expect(f.runtime.sessions(pubkey)[0]?.detail).toBe(
-        failFirstWrite ? "Codex's fisleinn.mcm session could not be saved." : "",
+        failFirstWrite
+          ? "Codex's fisleinn.mcm session could not be saved."
+          : "",
       );
       expect(failed).toBe(failFirstWrite);
       // Its next gateway turn continues the session compaction began.

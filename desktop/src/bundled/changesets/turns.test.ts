@@ -497,7 +497,7 @@ describe("worktrees and slow baselines", () => {
     turns.watch(w.session, "https://relay.example");
     w.set("A", "req", "working");
     await vi.waitFor(() => expect(w.snapshots()).toBe(1));
-    const side = `${dir}-side`;
+    const side = `${dir}-side`.replaceAll("\\", "/");
     sh(dir, "worktree", "add", "-q", "-b", "side", side);
     mkdirSync(side, { recursive: true });
     writeFileSync(join(side, "made.txt"), "m\n");
@@ -527,7 +527,7 @@ describe("worktrees and slow baselines", () => {
     turns.watch(w.session, "https://relay.example");
     w.set("A", "req", "working");
     await vi.waitFor(() => expect(w.snapshots()).toBe(1));
-    const side = `${dir}-side`;
+    const side = `${dir}-side`.replaceAll("\\", "/");
     sh(dir, "worktree", "add", "-q", "-b", "side", side);
     writeFileSync(join(side, "pkg/a.txt"), "x2\n");
     writeFileSync(join(side, "other/b.txt"), "y2\n");

@@ -63,6 +63,10 @@ async function startup(relayUrl = "", aliases = "") {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     else server.emit("close");
   });
+  // Exercise the mocked secret-tool backend even on Windows hosts.
+  const platform = vi
+    .spyOn(process, "platform", "get")
+    .mockReturnValue("linux");
   await (plugin.configureServer as (server: ViteDevServer) => Promise<void>)({
     httpServer: server,
     config: { logger: { info() {}, error() {} } },
@@ -71,7 +75,7 @@ async function startup(relayUrl = "", aliases = "") {
         handler = cb;
       },
     },
-  } as unknown as ViteDevServer);
+  } as unknown as ViteDevServer).finally(() => platform.mockRestore());
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   return {

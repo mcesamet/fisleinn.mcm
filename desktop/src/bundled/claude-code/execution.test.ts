@@ -45,16 +45,44 @@ async function guestFixture() {
     spawn: async (program, options) => {
       expect(program).toBe("node");
       expect(options?.env).toBeUndefined();
-      const child = spawn(process.execPath, [...(options?.args ?? [])], {
-        cwd: options?.cwd,
-        env: {
-          ...process.env,
-          PATH: `${directory}:${process.env.PATH}`,
-          ANTHROPIC_API_KEY: "guest-test-sign-in",
-          CLAUDECODE: "stale-session",
+      // Windows cannot execute the fixture's Unix shebang. Give only the
+      // guest a test adapter that runs that same script via Node.
+      const preload = `
+        import cp from 'node:child_process';
+        import {syncBuiltinESMExports} from 'node:module';
+        for (const name of ['spawn', 'spawnSync']) {
+          const run = cp[name];
+          cp[name] = (cmd, args, opts) => cmd === 'claude'
+            ? run(process.execPath, [${JSON.stringify(join(directory, "claude"))}, ...args], opts)
+            : run(cmd, args, opts);
+        }
+        syncBuiltinESMExports();
+      `;
+      const prefix =
+        process.platform === "win32"
+          ? [
+              "--import",
+              "data:text/javascript;base64," +
+                Buffer.from(preload).toString("base64"),
+            ]
+          : [];
+      const child = spawn(
+        process.execPath,
+        [...prefix, ...(options?.args ?? [])],
+        {
+          cwd: options?.cwd,
+          env: {
+            ...process.env,
+            PATH:
+              process.platform === "win32"
+                ? process.env.PATH
+                : `${directory}:${process.env.PATH}`,
+            ANTHROPIC_API_KEY: "guest-test-sign-in",
+            CLAUDECODE: "stale-session",
+          },
+          stdio: "pipe",
         },
-        stdio: "pipe",
-      });
+      );
       children.push(child);
       child.stdout.on("data", (data) => options?.onStdout?.(String(data)));
       child.stderr.on("data", (data) => {

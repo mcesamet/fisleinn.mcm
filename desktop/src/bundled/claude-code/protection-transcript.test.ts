@@ -11,7 +11,7 @@ import type { Spawn } from "./claude";
 const native: Spawn = async (id, options = {}) => {
   expect(id).toBe("transcript-protected");
   const child = spawn(
-    "/usr/bin/python3",
+    process.platform === "win32" ? "python.exe" : "/usr/bin/python3",
     ["-IS", "-c", ...(options.args ?? [])],
     { stdio: ["pipe", "pipe", "pipe"] },
   );
@@ -21,8 +21,8 @@ const native: Spawn = async (id, options = {}) => {
   child.stderr
     .setEncoding("utf8")
     .on("data", (data) => options.onStderr?.(data));
-  const exited = new Promise<number | null>((resolve) =>
-    child.on("exit", resolve),
+  const exited = new Promise<number | null>((resolve, reject) =>
+    child.on("error", reject).on("exit", resolve),
   );
   return {
     write: async (data) => {

@@ -6,7 +6,7 @@ import { avatarSource } from "../src/shared/avatar-source.ts";
 import { constants } from "node:fs";
 import { lstat, open } from "node:fs/promises";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join } from "node:path";
+import { dirname, posix, join } from "node:path";
 
 const MAX_BYTES = 8 * 1024 * 1024;
 const MAX_ROWS = 2000;
@@ -142,11 +142,15 @@ export function installedBuzzDataDir(
   home = homedir(),
 ) {
   if (platform === "darwin")
-    return join(home, "Library/Application Support/xyz.block.buzz.desktop");
+    return posix.join(
+      home,
+      "Library/Application Support/xyz.block.buzz.desktop",
+    );
   if (platform === "linux") {
     const xdg = env.XDG_DATA_HOME;
-    const base = xdg && isAbsolute(xdg) ? xdg : join(home, ".local/share");
-    return join(base, "xyz.block.buzz.desktop");
+    const base =
+      xdg && posix.isAbsolute(xdg) ? xdg : posix.join(home, ".local/share");
+    return posix.join(base, "xyz.block.buzz.desktop");
   }
   return undefined;
 }
@@ -169,11 +173,16 @@ export async function readAgentLibrary(path, scope) {
   let file;
   const buffer = Buffer.alloc(MAX_BYTES + 1);
   try {
+    // Windows lacks O_NOFOLLOW. Reject links before opening, then compare
+    // the opened file ID to the inspected entry before reading any bytes.
+    const entry = await lstat(path, { bigint: true });
+    if (!entry.isFile()) throw failure();
     file = await open(
       path,
       constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
     );
-    const stat = await file.stat();
+    const stat = await file.stat({ bigint: true });
+    if (entry.dev !== stat.dev || entry.ino !== stat.ino) throw failure();
     if (!stat.isFile() || stat.size > MAX_BYTES) throw failure();
     let size = 0;
     while (size < buffer.length) {
@@ -198,8 +207,21 @@ export async function readAgentLibrary(path, scope) {
       : projectAgentLibrary(raw);
   } catch (error) {
     // No saved library yet (or none since the store moved) is an empty one.
-    if (!file && error?.code === "ENOENT")
+    if (!file && error?.code === "ENOENT") {
+      // Windows can also return ENOENT for a child of a regular file.
+      let parent = dirname(path);
+      while (parent !== dirname(parent)) {
+        const info = await lstat(parent).catch((cause) => {
+          if (cause.code !== "ENOENT") throw failure();
+        });
+        if (info) {
+          if (!info.isDirectory()) throw failure();
+          break;
+        }
+        parent = dirname(parent);
+      }
       return { definitions: [], identities: [] };
+    }
     throw failure();
   } finally {
     buffer.fill(0);

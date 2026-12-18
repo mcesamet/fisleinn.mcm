@@ -92,6 +92,7 @@ describe("problems", () => {
 
   it("rejects a colon in a bare command on Windows only", () => {
     const bad = "Use a program name or its full path.";
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux");
     expect(problems({ ...base, command: "foo:bar" })).not.toContain(bad);
     vi.spyOn(navigator, "platform", "get").mockReturnValue("Win32");
     try {
@@ -107,6 +108,7 @@ describe("problems", () => {
 
   it("rejects a workspace with no drive on Windows only", () => {
     const bad = "The workspace must be an absolute path or start with `~/`.";
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux");
     expect(problems({ ...base, workspace: "/work" })).not.toContain(bad);
     vi.spyOn(navigator, "platform", "get").mockReturnValue("Win32");
     try {

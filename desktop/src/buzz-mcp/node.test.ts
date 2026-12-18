@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createWriteStream } from "node:fs";
 import { createHash } from "node:crypto";
 import { chmod, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -214,9 +215,31 @@ it("saves only its community's media, signed for a get, and shows images", async
   await rm(dir, { recursive: true });
 });
 
+vi.mock("node:fs", async (original) => {
+  const fs = await original<typeof import("node:fs")>();
+  return { ...fs, createWriteStream: vi.fn(fs.createWriteStream) };
+});
+
 it("reports a media folder it cannot write as a tool error", async () => {
   const dir = await mkdtemp(join(tmpdir(), "buzz-media-"));
-  await chmod(dir, 0o500);
+  if (process.platform === "win32") {
+    // chmod doesn't deny directory writes on Windows. Fail the stream's
+    // asynchronous open, keeping the production pipeline and cleanup real.
+    const fs = await vi.importActual<typeof import("node:fs")>("node:fs");
+    vi.mocked(createWriteStream).mockImplementationOnce((path) =>
+      fs.createWriteStream(path, {
+        fs: {
+          open: (_path, _flags, _mode, done) => {
+            queueMicrotask(() =>
+              done(Object.assign(new Error("EACCES"), { code: "EACCES" }), -1),
+            );
+          },
+          write: fs.write,
+          close: fs.close,
+        },
+      }),
+    );
+  } else await chmod(dir, 0o500);
   const buzz = nodeClient({
     relay: "wss://relay.test",
     key: bytesToHex(agent.secret),

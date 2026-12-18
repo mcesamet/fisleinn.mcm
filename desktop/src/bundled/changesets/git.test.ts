@@ -26,7 +26,10 @@ describe("checkoutsOf", () => {
     const dir = repo();
     const [checkout, ...rest] = await checkoutsOf(git, dir);
     expect(rest).toEqual([]);
-    expect(checkout).toMatchObject({ dir, prefix: "" });
+    expect(checkout).toMatchObject({
+      dir: dir.replaceAll("\\", "/"),
+      prefix: "",
+    });
     expect(checkout?.label).toMatch(/\(main\)$/);
   });
 
@@ -40,8 +43,12 @@ describe("checkoutsOf", () => {
     const dir = repo();
     sh(dir, "worktree", "add", "-q", "-b", "side", join(dir, "nested/side"));
     const found = await checkoutsOf(git, dir);
-    expect(found.map((c) => c.dir)).toContain(join(dir, "nested/side"));
-    expect(found.find((c) => c.dir === dir)?.skip).toEqual(["nested/side"]);
+    expect(found.map((c) => c.dir)).toContain(
+      join(dir, "nested/side").replaceAll("\\", "/"),
+    );
+    expect(
+      found.find((c) => c.dir === dir.replaceAll("\\", "/"))?.skip,
+    ).toEqual(["nested/side"]);
   });
 
   it("is empty outside a repository", async () => {
