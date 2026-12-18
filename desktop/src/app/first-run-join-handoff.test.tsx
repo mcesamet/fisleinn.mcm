@@ -258,6 +258,12 @@ async function firstRunWithAddress(
     await vi.advanceTimersByTimeAsync(15_000);
   });
   await user.click(
+    await screen.findByRole("button", { name: "Sign in or restore instead" }),
+  );
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(15_000);
+  });
+  await user.click(
     await screen.findByRole("button", { name: "Join with an invite link" }),
   );
   await user.type(

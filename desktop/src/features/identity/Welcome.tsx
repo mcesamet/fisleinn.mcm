@@ -83,6 +83,7 @@ import {
 import { LinkedKeyCheck, useSession } from "./LinkedKeyCheck";
 import { useLegacyIdentityOffer } from "./LegacyIdentityOffer";
 import { NextCommunity } from "./NextCommunity";
+import { ProfileWizard, type LocalProfile } from "./ProfileWizard";
 import { OnboardingScreen } from "./OnboardingScreen";
 import { OnboardingWordmark } from "./OnboardingWordmark";
 import { ProfileStep } from "./ProfileStep";
@@ -195,6 +196,7 @@ function entryFor({ community, code }: JoinRequest) {
  * except while first-run setup is in progress, which creates that key midway.
  */
 export function Welcome({
+  localProfile,
   identity,
   communities,
   invites,
@@ -213,6 +215,7 @@ export function Welcome({
     ),
   servers = signInServers,
 }: {
+  localProfile?: LocalProfile | undefined;
   identity: Identity;
   /**
    * The live startup service: joining through it is what selects the
@@ -253,6 +256,15 @@ export function Welcome({
   servers?: () => Promise<readonly SessionSnapshot[]>;
 }) {
   const state = useSyncExternalStore(identity.subscribe, identity.snapshot);
+  const [flow, setFlow] = useState<"initial" | "creating" | "other">("initial");
+  const wizard = localProfile && (
+    <ProfileWizard
+      identity={identity}
+      profiles={localProfile}
+      onStart={() => setFlow("creating")}
+      onLeave={() => setFlow("other")}
+    />
+  );
   // Whether the next sign-in opens the sign-up screen: set by the landing's
   // Create account and taken by the sign-in it starts. A restart or a later
   // sign-in usually follows the sign-up, so it signs in.
@@ -911,9 +923,12 @@ export function Welcome({
         throw new Error(signOutFailure(reason));
       }
       await new Promise((settle) => setTimeout(settle, RESTART_WAIT_MS));
-      throw new Error("fisleinn.mcm didn’t restart. Quit and reopen fisleinn.mcm to finish.");
+      throw new Error(
+        "fisleinn.mcm didn’t restart. Quit and reopen fisleinn.mcm to finish.",
+      );
     },
   });
+  if (flow === "creating" && wizard) return wizard;
   if (inApp && viewer) {
     // Already in the app: a request has nothing to finish, so drop it.
     requestedSignIn.current = () => {};
@@ -1900,8 +1915,8 @@ export function Welcome({
               // restarts into first run's restore or import, gets past it.
               <>
                 <p role="alert">
-                  fisleinn.mcm can’t read the key saved on this computer, so it can’t
-                  open with it or copy it. Trying again won’t change that.
+                  fisleinn.mcm can’t read the key saved on this computer, so it
+                  can’t open with it or copy it. Trying again won’t change that.
                 </p>
                 <Button onClick={() => setRemovingKey({ pending: false })}>
                   Remove from device
@@ -2138,6 +2153,20 @@ export function Welcome({
         />
       </WireframeScreen>
     );
+  if (
+    wizard &&
+    flow === "initial" &&
+    !returning &&
+    !restoring &&
+    state.status === "missing" &&
+    !state.busy &&
+    !state.error &&
+    !state.recovery &&
+    progress.status === "idle" &&
+    !auth.error &&
+    !discovering
+  )
+    return wizard;
   if (progress.status === "idle" && !auth.error && !discovering)
     return (
       <OnboardingScreen

@@ -132,7 +132,8 @@ const credential: Credential = {
     canUseHostedTranscription: false,
   },
 };
-const welcomeHeading = () => screen.getByRole("heading", { name: "fisleinn.mcm" });
+const welcomeHeading = () =>
+  screen.getByRole("heading", { name: "fisleinn.mcm" });
 const connectButton = () => screen.getByRole("button", { name: CONNECT });
 const landingSignIn = () => screen.getByRole("button", { name: SIGN_IN });
 /**
@@ -541,7 +542,9 @@ it("describes a previous identity selection accurately when the current identity
     }),
   );
   expect(
-    screen.getByText("Choose the fisleinn.mcm identity to restore on this device."),
+    screen.getByText(
+      "Choose the fisleinn.mcm identity to restore on this device.",
+    ),
   ).toBeVisible();
   expect(
     screen.getByText("This won’t change the identity linked to your account."),
@@ -3684,7 +3687,9 @@ it("a refused create stays on Create a community with the card's copy until the 
     creatingWith({
       communityAvailable: () => Promise.resolve(true),
       createCommunity: () =>
-        Promise.reject(new Error("That fisleinn.mcm address is already taken.")),
+        Promise.reject(
+          new Error("That fisleinn.mcm address is already taken."),
+        ),
     }),
   );
   await user.click(
@@ -5291,7 +5296,9 @@ it.each(["launches fisleinn.mcm", "arrives on the landing"])(
       expect(screen.getByText("relay.example.com:8443")).toBeVisible();
       expectNextBefore("Cancel");
       expectNextBefore(REOPEN);
-      expect(screen.queryByRole("heading", { name: "fisleinn.mcm" })).toBeNull();
+      expect(
+        screen.queryByRole("heading", { name: "fisleinn.mcm" }),
+      ).toBeNull();
       expect(relay.calls).toEqual(lookupCalls(relay));
       await act(async () => signedIn.resolve(credential));
       await screen.findByRole("heading", { name: "Join Community" });
@@ -6182,7 +6189,9 @@ async function choiceKeyImportSignIn(
   const answer = vi.mocked(invoke).getMockImplementation();
   vi.mocked(invoke).mockImplementation((command, args) =>
     command === "identity_import_legacy"
-      ? Promise.reject(new Error("There’s no fisleinn.mcm identity saved on this Mac."))
+      ? Promise.reject(
+          new Error("There’s no fisleinn.mcm identity saved on this Mac."),
+        )
       : (answer?.(command, args) as Promise<unknown>),
   );
   const view = firstRunWithLinks({
@@ -10167,7 +10176,9 @@ it("a refused removal of an unreadable key says why and can be tried again", asy
     if (command === "identity_restore") throw MALFORMED_IDENTITY;
     // Native refusals arrive as `{ message }`, not as an Error.
     if (command === "sign_out")
-      throw { message: "Another fisleinn.mcm app is open. Quit it and try again." };
+      throw {
+        message: "Another fisleinn.mcm app is open. Quit it and try again.",
+      };
     return idleUploader(command);
   });
   const identity = createIdentity();
@@ -12404,7 +12415,10 @@ it.each([
     "Secure storage access was denied; allow access explicitly and retry",
     "access wasn’t allowed",
   ],
-  ["No identity from the earlier fisleinn.mcm app was found", "no fisleinn.mcm identity saved"],
+  [
+    "No identity from the earlier fisleinn.mcm app was found",
+    "no fisleinn.mcm identity saved",
+  ],
 ])(
   "Mac lookup handles %s and retries without creating or linking",
   async (nativeError, message) => {
@@ -12478,3 +12492,84 @@ it("Mac recovery from an account's key screen rejects a different key, then impo
   expect(backUp).toHaveBeenCalledWith(viewer);
   identity.dispose();
 });
+
+it.each(["create", "restore", "existing", "mismatch", "retry"])(
+  "native profile wizard %s",
+  async (path) => {
+    const viewer = "a".repeat(64);
+    vi.mocked(invoke).mockImplementation(async (command) =>
+      command === "identity_restore"
+        ? path === "existing"
+          ? viewer
+          : null
+        : command === "identity_create"
+          ? viewer
+          : false,
+    );
+    const identity = createIdentity();
+    const snapshot = {
+      status: "ready",
+      viewer: path === "mismatch" ? "b".repeat(64) : viewer,
+    } as ReturnType<
+      NonNullable<ComponentProps<typeof Welcome>["localProfile"]>["snapshot"]
+    >;
+    const saveProfile = vi.fn();
+    if (path === "retry")
+      saveProfile.mockImplementationOnce(() => {
+        throw Error("storage");
+      });
+    render(
+      <Welcome
+        identity={identity}
+        communities={noJoin}
+        invites={invites}
+        account={unlinked}
+        connect={vi.fn()}
+        localProfile={{
+          subscribe: () => () => {},
+          snapshot: () => snapshot,
+          saveProfile,
+        }}
+      >
+        <p>Inside app</p>
+      </Welcome>,
+    );
+    if (path !== "existing") {
+      await screen.findByText("Set up your profile");
+      if (path === "restore") {
+        fireEvent.click(screen.getByText("Sign in or restore instead"));
+        expect(
+          await screen.findByRole("button", { name: SIGN_IN }),
+        ).toBeEnabled();
+      } else {
+        expect(screen.getByText("Continue").closest("button")).toBeDisabled();
+        fireEvent.change(
+          screen.getByRole("textbox", { name: /Display name/ }),
+          { target: { value: "  Sky  " } },
+        );
+        fireEvent.click(screen.getByText("Continue"));
+        fireEvent.click(screen.getByText("Back"));
+        fireEvent.click(screen.getByText("Continue"));
+        expect(saveProfile).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByText("Create local profile"));
+        if (path === "mismatch")
+          fireEvent.click(await screen.findByText("Continue to app"));
+        if (path === "retry")
+          fireEvent.click(await screen.findByText("Retry saving"));
+      }
+    }
+    if (path !== "restore") await screen.findByText("Inside app");
+    expect(saveProfile).toHaveBeenCalledTimes(
+      path === "retry" ? 2 : path === "create" ? 1 : 0,
+    );
+    if (path === "create")
+      expect(saveProfile).toHaveBeenCalledWith(
+        { name: "Sky", picture: "" },
+        true,
+      );
+    expect(
+      vi.mocked(invoke).mock.calls.filter(([c]) => c === "identity_create"),
+    ).toHaveLength(["restore", "existing"].includes(path) ? 0 : 1);
+    identity.dispose();
+  },
+);

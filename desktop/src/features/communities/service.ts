@@ -646,8 +646,8 @@ export function createCommunities(
         ? acquire(id, state.viewer, badge)
         : undefined;
     },
-    saveProfile(profile: PersonalProfile) {
-      update({ profile });
+    saveProfile(profile: PersonalProfile, required = false) {
+      update({ profile }, true, required);
     },
     joined(membership: Membership, profile: PersonalProfile) {
       membership = {
