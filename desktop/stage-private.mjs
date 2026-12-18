@@ -5,7 +5,7 @@ import {join} from 'node:path'
 const source=fileURLToPath(new URL('../private/',import.meta.url))
 const dir=fileURLToPath(new URL('src-tauri/resources/fisleinn/',import.meta.url))
 mkdirSync(dir,{recursive:true})
-for(const file of ['package.json','package-lock.json','bridge.mjs','route.mjs','vault.mjs','transport.mjs','signal.mjs'])
+for(const file of ['package.json','package-lock.json','bridge.mjs','binding.mjs','route.mjs','vault.mjs','transport.mjs','signal.mjs'])
  copyFileSync(join(source,file),join(dir,file))
 const win=process.platform==='win32'
 const binary=join(dir,win?'node.exe':'node')

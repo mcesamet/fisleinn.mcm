@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./private-chat.css";
 
-type Reply = {email?: string; card?: string; fingerprint?: string; paired?: string; id?: string; text?: string};
+type Reply = {viewer?:string; member?:string; email?: string; card?: string; fingerprint?: string; paired?: string; id?: string; text?: string};
 
 export function PrivateChat() {
   const modal = useRef<HTMLDialogElement>(null);
@@ -64,6 +64,7 @@ export function PrivateChat() {
           <label>Vault passphrase<input type="password" name="password" minLength={16} required autoComplete="new-password" /></label>
           <details>
             <summary>Pair a contact</summary>
+            <p>Exchange signed cards with one person. Compare the full fingerprint over a trusted channel. Pair again with the same contact to upgrade an older vault.</p>
             <button value="card">Show my card and fingerprint</button>
             <label>Contact’s public card<textarea name="peer" spellCheck={false}/></label>
             <label>Fingerprint verified by voice or in person<input name="fingerprint" spellCheck={false}/></label>
@@ -87,6 +88,8 @@ export function PrivateChat() {
           {error && "Operation failed. Check vault, credentials, pairing and network. Use retry after an upload failure."}
           {reply.email!==undefined && <p>{reply.email || "Email removed"}</p>}
           {reply.card && <><textarea readOnly aria-label="Public card" value={reply.card}/>Fingerprint · {reply.fingerprint}</>}
+          {reply.viewer && <p>Your community key · {reply.viewer}</p>}
+          {reply.member && <p>Contact’s community key · {reply.member}</p>}
           {reply.paired && <p>Paired · {reply.paired}</p>}
           {reply.id && !reply.text && <p>Share this packet ID with your contact · {reply.id}</p>}
           {reply.text && <p>{reply.text}</p>}

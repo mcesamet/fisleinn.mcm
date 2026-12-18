@@ -33,7 +33,8 @@ export function RoomEncryption({
   if (!isTauri() || !channel) return null;
   const roster = rosterId(members);
   const current = room(scope, channel);
-  const active = current?.roster === roster ? current : undefined;
+  const included = members?.includes(splitPartition(scope)?.viewer ?? "");
+  const active = included && current?.roster === roster ? current : undefined;
   return (
     <>
       <button
@@ -71,6 +72,7 @@ export function RoomEncryption({
                 tor,
                 action,
                 viewer,
+                members,
                 context: JSON.stringify([
                   ...JSON.parse(context(scope, channel)),
                   roster,
@@ -102,7 +104,7 @@ export function RoomEncryption({
                   );
               } catch {
                 report(
-                  "Could not complete the operation. Check the vault, pairing, packet ID and service key. Existing keys cannot be replaced.",
+                  "Could not complete the operation. Check the vault, packet ID and service key. Both contacts must pair signed cards from current members. Existing keys cannot be replaced.",
                 );
               } finally {
                 busy(false);
@@ -118,7 +120,10 @@ export function RoomEncryption({
             <p>
               Use the vault paired in Private chat. Only one person creates the
               key. Everyone else accepts an invitation. A shared key grants
-              access to previous messages.
+              access to previous messages. This room has no forward secrecy.
+              Verify the contact’s pairing fingerprint and community identity
+              separately before sharing. Calls and reactions are outside this
+              lock.
             </p>
             {current && !active && (
               <p>
@@ -130,7 +135,13 @@ export function RoomEncryption({
               Encrypted files expire after 24 hours. Maximum size 8 MiB. Only
               share a key with a verified member of this conversation.
             </p>
-            <fieldset disabled={pending}>
+            {!included && (
+              <p role="alert">
+                Wait for the member list. Only listed members can unlock this
+                chat.
+              </p>
+            )}
+            <fieldset disabled={pending || !included}>
               <label>
                 Paired vault
                 <input

@@ -1,6 +1,6 @@
 import {route} from './route.mjs'
 import {createHash} from 'node:crypto'
-export async function packet(value,access,server='https://fisleinn-packets.mcesimx.workers.dev'){
+export async function packet(value,access,server=process.env.FISLEINN_PACKET_ORIGIN??'https://fisleinn-packets.mcesimx.workers.dev'){
  const url=new URL(server)
  if(url.protocol!=='https:'||url.origin!==server||!access||access.length<40)throw Error('Check origin and access')
  const sending=typeof value!=='string'

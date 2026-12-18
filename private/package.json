@@ -11,12 +11,14 @@
   "license": "AGPL-3.0-only",
   "type": "commonjs",
   "dependencies": {
+    "@noble/curves": "2.5.1",
     "@signalapp/libsignal-client": "0.109.3",
     "socks-proxy-agent": "10.1.0"
   },
   "private": true,
   "overrides": {
     "uuid": "13.0.2",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "semver": "7.8.6"
   }
 }

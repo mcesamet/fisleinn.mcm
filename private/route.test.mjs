@@ -41,3 +41,35 @@ test('validate packet size, type, digest and response status', async t => {
 test('direct transport rejects onion names with a terminal DNS dot', () => {
   assert.throws(() => route('https://example.onion.', {}, ''), /Tor mode/)
 })
+
+import worker from './worker.mjs'
+
+test('custom packet host never falls back to the project host', async t => {
+ const old=process.env.FISLEINN_PACKET_ORIGIN
+ t.after(()=>{if(old===undefined)delete process.env.FISLEINN_PACKET_ORIGIN;else process.env.FISLEINN_PACKET_ORIGIN=old})
+ const calls=[]
+ t.mock.method(globalThis,'fetch',async url=>{calls.push(String(url));return new Response(null,{status:403})})
+ for(const bad of ['','http://wrong.example','https://host.example/path']){
+  process.env.FISLEINN_PACKET_ORIGIN=bad
+  await assert.rejects(packet('a'.repeat(64),'k'.repeat(40)))
+ }
+ process.env.FISLEINN_PACKET_ORIGIN='https://chat.example'
+ await assert.rejects(packet('a'.repeat(64),'k'.repeat(40)),/403/)
+ assert.deepEqual(calls,['https://chat.example/'+'a'.repeat(64)])
+})
+
+test('separate packet groups cannot read known IDs across namespaces',async ()=>{
+ const hash=b=>createHash('sha256').update(b).digest('hex')
+ const a='a'.repeat(48), b='b'.repeat(48), kv=new Map()
+ const body=Buffer.alloc(40,3)
+ const env={ACCESS:a,ACCESS_SHA256:[a,b].map(hash).join(','),PACKETS:{get:k=>kv.get(k),put:(k,v)=>kv.set(k,v)}}
+ const request=async(key,write=false)=>(await worker.fetch(new Request('https://chat.example/'+hash(body),{
+ method:write?'PUT':'GET',headers:{authorization:'Bearer '+key,'content-length':String(body.length)},body:write?body:undefined
+ }),env)).status
+ assert.equal(await request(a,true),204)
+ assert.equal(await request(a),200)
+ assert.equal(await request(b),404)
+ assert.equal(await request('z'.repeat(48)),403)
+ env.ACCESS_SHA256=''
+ assert.equal(await request(a),503)
+})

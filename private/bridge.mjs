@@ -1,3 +1,4 @@
+import {verifyCard,roomParties} from './binding.mjs'
 import {readFileSync} from 'node:fs'
 import {createHash,randomBytes} from 'node:crypto'
 import {vault} from './vault.mjs'
@@ -5,7 +6,7 @@ import {packet} from './transport.mjs'
 import {send,receive} from './signal.mjs'
 
 const hash=card=>createHash('sha256').update(JSON.stringify(card)).digest('hex')
-async function request({action,password,access,tor,peer,fingerprint,message,id,profile,email,body,context,viewer,key}){
+async function request({action,password,access,tor,peer,fingerprint,message,id,profile,email,body,context,viewer,key,members}){
  process.env.FISLEINN_TOR=tor===true?'1':''
  if(action==='file'){
    if(body)return packet({type:3,body},access)
@@ -21,6 +22,7 @@ async function request({action,password,access,tor,peer,fingerprint,message,id,p
    const valid=k=>typeof k==='string'&&Buffer.from(k,'base64').length===32
    const incoming=action==='acceptRoom'?await packet(id,access):null
    const reply=await run(async s=>{
+     if(action==='shareRoom'||action==='acceptRoom')roomParties(context,members,viewer,s.member)
      s.rooms??={}
      const current=s.rooms[index]
      if(action==='createRoom'){
@@ -32,13 +34,13 @@ async function request({action,password,access,tor,peer,fingerprint,message,id,p
        const plain=await receive(s,s.peer,incoming)
        if(!plain.startsWith(marker))throw Error()
        const invitation=JSON.parse(plain.slice(marker.length))
-       if(invitation.context!==context||!valid(invitation.key))throw Error()
+       if(invitation.sender!==s.member||invitation.recipient!==viewer||invitation.context!==context||!valid(invitation.key))throw Error()
        s.rooms[index]=invitation.key
      }
      if(action==='shareRoom'){
        if(!s.peer||!valid(key)||(current&&current!==key)||!access||access.length<40)throw Error()
        s.rooms[index]=key
-       s.last=await send(s,s.peer,marker+JSON.stringify({context,key}))
+       s.last=await send(s,s.peer,marker+JSON.stringify({context,key,sender:viewer,recipient:s.member}))
        return {packet:s.last}
      }
      if(!valid(s.rooms[index]))throw Error()
@@ -54,12 +56,15 @@ async function request({action,password,access,tor,peer,fingerprint,message,id,p
    return {email:value}
  })
  if(action==='last')return run(s=>s.inbox??{})
- if(action==='card')return run(s=>({email:s.email,card:JSON.stringify(s.card),fingerprint:hash(s.card),paired:s.peer?hash(s.peer):null}))
+ if(action==='card')return run(s=>({email:s.email,card:JSON.stringify(s.card),fingerprint:hash(s.card),member:s.member,paired:s.paired??(s.peer?hash(s.peer):null)}))
  if(action==='pair')return run(s=>{
-   const card=JSON.parse(peer)
-   if(s.peer||s.card.id===card.id||hash(card)!==fingerprint||!card.pq||!card.key)throw Error()
+   const {contact:card,viewer:member}=verifyCard(peer,fingerprint)
+   if((s.peer&&hash(s.peer)!==hash(card))||(s.member&&s.member!==member)||
+      s.card.id===card.id||!card.pq||!card.key)throw Error()
    s.peer=card
-   return {paired:hash(card)}
+   s.member=member
+   s.paired=fingerprint
+   return {paired:fingerprint,member}
  })
  if(!access||access.length<40)throw Error()
  if(action==='read'){

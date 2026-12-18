@@ -94,7 +94,12 @@ export function checkRoster(
   members: readonly string[] | undefined,
 ) {
   const current = room(scope, channel);
-  if (!current || current.roster !== rosterId(members))
+  if (
+    !members?.length ||
+    !members.includes(splitPartition(scope)?.viewer ?? "") ||
+    !current ||
+    current.roster !== rosterId(members)
+  )
     throw Error("Unlock a key for the current membership before sending.");
 }
 export const chatKind = (k: number) => k === 9 || k === 40003;

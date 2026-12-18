@@ -46,6 +46,12 @@ Discard the download if the hash differs. Matching checksums detect changed byte
 
 **First launch** · For community chat you need a compatible server. For the separate Private chat panel, pair a trusted contact and arrange service access with your operator. See [Desktop panel](#desktop-panel) before exchanging test messages.
 
+## First launch in Preview 3
+
+1. Enter a nickname and optionally add a photo. Select **Continue**, review your profile, then choose **Create local profile**. This creates a device identity without an email or agent configuration. The name and picture are local application data. They can become public when you publish a community profile.
+2. Already have an identity or an invitation? Choose **Sign in or restore instead** to open the original account and invite options. A saved identity bypasses the wizard. Do not create a replacement for a key you need to recover.
+3. Choose a community. Set up private messaging separately using the instructions below. Protect your device and backups. A nickname cannot recover your private key.
+
 ## 1. What runs where
 
 | Directory | Purpose | Current boundary |
@@ -75,7 +81,7 @@ This revision requires encryption for new desktop kind 9 messages and kind 40003
 
 1. Have each participant install the same updated desktop build. Join the same community and open the same chat. Pair with each intended recipient in **Private chat** as described below, using a separate vault name for each person.
 2. Choose one person to create the conversation key. In the normal composer select **Unlock chat**, enter a vault name and passphrase, then select **Create key**. Enter the Worker key now if you plan to send or receive attachments. Without the Worker key you can still use an existing text conversation key.
-3. Select the lock beside the composer, enter the vault paired with the first recipient, its passphrase and the Worker key. Select **Invite paired contact**. Send the resulting packet ID to that contact. Repeat with each participant's paired vault. Only invite people whose fingerprints and membership you have independently verified. A paired contact is not automatically bound to a Buzz account.
+3. Select the lock beside the composer, enter the vault paired with the first recipient, its passphrase and the Worker key. Select **Invite paired contact**. Send the resulting packet ID to that contact. Repeat with each participant's paired vault. Only invite people whose fingerprints and membership you have independently verified. Preview 3 requires a community signature over the Signal card, checks both keys against the current roster and checks the sender and recipient inside the encrypted invitation. This proves a key association, not a person's real-world identity. Existing room keys remain usable by everyone who has a copy.
 4. Each recipient opens **Unlock chat**, enters their paired vault name, passphrase, service key and invitation ID and selects **Accept invitation**. Use this control for key invitations. The standalone message reader rejects key packets.
 5. Type, reply and attach files in the original composer. Select an encrypted file to decrypt it locally and choose a save location. This writes an ordinary readable file to disk. To end access select **Lock conversation**. The separate Private chat panel's idle timer does not lock an open room. After restarting, select **Unlock** with the same vault. A locked room does not fall back to plaintext.
 
@@ -89,7 +95,7 @@ Encrypted files are capped at **8 MiB each** after preparation. The private Work
 
 ### Desktop panel
 
-In a packaged Fisleinn build select **Private chat**. This opens independently of Buzz sign-in. Pick a different vault name for each contact and a unique passphrase of at least 16 characters. Under **Pair a contact**, show your public card and fingerprint. Exchange public cards, verify the fingerprint through a separate trusted channel, then paste the peer card and fingerprint and select **Pair once**.
+In a packaged Fisleinn build select **Private chat**. Finish local identity setup first. Your signed card discloses your community public key. The desktop fingerprint covers this key and the full Signal card. Both sides must exchange new cards to upgrade an older pairing before inviting each other. The original contact must match. Raw terminal cards are separate and cannot be used for desktop pairing. Pick a different vault name for each contact and a unique passphrase of at least 16 characters. Under **Pair a contact**, show your public card and fingerprint. Exchange public cards, verify the fingerprint through a separate trusted channel, then paste the peer card and fingerprint and select **Pair once**.
 
 Enter the packet service key, type a test message and select **Encrypt and send**. Share the displayed packet ID with the paired contact, who enters it under **Incoming packet ID** and selects **Receive**. **Last received** displays the last decrypted message from local encrypted storage. **Lock** clears the panel. It also closes when the document is hidden or after two idle minutes. Closing does not cancel a pending transfer. Neither pairing nor email labels create a Buzz account.
 
@@ -121,6 +127,14 @@ For **stagenet only**, [wallet.mjs](private/wallet.mjs) accepts one JSON request
 The ledger reserves one incoming transaction for a recipient and allows a single transition from held to sending. A timeout leaves the claim in sending for manual reconciliation. Amounts use integer atomic units. Payment metadata in the test ledger is unencrypted. Do not deploy it. A real service needs authenticated recipient binding, unique deposit attribution, fee handling, reorg and refund policies, isolated wallet keys, abuse controls, reconciliation and a custody review. See [Monero Wallet RPC](https://docs.getmonero.org/rpc-library/wallet-rpc/).
 
 ## 5. Cloudflare and home servers
+
+### Preview 3 operator options
+
+- Launch the desktop app with `FISLEINN_PACKET_ORIGIN=https://packets.example.org` in its environment to route private messages, invitations and file chunks to your own Worker-compatible service. Use the exact origin without a path or trailing slash. Invalid settings fail without fallback. This is a process-wide preference, independent of the selected community. Restart the app after changing it. Both parties need the same service and compatible access keys. Never reuse a project key on another server.
+- When deploying [the Worker](private/worker.mjs), provision `ACCESS_SHA256` as a secret containing comma-separated lowercase SHA-256 hex hashes of independent random group tokens. Use at least 32 random bytes per token encoded as hex, and hash the resulting ASCII token without a newline. Clients enter the original token. Each hash gets its own KV namespace. A malformed list fails closed. Removing a hash revokes that group's server access. Switching from legacy ACCESS mode hides old packets. Keep the old service available until pending transfers expire or are re-sent. Group members still share access. This repository change does not reconfigure an existing deployment.
+- Set `FISLEINN_SEALED_ONLY=1` on a relay built from this revision and restart it to reject ordinary cleartext kind 9 and 40003 submissions at shared HTTP and WebSocket ingestion. Any value enables this option. Unset it for upstream compatibility. Older clients and agents can fail to send in this mode. Envelope validation cannot establish that the sender actually encrypted data. Other event kinds, external servers, calls, notifications, metadata and old history remain outside this check.
+
+### Legacy single-group configuration
 
 The [health endpoint](https://fisleinn-packets.mcesimx.workers.dev/health) identifies the packet Worker. To self-host, deploy [worker.mjs](private/worker.mjs) as an ES module with a private Workers KV namespace bound as PACKETS. Set ACCESS as a secret containing 32 random bytes encoded as hex. Set FISLEINN_SERVER to the exact HTTPS origin without a trailing slash and change FISLEINN_ACCESS to the matching secret. Only use servers you trust with that access key. Rotate it when access changes.
 

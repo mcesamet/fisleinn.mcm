@@ -78,6 +78,7 @@ it("publishes a signed ciphertext through the original chat session, blocks memb
       tor: false,
     });
     expect(() => checkRoster(scope, channel, [viewer.pubkey])).toThrow();
+    expect(() => checkRoster(scope, channel, undefined)).toThrow();
     const id = send();
     await vi.waitFor(() => expect(sent.length).toBe(1));
     expect(sent[0]!.id).toBe(id);
@@ -179,4 +180,16 @@ it("protects attachment bytes, file names and types and rejects corrupt blocks",
   expect(new TextDecoder().decode(await load())).toBe(plain);
   store.set(descriptor.root, store.values().next().value!);
   await expect(load()).rejects.toThrow();
+});
+
+it("rejects even matching snapshots when membership is unknown or excludes the sender", () => {
+  for (const members of [undefined, [], [peer]]) {
+    setRoom(scope, channel, {
+      roster: rosterId(members),
+      key: new Uint8Array(32),
+      access: "",
+      tor: false,
+    });
+    expect(() => checkRoster(scope, channel, members)).toThrow(/Unlock/);
+  }
 });

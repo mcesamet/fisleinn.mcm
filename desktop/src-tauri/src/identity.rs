@@ -1566,6 +1566,22 @@ impl IdentityHost {
         .await
     }
 
+    /// Only bind the fingerprint returned by the local Signal vault. This digest
+    /// cannot be reused as a Nostr event or an arbitrary signing request.
+    pub(crate) async fn bind_signal_card(&self, fingerprint: String) -> Result<(String, String, String)> {
+        with_identity(self.clone(), move |identity| {
+            identity.restore()?;
+            let State::Ready(key) = &identity.state else {
+                return Err("Set up your identity first".into());
+            };
+            let viewer = key.viewer()?;
+            let digest = Sha256::digest(format!("fisleinn-card-v1:{viewer}:{fingerprint}"));
+            let signature = key.schnorr(&digest).ok_or("Could not bind Signal card")?;
+            Ok((viewer, signature, hex::encode(digest)))
+        })
+        .await
+    }
+
     /// Prepares a NIP-OA proof for one agent key; the owner must be this identity.
     pub(crate) async fn authorize_agent(
         &self,

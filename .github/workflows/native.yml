@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/native.yml','desktop/**','private/**']
+    paths: ['.github/workflows/native.yml','desktop/**','private/**','vendor/**','relay/crates/buzz-audio-client/**']
 permissions:
   contents: read
 concurrency:
@@ -46,6 +46,8 @@ jobs:
           pnpm exec vitest run src/features/relay/sealed.test.ts
           node package-native.mjs
           node smoke-private.mjs
+          cd ../private
+          node bridge-live.mjs --offline
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: fisleinn-${{ runner.os }}-unsigned
